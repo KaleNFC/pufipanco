@@ -371,11 +371,11 @@
       padding: 12px; border-radius: 14px; cursor: pointer;
     }
 
-    /* WHEEL STAGE (NO PAGE WOBBLE) */
+    /* WHEEL STAGE (CLEAN RIM DRIPS, NO EMOJIS) */
     .wheel-stage {
       position: relative;
-      width: 328px;
-      height: 328px;
+      width: 318px;
+      height: 318px;
       max-width: 100%;
       margin: 0 auto;
       display: flex;
@@ -384,17 +384,9 @@
       contain: layout style;
     }
 
-    .orbit-fruit {
-      position: absolute;
-      font-size: 1.45rem;
-      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.6));
-      pointer-events: none;
-      z-index: 2;
-    }
-
     .pointer-wrap {
       position: absolute;
-      top: -6px;
+      top: -8px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 6;
@@ -410,15 +402,15 @@
     }
     .pointer {
       width: 0; height: 0;
-      border-left: 14px solid transparent;
-      border-right: 14px solid transparent;
-      border-top: 28px solid var(--gold);
+      border-left: 13px solid transparent;
+      border-right: 13px solid transparent;
+      border-top: 26px solid var(--gold);
       filter: drop-shadow(0 4px 8px rgba(0,0,0,0.7));
     }
 
     .wheel-svg-box {
-      width: 286px;
-      height: 286px;
+      width: 304px;
+      height: 304px;
       transform-origin: 50% 50%;
       will-change: transform;
       filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.6));
@@ -439,7 +431,7 @@
     }
     .wheel-result.show { display: block; animation: modalPop 0.28s ease; }
 
-    /* BUILDER & VISUAL DESSERT STACK */
+    /* BUILDER & ILLUSTRATED DESSERT SVG */
     .builder-group { margin-bottom: 15px; }
     .builder-group h4 { font-size: 0.88rem; margin-bottom: 8px; color: #ffd98a; }
     .chips { display: flex; flex-wrap: wrap; gap: 7px; }
@@ -454,103 +446,26 @@
     }
 
     .dessert-preview-box {
-      background: radial-gradient(circle at 50% 35%, rgba(255, 133, 184, 0.16), rgba(20, 11, 16, 0.88));
-      border: 1.5px dashed rgba(245, 185, 66, 0.5);
+      background: radial-gradient(circle at 50% 42%, rgba(255, 133, 184, 0.14), rgba(18, 9, 14, 0.92));
+      border: 1.5px dashed rgba(245, 185, 66, 0.45);
       border-radius: 20px;
       padding: 16px 14px;
       margin-top: 14px;
       text-align: center;
     }
 
-    .dessert-stack {
-      position: relative;
-      width: 240px;
-      height: 156px;
-      margin: 10px auto 12px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-end;
-    }
-
-    .stack-base {
-      width: 210px;
-      height: 44px;
-      border-radius: 18px 18px 26px 26px;
-      background: linear-gradient(180deg, #d89b5c, #a4632b);
-      border: 2px solid #f2be82;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Fredoka', sans-serif;
-      font-size: 0.86rem;
-      color: #241206;
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
-      z-index: 1;
-    }
-    .stack-base.pancake {
-      border-radius: 999px;
-      background: linear-gradient(180deg, #f3c68f, #c88746);
-    }
-
-    .stack-choco {
-      width: 196px;
-      min-height: 28px;
-      margin-bottom: -10px;
-      border-radius: 16px 16px 10px 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 4px;
-      padding: 4px 8px;
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: #fff;
-      z-index: 2;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
-    }
-
-    .stack-fruits {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 6px;
-      margin-bottom: 4px;
-      z-index: 3;
-      min-height: 28px;
-    }
-
-    .fruit-slice {
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 0.73rem;
-      font-weight: 600;
-      color: #fff;
-      box-shadow: 0 3px 8px rgba(0,0,0,0.35);
-    }
-
-    .stack-extras {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 5px;
-      margin-bottom: 6px;
-      z-index: 4;
-    }
-
-    .extra-spark {
-      font-size: 0.7rem;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: rgba(255, 246, 242, 0.14);
-      border: 1px solid rgba(245, 185, 66, 0.45);
-      color: #ffe7b3;
+    .dessert-svg {
+      width: 100%;
+      max-width: 300px;
+      height: 196px;
+      margin: 6px auto 10px;
+      display: block;
+      filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.5));
     }
 
     .summary-total {
       display: flex; justify-content: space-between; align-items: center;
-      margin-top: 10px; padding-top: 10px;
+      margin-top: 8px; padding-top: 10px;
       border-top: 1px solid rgba(255, 255, 255, 0.12);
       font-weight: 700; font-size: 1.1rem;
     }
@@ -639,30 +554,31 @@
     <section id="wheel" class="section">
       <div class="glass-card" style="text-align:center;">
         <h2 class="section-title">Kararsızım, Sen Seç!</h2>
-        <p class="section-sub">Çikolata damlalı çarkı çevir, şansına ne çıkarsa bugün o senin olsun.</p>
+        <p class="section-sub">Üstünden çikolata damlayan çarkı çevir, şansına ne çıkarsa bugün o senin olsun.</p>
 
         <div class="wheel-stage">
           <div class="pointer-wrap" id="pointerWrap"><div class="pointer"></div></div>
-          <span class="orbit-fruit" style="top: 12px; left: 32px;">🍓</span>
-          <span class="orbit-fruit" style="top: 18px; right: 32px;">🍌</span>
-          <span class="orbit-fruit" style="bottom: 24px; left: 26px;">🧇</span>
-          <span class="orbit-fruit" style="bottom: 24px; right: 26px;">🍫</span>
-          <span class="orbit-fruit" style="top: 50%; left: -2px; transform: translateY(-50%);">🥝</span>
-          <span class="orbit-fruit" style="top: 50%; right: -2px; transform: translateY(-50%);">✨</span>
 
-          <svg id="wheelEl" class="wheel-svg-box" viewBox="0 0 300 300">
-            <circle cx="150" cy="150" r="147" fill="#3b1f16" stroke="#f5b942" stroke-width="4"/>
-            <g id="wheelSlices"></g>
-            <!-- Erimiş çikolata damlaları -->
-            <path d="M18,150 Q18,24 150,24 Q282,24 282,150
-                     Q270,132 262,158 Q252,182 240,145
-                     Q224,126 210,168 Q195,192 180,140
-                     Q160,122 146,174 Q132,196 118,138
-                     Q98,125 84,164 Q68,186 52,142
-                     Q34,132 18,150 Z"
-                  fill="#4b2518" opacity="0.92"/>
-            <circle cx="150" cy="150" r="34" fill="#160d12" stroke="#f5b942" stroke-width="4"/>
-            <text x="150" y="155" text-anchor="middle" fill="#fff5f8" font-family="Fredoka, sans-serif" font-size="14" font-weight="700">PUFİ</text>
+          <svg id="wheelEl" class="wheel-svg-box" viewBox="0 0 320 320">
+            <!-- Dış çikolata kenar halkası -->
+            <circle cx="160" cy="160" r="154" fill="#3a1c13" stroke="#f5b942" stroke-width="3"/>
+            <!-- Dilimler -->
+            <g id="wheelSlices" transform="translate(10, 10)"></g>
+            <!-- Sadece üst çevreden süzülen ince çikolata damlaları -->
+            <path d="M46,72
+                     Q160,6 274,72
+                     Q255,66 244,82
+                     Q236,96 228,74
+                     Q204,58 190,88
+                     Q180,108 168,72
+                     Q152,60 140,94
+                     Q128,112 116,74
+                     Q92,62 78,86
+                     Q64,98 46,72 Z"
+                  fill="#4b2416"/>
+            <!-- Orta göbek -->
+            <circle cx="160" cy="160" r="34" fill="#160d12" stroke="#f5b942" stroke-width="3.5"/>
+            <text x="160" y="165" text-anchor="middle" fill="#fff5f8" font-family="Fredoka, sans-serif" font-size="14" font-weight="700">PUFİ</text>
           </svg>
         </div>
 
@@ -680,7 +596,7 @@
     <section id="builder" class="section">
       <div class="glass-card">
         <h2 class="section-title">Kendi Tatlını Oluştur</h2>
-        <p class="section-sub">Seçimlerini yap, tatlı katmanlarının görselde birikmesini izle!</p>
+        <p class="section-sub">Seçimlerini yap, tabaktaki tatlı görselinin hazırlanmasını izle!</p>
 
         <div class="builder-group">
           <h4>1. Taban Seçimi</h4>
@@ -700,8 +616,8 @@
         </div>
 
         <div class="dessert-preview-box">
-          <div style="font-size:0.84rem; font-weight:600; color:#ffd98a;">Tatlı Vitrini Önizlemesi</div>
-          <div class="dessert-stack" id="dessertStack"></div>
+          <div style="font-size:0.84rem; font-weight:600; color:#ffd98a;">Hazırlanan Tatlı Görseli</div>
+          <svg id="dessertSvg" class="dessert-svg" viewBox="0 0 320 205"></svg>
           <div class="summary-total">
             <span>Tahmini Tutar</span>
             <span id="builderTotal" style="color:var(--pink);">0 ₺</span>
@@ -743,7 +659,7 @@
       <button class="modal-close" onclick="closeModal('waiterModal')">✕</button>
       <div class="modal-el-badge">PUFİ PANCO SİPARİŞ ÖZETİ</div>
       <h2 style="font-family:Fredoka,sans-serif; font-size:1.45rem; color:var(--cream);">Bunu Hazırlayabilir Miyiz?</h2>
-      <div class="dessert-stack" id="waiterStack" style="height:142px;"></div>
+      <svg id="waiterSvg" class="dessert-svg" viewBox="0 0 320 205"></svg>
       <div style="font-size:0.82rem; color:var(--text-muted);">Tahmini Tutar</div>
       <div id="waiterTotal" style="font-family:Fredoka,sans-serif; font-size:2rem; color:var(--gold); font-weight:700;">0 ₺</div>
     </div>
@@ -859,13 +775,13 @@
     wheelData.forEach((d, i) => {
       const start = (i * sliceAngle - 90) * Math.PI / 180;
       const end = ((i + 1) * sliceAngle - 90) * Math.PI / 180;
-      const x1 = 150 + 142 * Math.cos(start), y1 = 150 + 142 * Math.sin(start);
-      const x2 = 150 + 142 * Math.cos(end), y2 = 150 + 142 * Math.sin(end);
+      const x1 = 150 + 140 * Math.cos(start), y1 = 150 + 140 * Math.sin(start);
+      const x2 = 150 + 140 * Math.cos(end), y2 = 150 + 140 * Math.sin(end);
       const mid = i * sliceAngle + sliceAngle / 2 - 90;
       const rad = mid * Math.PI / 180;
-      const tx = 150 + 92 * Math.cos(rad), ty = 150 + 92 * Math.sin(rad);
+      const tx = 150 + 95 * Math.cos(rad), ty = 150 + 95 * Math.sin(rad);
       slicesG.innerHTML += `
-        <path d="M150,150 L${x1},${y1} A142,142 0 0,1 ${x2},${y2} Z" fill="${d.color}" stroke="#24141d" stroke-width="2"/>
+        <path d="M150,150 L${x1},${y1} A140,140 0 0,1 ${x2},${y2} Z" fill="${d.color}" stroke="#24141d" stroke-width="2"/>
         <text x="${tx}" y="${ty}" fill="#fff" font-size="11.5" font-weight="700" font-family="Poppins, sans-serif"
           text-anchor="middle" dominant-baseline="middle" transform="rotate(${mid + 90}, ${tx}, ${ty})">${d.label}</text>
       `;
@@ -945,24 +861,24 @@
       { name: 'Pufi Pankek', price: 130, kind: 'pancake' }
     ];
     const chocos = [
-      { name: 'Sütlü Çikolata', price: 20, color: '#6f3b24' },
-      { name: 'Bitter Çikolata', price: 20, color: '#3b1c12' },
-      { name: 'Beyaz Çikolata', price: 20, color: '#ead3b0' },
-      { name: 'Frambuazlı Çikolata', price: 25, color: '#e14b7d' },
-      { name: 'Lotus Kreması', price: 30, color: '#c47b3a' }
+      { name: 'Sütlü Çikolata', price: 20, color: '#6b361e' },
+      { name: 'Bitter Çikolata', price: 20, color: '#33170e' },
+      { name: 'Beyaz Çikolata', price: 20, color: '#f3dfc1' },
+      { name: 'Frambuazlı Çikolata', price: 25, color: '#e6497b' },
+      { name: 'Lotus Kreması', price: 30, color: '#c47936' }
     ];
     const fruits = [
-      { name: 'Çilek Dilimi', price: 20, color: '#e03c5f', icon: '🍓' },
-      { name: 'Muz Dilimi', price: 15, color: '#d4a62a', icon: '🍌' },
-      { name: 'Kivi Dilimi', price: 15, color: '#589c45', icon: '🥝' },
-      { name: 'Orman Meyvesi', price: 25, color: '#7a3e9d', icon: '🫐' }
+      { name: 'Çilek Dilimi', price: 20, kind: 'strawberry' },
+      { name: 'Muz Dilimi', price: 15, kind: 'banana' },
+      { name: 'Kivi Dilimi', price: 15, kind: 'kiwi' },
+      { name: 'Orman Meyvesi', price: 25, kind: 'berry' }
     ];
     const extras = [
-      { name: 'Antep Fıstığı', price: 30, icon: '🌿' },
-      { name: 'Fındık Kırığı', price: 15, icon: '🌰' },
-      { name: 'Oreo', price: 20, icon: '🍪' },
-      { name: 'Lotus Bisküvi', price: 20, icon: '✨' },
-      { name: 'Marshmallow', price: 15, icon: '☁️' }
+      { name: 'Antep Fıstığı', price: 30, kind: 'pistachio' },
+      { name: 'Fındık Kırığı', price: 15, kind: 'hazelnut' },
+      { name: 'Oreo', price: 20, kind: 'oreo' },
+      { name: 'Lotus Bisküvi', price: 20, kind: 'lotus' },
+      { name: 'Marshmallow', price: 15, kind: 'marshmallow' }
     ];
 
     let state = { base: null, choco: [], fruit: [], extra: [] };
@@ -988,32 +904,95 @@
       updateBuilder();
     }
 
-    function renderDessertStack(targetId) {
-      const box = document.getElementById(targetId);
+    function drawDessertSvg(svgId) {
+      const svg = document.getElementById(svgId);
+      let parts = [];
+
+      // Tabak
+      parts.push(`<ellipse cx="160" cy="176" rx="126" ry="18" fill="#2c1d26" stroke="#f5b942" stroke-opacity="0.45" stroke-width="2"/>`);
+
       if (!state.base && !state.choco.length && !state.fruit.length && !state.extra.length) {
-        box.innerHTML = '<div style="font-size:0.8rem; color:var(--text-muted); margin:auto;">Seçim yaptıkça tatlın burada katman katman oluşacak.</div>';
+        parts.push(`<text x="160" y="102" text-anchor="middle" fill="#c9b5c2" font-size="12" font-family="Poppins, sans-serif">Seçim yaptıkça tatlın burada hazırlanır</text>`);
+        svg.innerHTML = parts.join('');
         return;
       }
 
-      const extrasHtml = state.extra.length
-        ? `<div class="stack-extras">${state.extra.map(e => `<span class="extra-spark">${e.icon} ${e.name}</span>`).join('')}</div>`
-        : '';
+      // 1. Taban (Waffle ızgarası veya Pankek)
+      if (state.base) {
+        if (state.base.kind === 'waffle') {
+          parts.push(`
+            <rect x="52" y="96" width="216" height="72" rx="22" fill="#cf8f4d" stroke="#f3c48d" stroke-width="3"/>
+            <g stroke="#9b5b22" stroke-width="2.5" opacity="0.65">
+              <line x1="88" y1="104" x2="88" y2="160"/>
+              <line x1="124" y1="104" x2="124" y2="160"/>
+              <line x1="160" y1="104" x2="160" y2="160"/>
+              <line x1="196" y1="104" x2="196" y2="160"/>
+              <line x1="232" y1="104" x2="232" y2="160"/>
+              <line x1="62" y1="120" x2="258" y2="120"/>
+              <line x1="62" y1="138" x2="258" y2="138"/>
+              <line x1="62" y1="154" x2="258" y2="154"/>
+            </g>
+          `);
+        } else {
+          parts.push(`
+            <ellipse cx="160" cy="156" rx="102" ry="20" fill="#c88542" stroke="#f2c18a" stroke-width="2"/>
+            <ellipse cx="160" cy="136" rx="96" ry="20" fill="#d99752" stroke="#f2c18a" stroke-width="2"/>
+            <ellipse cx="160" cy="116" rx="92" ry="20" fill="#eab06d" stroke="#f8d4a6" stroke-width="2.5"/>
+          `);
+        }
+      }
 
-      const fruitsHtml = state.fruit.length
-        ? `<div class="stack-fruits">${state.fruit.map(f => `<span class="fruit-slice" style="background:${f.color};">${f.icon} ${f.name}</span>`).join('')}</div>`
-        : '';
+      // 2. Çikolata sosu (seçilen renklere göre üstte yayılır)
+      if (state.choco.length) {
+        const c1 = state.choco[0].color;
+        const c2 = state.choco[1] ? state.choco[1].color : c1;
+        parts.push(`
+          <defs>
+            <linearGradient id="sauceGrad_${svgId}" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="${c1}"/>
+              <stop offset="100%" stop-color="${c2}"/>
+            </linearGradient>
+          </defs>
+          <path d="M68,108 Q160,82 252,108 Q242,126 232,113 Q218,136 206,112 Q188,124 176,138 Q164,150 152,114 Q134,132 122,114 Q102,128 88,113 Z"
+                fill="url(#sauceGrad_${svgId})" opacity="0.95"/>
+        `);
+      }
 
-      const chocoBg = state.choco.length
-        ? `linear-gradient(90deg, ${state.choco.map(c => c.color).join(', ')})`
-        : 'transparent';
-      const chocoHtml = state.choco.length
-        ? `<div class="stack-choco" style="background:${chocoBg}; color:${state.choco.length === 1 && state.choco[0].name === 'Beyaz Çikolata' ? '#2c1910' : '#fff'};">${state.choco.map(c => c.name).join(' • ')}</div>`
-        : '';
+      // 3. Meyve dilimleri
+      const fruitCoords = [
+        { x: 98, y: 112 }, { x: 136, y: 102 }, { x: 184, y: 104 }, { x: 222, y: 114 }
+      ];
+      state.fruit.forEach((f, idx) => {
+        const pos = fruitCoords[idx % fruitCoords.length];
+        if (f.kind === 'strawberry') {
+          parts.push(`<ellipse cx="${pos.x}" cy="${pos.y}" rx="12" ry="10" fill="#e6395c" stroke="#ff9db2" stroke-width="1.5"/>`);
+        } else if (f.kind === 'banana') {
+          parts.push(`<path d="M${pos.x - 14},${pos.y + 4} Q${pos.x},${pos.y - 12} ${pos.x + 14},${pos.y + 4}" fill="none" stroke="#ffd24c" stroke-width="7" stroke-linecap="round"/>`);
+        } else if (f.kind === 'kiwi') {
+          parts.push(`<circle cx="${pos.x}" cy="${pos.y}" r="10" fill="#77b844" stroke="#e8f5c8" stroke-width="2.5"/><circle cx="${pos.x}" cy="${pos.y}" r="3.5" fill="#f7f9ee"/>`);
+        } else {
+          parts.push(`<circle cx="${pos.x - 5}" cy="${pos.y}" r="7" fill="#5e35b1"/><circle cx="${pos.x + 6}" cy="${pos.y + 2}" r="6.5" fill="#7e57c2"/>`);
+        }
+      });
 
-      const baseClass = state.base && state.base.kind === 'pancake' ? 'stack-base pancake' : 'stack-base';
-      const baseLabel = state.base ? state.base.name : 'Hamur Seçilmedi';
+      // 4. Süslemeler
+      state.extra.forEach((ex, idx) => {
+        const x = 84 + (idx * 38) % 160;
+        const y = 78 + (idx % 2) * 14;
+        if (ex.kind === 'pistachio') {
+          parts.push(`<circle cx="${x}" cy="${y}" r="4.2" fill="#8fd14f"/><circle cx="${x + 9}" cy="${y + 4}" r="3.5" fill="#a8e063"/>`);
+        } else if (ex.kind === 'hazelnut') {
+          parts.push(`<circle cx="${x}" cy="${y}" r="4.5" fill="#a46a3e"/><circle cx="${x + 8}" cy="${y - 3}" r="3.5" fill="#c38654"/>`);
+        } else if (ex.kind === 'oreo') {
+          parts.push(`<circle cx="${x}" cy="${y}" r="8" fill="#232024" stroke="#f5f5f5" stroke-width="1.5"/>`);
+        } else if (ex.kind === 'lotus') {
+          parts.push(`<rect x="${x - 7}" y="${y - 5}" width="14" height="10" rx="2.5" fill="#c47936"/>`);
+        } else {
+          parts.push(`<rect x="${x - 7}" y="${y - 5}" width="14" height="10" rx="4" fill="#fff5f8"/>`);
+        }
+      });
 
-      box.innerHTML = `${extrasHtml}${fruitsHtml}${chocoHtml}<div class="${baseClass}">${baseLabel}</div>`;
+      svg.innerHTML = parts.join('');
     }
 
     function calcTotal() {
@@ -1025,12 +1004,12 @@
     }
 
     function updateBuilder() {
-      renderDessertStack('dessertStack');
+      drawDessertSvg('dessertSvg');
       document.getElementById('builderTotal').textContent = `${calcTotal()} ₺`;
     }
 
     function openWaiterModal() {
-      renderDessertStack('waiterStack');
+      drawDessertSvg('waiterSvg');
       document.getElementById('waiterTotal').textContent = `${calcTotal()} ₺`;
       document.getElementById('waiterModal').classList.add('open');
     }
