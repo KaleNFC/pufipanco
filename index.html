@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Pufi Panco | Dijital Menü</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,20 +30,23 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
+    }
+
     body {
       font-family: 'Poppins', sans-serif;
       color: var(--text);
       background-color: var(--bg-dark);
       background-image:
-        radial-gradient(circle at 50% -5%, rgba(255, 133, 184, 0.30), transparent 46%),
-        radial-gradient(circle at 10% 18%, rgba(245, 185, 66, 0.16), transparent 40%),
-        radial-gradient(circle at 90% 24%, rgba(167, 120, 255, 0.24), transparent 44%),
-        radial-gradient(circle at 50% 100%, rgba(255, 133, 184, 0.12), transparent 50%),
+        radial-gradient(circle at 50% -5%, rgba(255, 133, 184, 0.24), transparent 46%),
+        radial-gradient(circle at 10% 18%, rgba(245, 185, 66, 0.14), transparent 40%),
+        radial-gradient(circle at 90% 24%, rgba(167, 120, 255, 0.2), transparent 44%),
         linear-gradient(180deg, #1d1017 0%, #12090e 100%);
-      background-attachment: fixed;
       min-height: 100vh;
       padding-bottom: 48px;
-      overflow-x: hidden;
     }
 
     /* SPLASH SCREEN */
@@ -52,14 +55,13 @@
       inset: 0;
       z-index: 9999;
       background:
-        radial-gradient(circle at 50% 45%, rgba(255, 133, 184, 0.28), transparent 45%),
-        radial-gradient(circle at 50% 55%, rgba(245, 185, 66, 0.18), transparent 50%),
+        radial-gradient(circle at 50% 45%, rgba(255, 133, 184, 0.2), transparent 45%),
         #140b10;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      transition: opacity 0.6s ease, visibility 0.6s ease;
+      transition: opacity 0.55s ease, visibility 0.55s ease;
     }
     #splash.hide {
       opacity: 0;
@@ -67,22 +69,21 @@
       pointer-events: none;
     }
     #splash img {
-      width: 140px;
-      filter: drop-shadow(0 0 28px rgba(255, 133, 184, 0.45));
-      animation: splashPop 1s ease forwards;
+      width: 138px;
+      filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.65));
+      animation: splashPop 0.95s ease forwards;
     }
     #splash .splash-text {
       margin-top: 14px;
       font-family: 'Fredoka', sans-serif;
       color: #ffe7b3;
-      font-size: 1rem;
-      letter-spacing: 0.4px;
+      font-size: 0.98rem;
       opacity: 0;
-      animation: fadeInUp 0.7s ease 0.35s forwards;
+      animation: fadeInUp 0.65s ease 0.3s forwards;
     }
     @keyframes splashPop {
-      0% { transform: scale(0.7); opacity: 0; }
-      70% { transform: scale(1.06); opacity: 1; }
+      0% { transform: scale(0.75); opacity: 0; }
+      75% { transform: scale(1.05); opacity: 1; }
       100% { transform: scale(1); opacity: 1; }
     }
     @keyframes fadeInUp {
@@ -94,11 +95,11 @@
       max-width: 720px;
       margin: 0 auto;
       padding: 14px;
+      overflow-x: clip;
     }
 
     /* HEADER / HERO */
     .hero {
-      position: relative;
       text-align: center;
       padding: 24px 16px 16px;
       margin-bottom: 12px;
@@ -115,28 +116,22 @@
     .logo-halo-wrap::before {
       content: "";
       position: absolute;
-      width: 175px;
-      height: 175px;
+      width: 156px;
+      height: 156px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 133, 184, 0.36) 0%, rgba(245, 185, 66, 0.24) 45%, transparent 72%);
-      filter: blur(20px);
+      background: radial-gradient(circle, rgba(245, 185, 66, 0.16) 0%, rgba(72, 34, 24, 0.18) 55%, transparent 75%);
+      filter: blur(18px);
       z-index: 0;
-      animation: breathe 4s ease-in-out infinite;
-    }
-
-    @keyframes breathe {
-      0%, 100% { transform: scale(0.94); opacity: 0.75; }
-      50% { transform: scale(1.08); opacity: 1; }
     }
 
     .logo-halo-wrap img {
       position: relative;
       z-index: 1;
-      width: 150px;
+      width: 152px;
       height: auto;
-      max-height: 150px;
+      max-height: 152px;
       object-fit: contain;
-      filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.55));
+      filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.72));
     }
 
     .hero h1 {
@@ -144,7 +139,7 @@
       font-size: 2.15rem;
       font-weight: 700;
       color: var(--cream);
-      text-shadow: 0 2px 18px rgba(255, 133, 184, 0.35);
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.55);
     }
 
     .slogan {
@@ -159,7 +154,6 @@
       font-size: 0.86rem;
       font-weight: 500;
       color: #ffe7b3;
-      backdrop-filter: blur(8px);
     }
 
     /* STICKY TABS */
@@ -171,9 +165,8 @@
       position: sticky;
       top: 10px;
       z-index: 30;
-      background: rgba(24, 14, 19, 0.82);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      background: rgba(24, 14, 19, 0.86);
+      backdrop-filter: blur(14px);
       padding: 6px;
       border-radius: 20px;
       border: 1px solid var(--glass-border);
@@ -190,58 +183,45 @@
       padding: 10px 4px;
       border-radius: 14px;
       cursor: pointer;
-      transition: transform 0.16s ease, background 0.25s ease, color 0.25s ease;
+      transition: transform 0.15s ease, background 0.25s ease, color 0.25s ease;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 3px;
     }
-
-    .tab-btn:active { transform: scale(0.94); }
+    .tab-btn:active { transform: scale(0.95); }
     .tab-btn .icon { font-size: 1.15rem; }
-
     .tab-btn.active {
       background: linear-gradient(135deg, var(--pink-bright), var(--purple));
       color: #fff;
-      box-shadow: 0 6px 18px rgba(255, 92, 163, 0.34);
     }
 
-    /* SECTIONS WITH SLIDE ANIMATION */
+    /* SECTIONS */
     .section { display: none; }
     .section.active {
       display: block;
-      animation: tabSlide 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: tabFade 0.28s ease;
     }
-    @keyframes tabSlide {
-      from { opacity: 0; transform: translateX(14px) scale(0.99); }
-      to { opacity: 1; transform: translateX(0) scale(1); }
+    @keyframes tabFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .glass-card {
       background: var(--glass);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(14px);
       border: 1px solid var(--glass-border);
       border-radius: var(--radius);
       padding: 18px 15px;
       box-shadow: var(--shadow);
       margin-bottom: 14px;
+      overflow: hidden;
     }
 
-    .section-title {
-      font-family: 'Fredoka', sans-serif;
-      font-size: 1.32rem;
-      color: var(--cream);
-      margin-bottom: 3px;
-    }
+    .section-title { font-family: 'Fredoka', sans-serif; font-size: 1.32rem; color: var(--cream); margin-bottom: 3px; }
+    .section-sub { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 14px; }
 
-    .section-sub {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      margin-bottom: 14px;
-    }
-
-    /* MENU CATEGORY PILLS */
+    /* MENU */
     .cat-pills {
       display: flex;
       gap: 8px;
@@ -251,7 +231,6 @@
       scrollbar-width: none;
     }
     .cat-pills::-webkit-scrollbar { display: none; }
-
     .cat-pill {
       white-space: nowrap;
       border: 1px solid rgba(255, 220, 235, 0.2);
@@ -262,9 +241,7 @@
       font-size: 0.82rem;
       font-weight: 500;
       cursor: pointer;
-      transition: all 0.2s ease;
     }
-    .cat-pill:active { transform: scale(0.95); }
     .cat-pill.active {
       background: linear-gradient(135deg, var(--gold), #ff9e5e);
       color: #1f1108;
@@ -272,9 +249,7 @@
       font-weight: 600;
     }
 
-    /* PRODUCT CARDS */
     .menu-list { display: grid; gap: 12px; }
-
     .product-card {
       display: flex;
       gap: 12px;
@@ -282,11 +257,9 @@
       border: 1px solid rgba(255, 220, 235, 0.12);
       border-radius: 18px;
       padding: 10px;
-      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease;
+      transition: transform 0.16s ease;
     }
-    .product-card:active { transform: scale(0.975); }
-    .product-card:hover { border-color: rgba(255, 133, 184, 0.35); }
-
+    .product-card:active { transform: scale(0.98); }
     .product-img-wrap {
       position: relative;
       width: 96px;
@@ -296,13 +269,7 @@
       overflow: hidden;
       background: #2b1a23;
     }
-    .product-img-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
+    .product-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .badge {
       position: absolute;
       top: 6px;
@@ -311,36 +278,16 @@
       font-weight: 700;
       padding: 2px 7px;
       border-radius: 999px;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.4);
     }
     .badge.hot { background: linear-gradient(135deg, #ff5ca3, #ff9966); color: #fff; }
     .badge.new { background: linear-gradient(135deg, #a778ff, #6ec3ff); color: #fff; }
     .badge.sig { background: linear-gradient(135deg, #f5b942, #ffe08a); color: #24140a; }
-
-    .product-info {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-width: 0;
-    }
-    .product-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-    }
-    .product-info h3 {
-      font-family: 'Fredoka', sans-serif;
-      font-size: 1rem;
-      font-weight: 600;
-      color: var(--cream);
-      line-height: 1.25;
-    }
+    .product-info { flex: 1; display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
+    .product-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .product-info h3 { font-family: 'Fredoka', sans-serif; font-size: 1rem; color: var(--cream); line-height: 1.25; }
     .price {
       font-family: 'Fredoka', sans-serif;
-      font-size: 0.98rem;
-      font-weight: 600;
+      font-size: 0.96rem;
       color: #ffd98a;
       background: rgba(245, 185, 66, 0.14);
       border: 1px solid rgba(245, 185, 66, 0.3);
@@ -348,29 +295,18 @@
       border-radius: 10px;
       white-space: nowrap;
     }
-    .product-desc {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      line-height: 1.38;
-      margin: 4px 0 6px;
-    }
+    .product-desc { font-size: 0.75rem; color: var(--text-muted); line-height: 1.38; margin: 4px 0 6px; }
     .tags { display: flex; flex-wrap: wrap; gap: 4px; }
     .tag {
       font-size: 0.62rem;
       color: #ebd9e5;
       background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.1);
       padding: 2px 6px;
       border-radius: 6px;
     }
 
-    /* ZODIAC GRID */
-    .zodiac-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
-
+    /* ZODIAC */
+    .zodiac-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
     .zodiac-btn {
       background: rgba(255, 255, 255, 0.055);
       border: 1px solid rgba(255, 220, 235, 0.14);
@@ -378,330 +314,288 @@
       padding: 14px 6px;
       text-align: center;
       cursor: pointer;
-      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease, background 0.2s ease;
+      transition: transform 0.16s ease, border-color 0.2s ease;
     }
-    .zodiac-btn:active { transform: scale(0.94); }
-    .zodiac-btn:hover {
-      background: rgba(255, 133, 184, 0.12);
-      border-color: rgba(255, 133, 184, 0.45);
-    }
+    .zodiac-btn:active { transform: scale(0.95); }
     .zodiac-icon {
-      width: 36px;
-      height: 36px;
-      margin: 0 auto 6px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(245, 185, 66, 0.28);
-      color: #ffd98a;
+      width: 36px; height: 36px; margin: 0 auto 6px;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 50%; background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(245, 185, 66, 0.28); color: #ffd98a;
     }
     .zodiac-btn .name { font-size: 0.85rem; font-weight: 600; color: var(--cream); }
     .zodiac-btn .date { font-size: 0.63rem; color: var(--text-muted); margin-top: 2px; }
 
-    /* MODALS (ZODIAC + WAITER FULLSCREEN) */
+    /* MODALS */
     .modal-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 1000;
-      background: rgba(12, 6, 10, 0.78);
+      position: fixed; inset: 0; z-index: 1000;
+      background: rgba(12, 6, 10, 0.82);
       backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
+      display: none; align-items: center; justify-content: center; padding: 18px;
     }
-    .modal-overlay.open {
-      display: flex;
-      animation: fadeInOverlay 0.25s ease;
-    }
-    @keyframes fadeInOverlay {
-      from { opacity: 0; } to { opacity: 1; }
-    }
-
+    .modal-overlay.open { display: flex; }
     .modal-card {
-      width: 100%;
-      max-width: 390px;
+      width: 100%; max-width: 390px;
       background: linear-gradient(160deg, #281621 0%, #170d13 100%);
-      border-radius: 26px;
-      padding: 24px 20px;
-      text-align: center;
-      position: relative;
-      border: 2px solid rgba(255, 220, 235, 0.2);
-      animation: modalPop 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
+      border-radius: 26px; padding: 24px 20px; text-align: center;
+      position: relative; border: 2px solid rgba(255, 220, 235, 0.2);
+      animation: modalPop 0.28s ease;
     }
     @keyframes modalPop {
-      from { transform: scale(0.84) translateY(16px); opacity: 0; }
-      to { transform: scale(1) translateY(0); opacity: 1; }
+      from { transform: scale(0.9); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
     }
-
-    /* Element Glows */
-    .modal-card.el-fire {
-      border-color: #ff6b4a;
-      box-shadow: 0 0 38px rgba(255, 107, 74, 0.42), inset 0 0 24px rgba(255, 107, 74, 0.12);
-    }
-    .modal-card.el-earth {
-      border-color: #7ee081;
-      box-shadow: 0 0 38px rgba(126, 224, 129, 0.38), inset 0 0 24px rgba(126, 224, 129, 0.1);
-    }
-    .modal-card.el-air {
-      border-color: #b794ff;
-      box-shadow: 0 0 38px rgba(183, 148, 255, 0.42), inset 0 0 24px rgba(183, 148, 255, 0.12);
-    }
-    .modal-card.el-water {
-      border-color: #56ccf2;
-      box-shadow: 0 0 38px rgba(86, 204, 242, 0.42), inset 0 0 24px rgba(86, 204, 242, 0.12);
-    }
-
+    .modal-card.el-fire { border-color: #ff6b4a; box-shadow: 0 0 34px rgba(255, 107, 74, 0.35); }
+    .modal-card.el-earth { border-color: #7ee081; box-shadow: 0 0 34px rgba(126, 224, 129, 0.3); }
+    .modal-card.el-air { border-color: #b794ff; box-shadow: 0 0 34px rgba(183, 148, 255, 0.35); }
+    .modal-card.el-water { border-color: #56ccf2; box-shadow: 0 0 34px rgba(86, 204, 242, 0.35); }
     .modal-close {
-      position: absolute;
-      top: 14px;
-      right: 14px;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      border: 1px solid rgba(255,255,255,0.2);
-      background: rgba(255,255,255,0.08);
-      color: #fff;
-      font-size: 1rem;
-      cursor: pointer;
+      position: absolute; top: 14px; right: 14px; width: 32px; height: 32px;
+      border-radius: 50%; border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.08); color: #fff; font-size: 1rem; cursor: pointer;
     }
-
     .modal-el-badge {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 4px 12px;
-      border-radius: 999px;
-      background: rgba(255,255,255,0.12);
-      color: #ffe7b3;
-      margin-bottom: 10px;
+      display: inline-block; font-size: 0.72rem; font-weight: 700;
+      padding: 4px 12px; border-radius: 999px;
+      background: rgba(255,255,255,0.12); color: #ffe7b3; margin-bottom: 10px;
     }
-
     .modal-lucky {
-      margin: 12px 0 16px;
-      padding: 10px 12px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px dashed rgba(245, 185, 66, 0.45);
+      margin: 12px 0 16px; padding: 10px 12px; border-radius: 14px;
+      background: rgba(255, 255, 255, 0.06); border: 1px dashed rgba(245, 185, 66, 0.45);
       font-size: 0.84rem;
     }
-
     .share-btn {
-      width: 100%;
-      border: none;
+      width: 100%; border: none;
       background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af);
-      color: #fff;
-      font-family: inherit;
-      font-size: 0.9rem;
-      font-weight: 600;
-      padding: 12px;
-      border-radius: 14px;
-      cursor: pointer;
+      color: #fff; font-family: inherit; font-size: 0.9rem; font-weight: 600;
+      padding: 12px; border-radius: 14px; cursor: pointer;
     }
 
-    /* WHEEL */
-    .wheel-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 8px 0;
+    /* WHEEL STAGE (NO PAGE WOBBLE) */
+    .wheel-stage {
       position: relative;
+      width: 328px;
+      height: 328px;
+      max-width: 100%;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      contain: layout style;
+    }
+
+    .orbit-fruit {
+      position: absolute;
+      font-size: 1.45rem;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.6));
+      pointer-events: none;
+      z-index: 2;
     }
 
     .pointer-wrap {
-      z-index: 4;
-      margin-bottom: -14px;
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 6;
       transform-origin: 50% 6px;
     }
     .pointer-wrap.tick {
       animation: pointerTick 0.12s ease;
     }
     @keyframes pointerTick {
-      0% { transform: rotate(0deg); }
-      45% { transform: rotate(-22deg); }
-      100% { transform: rotate(0deg); }
+      0% { transform: translateX(-50%) rotate(0deg); }
+      45% { transform: translateX(-50%) rotate(-24deg); }
+      100% { transform: translateX(-50%) rotate(0deg); }
     }
-
     .pointer {
-      width: 0;
-      height: 0;
+      width: 0; height: 0;
       border-left: 14px solid transparent;
       border-right: 14px solid transparent;
       border-top: 28px solid var(--gold);
-      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.65));
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.7));
     }
 
     .wheel-svg-box {
-      width: 310px;
-      height: 310px;
-      max-width: 84vw;
-      max-height: 84vw;
-      filter: drop-shadow(0 14px 30px rgba(0, 0, 0, 0.6));
+      width: 286px;
+      height: 286px;
+      transform-origin: 50% 50%;
       will-change: transform;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.6));
     }
 
     .primary-btn {
-      margin-top: 18px;
-      border: none;
+      margin-top: 14px; border: none;
       background: linear-gradient(135deg, var(--pink-bright), var(--purple));
-      color: #fff;
-      font-family: inherit;
-      font-size: 0.96rem;
-      font-weight: 600;
-      padding: 13px 30px;
-      border-radius: 999px;
-      cursor: pointer;
-      box-shadow: 0 8px 22px rgba(255, 92, 163, 0.34);
-      transition: transform 0.15s ease;
+      color: #fff; font-family: inherit; font-size: 0.96rem; font-weight: 600;
+      padding: 13px 30px; border-radius: 999px; cursor: pointer;
     }
-    .primary-btn:active { transform: scale(0.95); }
     .primary-btn:disabled { opacity: 0.65; cursor: not-allowed; }
 
     .wheel-result {
-      margin-top: 16px;
-      padding: 16px;
-      border-radius: 18px;
+      margin-top: 16px; padding: 16px; border-radius: 18px;
       background: linear-gradient(135deg, rgba(255, 133, 184, 0.16), rgba(167, 120, 255, 0.16));
-      border: 1px solid rgba(245, 185, 66, 0.45);
-      display: none;
+      border: 1px solid rgba(245, 185, 66, 0.45); display: none;
     }
-    .wheel-result.show { display: block; animation: modalPop 0.32s ease; }
+    .wheel-result.show { display: block; animation: modalPop 0.28s ease; }
 
-    /* BUILDER */
+    /* BUILDER & VISUAL DESSERT STACK */
     .builder-group { margin-bottom: 15px; }
     .builder-group h4 { font-size: 0.88rem; margin-bottom: 8px; color: #ffd98a; }
-
     .chips { display: flex; flex-wrap: wrap; gap: 7px; }
     .chip {
       border: 1px solid rgba(255, 220, 235, 0.18);
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--cream);
-      padding: 7px 12px;
-      border-radius: 12px;
-      font-size: 0.79rem;
-      cursor: pointer;
-      transition: all 0.18s ease;
+      background: rgba(255, 255, 255, 0.06); color: var(--cream);
+      padding: 7px 12px; border-radius: 12px; font-size: 0.79rem; cursor: pointer;
     }
-    .chip:active { transform: scale(0.94); }
     .chip.active {
       background: linear-gradient(135deg, var(--pink-bright), var(--purple));
-      color: #fff;
-      border-color: transparent;
-      font-weight: 600;
+      color: #fff; border-color: transparent; font-weight: 600;
     }
 
-    .summary-card {
-      background: rgba(0, 0, 0, 0.28);
+    .dessert-preview-box {
+      background: radial-gradient(circle at 50% 35%, rgba(255, 133, 184, 0.16), rgba(20, 11, 16, 0.88));
       border: 1.5px dashed rgba(245, 185, 66, 0.5);
-      border-radius: 18px;
-      padding: 14px;
-      margin-top: 12px;
+      border-radius: 20px;
+      padding: 16px 14px;
+      margin-top: 14px;
+      text-align: center;
     }
 
-    .visual-layers {
+    .dessert-stack {
+      position: relative;
+      width: 240px;
+      height: 156px;
+      margin: 10px auto 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .stack-base {
+      width: 210px;
+      height: 44px;
+      border-radius: 18px 18px 26px 26px;
+      background: linear-gradient(180deg, #d89b5c, #a4632b);
+      border: 2px solid #f2be82;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.86rem;
+      color: #241206;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
+      z-index: 1;
+    }
+    .stack-base.pancake {
+      border-radius: 999px;
+      background: linear-gradient(180deg, #f3c68f, #c88746);
+    }
+
+    .stack-choco {
+      width: 196px;
+      min-height: 28px;
+      margin-bottom: -10px;
+      border-radius: 16px 16px 10px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 4px 8px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #fff;
+      z-index: 2;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    .stack-fruits {
       display: flex;
       flex-wrap: wrap;
+      justify-content: center;
       gap: 6px;
-      margin: 10px 0;
+      margin-bottom: 4px;
+      z-index: 3;
+      min-height: 28px;
     }
-    .layer-pill {
-      padding: 5px 10px;
+
+    .fruit-slice {
+      padding: 3px 9px;
       border-radius: 999px;
-      font-size: 0.75rem;
+      font-size: 0.73rem;
       font-weight: 600;
       color: #fff;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.35);
     }
-    .layer-base { background: #a86434; }
-    .layer-choco { background: #5a3222; border: 1px solid #f5b942; }
-    .layer-fruit { background: #d84374; }
-    .layer-extra { background: #6b4c9a; }
+
+    .stack-extras {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 5px;
+      margin-bottom: 6px;
+      z-index: 4;
+    }
+
+    .extra-spark {
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 246, 242, 0.14);
+      border: 1px solid rgba(245, 185, 66, 0.45);
+      color: #ffe7b3;
+    }
 
     .summary-total {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 10px;
-      padding-top: 8px;
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: 10px; padding-top: 10px;
       border-top: 1px solid rgba(255, 255, 255, 0.12);
-      font-weight: 700;
-      font-size: 1.1rem;
+      font-weight: 700; font-size: 1.1rem;
     }
-
     .waiter-btn {
-      width: 100%;
-      margin-top: 12px;
+      width: 100%; margin-top: 12px;
       border: 1px solid rgba(245, 185, 66, 0.55);
       background: linear-gradient(135deg, rgba(245, 185, 66, 0.22), rgba(255, 133, 184, 0.22));
-      color: #ffe7b3;
-      font-family: inherit;
-      font-size: 0.92rem;
-      font-weight: 600;
-      padding: 12px;
-      border-radius: 14px;
-      cursor: pointer;
+      color: #ffe7b3; font-family: inherit; font-size: 0.92rem; font-weight: 600;
+      padding: 12px; border-radius: 14px; cursor: pointer;
     }
 
-    /* CONFETTI CANVAS */
     #confettiCanvas {
       position: fixed;
       inset: 0;
+      width: 100%;
+      height: 100%;
       pointer-events: none;
       z-index: 2000;
     }
 
     /* FOOTER */
     .footer {
-      background: var(--glass);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--glass-border);
-      border-radius: 22px;
-      padding: 18px 16px;
-      text-align: center;
-      margin-top: 18px;
-      font-size: 0.82rem;
-      color: var(--text-muted);
+      background: var(--glass); border: 1px solid var(--glass-border);
+      border-radius: 22px; padding: 18px 16px; text-align: center;
+      margin-top: 18px; font-size: 0.82rem; color: var(--text-muted);
     }
-    .footer-links {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 12px 0;
-    }
+    .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
     .footer-links a {
-      text-decoration: none;
-      color: var(--cream);
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 220, 235, 0.18);
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-weight: 500;
-      font-size: 0.78rem;
+      text-decoration: none; color: var(--cream);
+      background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 220, 235, 0.18);
+      padding: 8px 14px; border-radius: 999px; font-weight: 500; font-size: 0.78rem;
     }
-    .signature {
-      margin-top: 12px;
-      padding-top: 10px;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-      font-size: 0.74rem;
-    }
+    .signature { margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.1); font-size: 0.74rem; }
     .signature strong { color: var(--gold); }
   </style>
 </head>
 <body>
-  <!-- SPLASH SCREEN -->
   <div id="splash">
     <img src="pufipancologo.png" alt="Pufi Panco" onerror="this.style.display='none';">
     <div class="splash-text">Küçük bir mola, Büyük bir mutluluk ✨</div>
   </div>
 
-  <!-- CONFETTI -->
   <canvas id="confettiCanvas"></canvas>
 
   <div class="container">
-    <!-- HEADER -->
     <header class="hero">
       <div class="logo-halo-wrap">
         <img src="pufipancologo.png" alt="Pufi Panco Logo" onerror="this.style.display='none';">
@@ -710,40 +604,29 @@
       <div class="slogan">✨ Küçük bir mola, Büyük bir mutluluk</div>
     </header>
 
-    <!-- NAVIGATION -->
     <nav class="tabs">
-      <button class="tab-btn active" onclick="openTab('menu', this)">
-        <span class="icon">🧇</span>Menü
-      </button>
-      <button class="tab-btn" onclick="openTab('zodiac', this)">
-        <span class="icon">✨</span>Burçlar
-      </button>
-      <button class="tab-btn" onclick="openTab('wheel', this)">
-        <span class="icon">🎡</span>Çark
-      </button>
-      <button class="tab-btn" onclick="openTab('builder', this)">
-        <span class="icon">🎨</span>Oluştur
-      </button>
+      <button class="tab-btn active" onclick="openTab('menu', this)"><span class="icon">🧇</span>Menü</button>
+      <button class="tab-btn" onclick="openTab('zodiac', this)"><span class="icon">✨</span>Burçlar</button>
+      <button class="tab-btn" onclick="openTab('wheel', this)"><span class="icon">🎡</span>Çark</button>
+      <button class="tab-btn" onclick="openTab('builder', this)"><span class="icon">🎨</span>Oluştur</button>
     </nav>
 
-    <!-- 1. MENU TAB -->
+    <!-- MENU -->
     <section id="menu" class="section active">
       <div class="glass-card">
         <h2 class="section-title">Tatlı Vitrini</h2>
         <p class="section-sub">Taze hamur, bol çikolata, seçkin meyveler ve soğuk içecekler.</p>
-
         <div class="cat-pills">
           <button class="cat-pill active" onclick="filterMenu('hepsi', this)">Tümü</button>
           <button class="cat-pill" onclick="filterMenu('waffle', this)">Waffle</button>
           <button class="cat-pill" onclick="filterMenu('pankek', this)">Pankek</button>
           <button class="cat-pill" onclick="filterMenu('icecek', this)">Soğuk İçecekler</button>
         </div>
-
         <div class="menu-list" id="menuList"></div>
       </div>
     </section>
 
-    <!-- 2. ZODIAC TAB -->
+    <!-- ZODIAC -->
     <section id="zodiac" class="section">
       <div class="glass-card">
         <h2 class="section-title">Burcuna Göre Lezzet</h2>
@@ -752,24 +635,38 @@
       </div>
     </section>
 
-    <!-- 3. WHEEL TAB -->
+    <!-- WHEEL -->
     <section id="wheel" class="section">
       <div class="glass-card" style="text-align:center;">
         <h2 class="section-title">Kararsızım, Sen Seç!</h2>
-        <p class="section-sub">Çarkı çevir, şansına ne çıkarsa bugün o senin olsun.</p>
+        <p class="section-sub">Çikolata damlalı çarkı çevir, şansına ne çıkarsa bugün o senin olsun.</p>
 
-        <div class="wheel-wrap">
-          <div class="pointer-wrap" id="pointerWrap">
-            <div class="pointer"></div>
-          </div>
+        <div class="wheel-stage">
+          <div class="pointer-wrap" id="pointerWrap"><div class="pointer"></div></div>
+          <span class="orbit-fruit" style="top: 12px; left: 32px;">🍓</span>
+          <span class="orbit-fruit" style="top: 18px; right: 32px;">🍌</span>
+          <span class="orbit-fruit" style="bottom: 24px; left: 26px;">🧇</span>
+          <span class="orbit-fruit" style="bottom: 24px; right: 26px;">🍫</span>
+          <span class="orbit-fruit" style="top: 50%; left: -2px; transform: translateY(-50%);">🥝</span>
+          <span class="orbit-fruit" style="top: 50%; right: -2px; transform: translateY(-50%);">✨</span>
+
           <svg id="wheelEl" class="wheel-svg-box" viewBox="0 0 300 300">
-            <circle cx="150" cy="150" r="147" fill="#24141d" stroke="#f5b942" stroke-width="5"/>
+            <circle cx="150" cy="150" r="147" fill="#3b1f16" stroke="#f5b942" stroke-width="4"/>
             <g id="wheelSlices"></g>
-            <circle cx="150" cy="150" r="32" fill="#160d12" stroke="#f5b942" stroke-width="4"/>
+            <!-- Erimiş çikolata damlaları -->
+            <path d="M18,150 Q18,24 150,24 Q282,24 282,150
+                     Q270,132 262,158 Q252,182 240,145
+                     Q224,126 210,168 Q195,192 180,140
+                     Q160,122 146,174 Q132,196 118,138
+                     Q98,125 84,164 Q68,186 52,142
+                     Q34,132 18,150 Z"
+                  fill="#4b2518" opacity="0.92"/>
+            <circle cx="150" cy="150" r="34" fill="#160d12" stroke="#f5b942" stroke-width="4"/>
             <text x="150" y="155" text-anchor="middle" fill="#fff5f8" font-family="Fredoka, sans-serif" font-size="14" font-weight="700">PUFİ</text>
           </svg>
-          <button class="primary-btn" id="spinBtn" onclick="spinWheel()">Çarkı Çevir</button>
         </div>
+
+        <button class="primary-btn" id="spinBtn" onclick="spinWheel()">Çarkı Çevir</button>
 
         <div class="wheel-result" id="wheelResult">
           <span class="modal-el-badge">Şansına Çıkan</span>
@@ -779,11 +676,11 @@
       </div>
     </section>
 
-    <!-- 4. BUILDER TAB -->
+    <!-- BUILDER -->
     <section id="builder" class="section">
       <div class="glass-card">
         <h2 class="section-title">Kendi Tatlını Oluştur</h2>
-        <p class="section-sub">Seçimlerini yap, tam ekran özetle garsona kolayca göster!</p>
+        <p class="section-sub">Seçimlerini yap, tatlı katmanlarının görselde birikmesini izle!</p>
 
         <div class="builder-group">
           <h4>1. Taban Seçimi</h4>
@@ -802,11 +699,9 @@
           <div class="chips" id="extraChips"></div>
         </div>
 
-        <div class="summary-card">
-          <div style="font-size:0.85rem; font-weight:600; color:#ffd98a;">Tatlı Katmanların:</div>
-          <div class="visual-layers" id="visualLayers">
-            <span style="font-size:0.8rem; color:var(--text-muted);">Henüz seçim yapmadın.</span>
-          </div>
+        <div class="dessert-preview-box">
+          <div style="font-size:0.84rem; font-weight:600; color:#ffd98a;">Tatlı Vitrini Önizlemesi</div>
+          <div class="dessert-stack" id="dessertStack"></div>
           <div class="summary-total">
             <span>Tahmini Tutar</span>
             <span id="builderTotal" style="color:var(--pink);">0 ₺</span>
@@ -816,7 +711,6 @@
       </div>
     </section>
 
-    <!-- FOOTER -->
     <footer class="footer">
       <div style="font-weight:600; color:var(--cream); margin-bottom:4px; font-family:'Fredoka',sans-serif; font-size:1.05rem;">Pufi Panco Çanakkale</div>
       <div>Çanakkale / Merkez / Troya Caddesi No:95/B</div>
@@ -825,9 +719,7 @@
         <a href="https://wa.me/905016760417" target="_blank">💬 WhatsApp</a>
         <a href="https://instagram.com/pufipancocanakkale" target="_blank">📸 @pufipancocanakkale</a>
       </div>
-      <div class="signature">
-        Tasarım & Dijital Menü: <strong>Kale NFC / Dijital Çözümler</strong>
-      </div>
+      <div class="signature">Tasarım & Dijital Menü: <strong>Kale NFC / Dijital Çözümler</strong></div>
     </footer>
   </div>
 
@@ -840,34 +732,28 @@
       <p id="zmMsg" style="font-size:0.86rem; color:var(--text-muted); margin:10px 0 14px; line-height:1.5;"></p>
       <div style="font-size:0.78rem; color:#ffd98a; font-weight:600;">ÖNERİLEN TATLI</div>
       <div id="zmItem" style="font-family:Fredoka,sans-serif; font-size:1.28rem; color:var(--pink); margin-top:2px;"></div>
-      <div class="modal-lucky">
-        🍀 <strong>Şanslı Ekstra:</strong> <span id="zmLucky"></span>
-      </div>
+      <div class="modal-lucky">🍀 <strong>Şanslı Ekstra:</strong> <span id="zmLucky"></span></div>
       <button class="share-btn" onclick="shareZodiac()">📸 Arkadaşına Paylaş / Hikayede Göster</button>
     </div>
   </div>
 
-  <!-- WAITER FULLSCREEN MODAL -->
+  <!-- WAITER MODAL -->
   <div class="modal-overlay" id="waiterModal" onclick="closeModalOnBg(event, 'waiterModal')">
-    <div class="modal-card" style="border-color: var(--gold); box-shadow: 0 0 40px rgba(245,185,66,0.32);">
+    <div class="modal-card" style="border-color: var(--gold);">
       <button class="modal-close" onclick="closeModal('waiterModal')">✕</button>
       <div class="modal-el-badge">PUFİ PANCO SİPARİŞ ÖZETİ</div>
-      <h2 style="font-family:Fredoka,sans-serif; font-size:1.5rem; color:var(--cream); margin-bottom:12px;">Bunu Hazırlayabilir Miyiz?</h2>
-      <div id="waiterLayers" class="visual-layers" style="justify-content:center; margin-bottom:16px;"></div>
+      <h2 style="font-family:Fredoka,sans-serif; font-size:1.45rem; color:var(--cream);">Bunu Hazırlayabilir Miyiz?</h2>
+      <div class="dessert-stack" id="waiterStack" style="height:142px;"></div>
       <div style="font-size:0.82rem; color:var(--text-muted);">Tahmini Tutar</div>
       <div id="waiterTotal" style="font-family:Fredoka,sans-serif; font-size:2rem; color:var(--gold); font-weight:700;">0 ₺</div>
     </div>
   </div>
 
   <script>
-    // SPLASH SCREEN
     window.addEventListener('load', () => {
-      setTimeout(() => {
-        document.getElementById('splash').classList.add('hide');
-      }, 1150);
+      setTimeout(() => document.getElementById('splash').classList.add('hide'), 1050);
     });
 
-    // TABS
     function openTab(id, btn) {
       document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -876,56 +762,15 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // MENU DATA (DEMO IMAGES)
     const menuItems = [
-      {
-        cat: 'waffle', name: 'Klasik Pufi Waffle', badge: 'Çok Satan', badgeType: 'hot',
-        desc: 'Sütlü çikolata, muz, çilek, kivi, fındık parçaları', price: '190 ₺',
-        tags: ['Gluten', 'Süt', 'Fındık'],
-        img: 'https://images.unsplash.com/photo-1562376552-0d160a2f238d?auto=format&fit=crop&w=400&q=80'
-      },
-      {
-        cat: 'waffle', name: 'Pink Dream Waffle', badge: 'İmza', badgeType: 'sig',
-        desc: 'Frambuazlı beyaz çikolata, çilek, pembe draje, marshmallow', price: '215 ₺',
-        tags: ['Gluten', 'Süt'],
-        img: 'https://images.unsplash.com/photo-1598214886806-c87b84b7078b?auto=format&fit=crop&w=400&q=80'
-      },
-      {
-        cat: 'waffle', name: 'Lotus Aşkı Waffle', badge: 'Yeni', badgeType: 'new',
-        desc: 'Lotus kreması, beyaz çikolata, muz, Lotus bisküvi kırıntısı', price: '220 ₺',
-        tags: ['Gluten', 'Süt'],
-        img: 'https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=400&q=80'
-      },
-      {
-        cat: 'waffle', name: 'Antep Şöleni Waffle', badge: 'Çok Satan', badgeType: 'hot',
-        desc: 'Bitter & sütlü çikolata, çilek, bol Antep fıstığı', price: '235 ₺',
-        tags: ['Gluten', 'Süt', 'Fıstık'],
-        img: 'https://images.unsplash.com/photo-1504113888839-1c8eb50233d3?auto=format&fit=crop&w=400&q=80'
-      },
-      {
-        cat: 'pankek', name: 'Pufi Waffle-Pankek', badge: 'İmza', badgeType: 'sig',
-        desc: 'Waffle gibi bol malzemeli puf pankekler, sütlü çikolata, muz & çilek', price: '185 ₺',
-        tags: ['Gluten', 'Süt', 'Yumurta'],
-        img: 'https://images.unsplash.com/photo-1528207776546-365bb710ee93?auto=format&fit=crop&w=400&q=80'
-      },
-      {
-        cat: 'pankek', name: 'Mor Orman Pankek', badge: 'Yeni', badgeType: 'new',
-        desc: 'Beyaz çikolata, böğürtlen/yaban mersini sos, orman meyveleri', price: '210 ₺',
-        tags: ['Gluten', 'Süt'],
-        img: 'https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?auto=format&fit=crop&w=400&q=80'
-      },
-      {
-        cat: 'icecek', name: 'Coca-Cola / Fanta / Sprite', badge: '', badgeType: '',
-        desc: 'Soğuk kutu meşrubat (330 ml)', price: '55 ₺',
-        tags: ['Soğuk'],
-        img: 'https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=400&q=80'
-      },
-      {
-        cat: 'icecek', name: 'Meyveli Soda', badge: '', badgeType: '',
-        desc: 'Limon, çilek veya karadut-frenk üzümü', price: '35 ₺',
-        tags: ['Soğuk'],
-        img: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=400&q=80'
-      }
+      { cat: 'waffle', name: 'Klasik Pufi Waffle', badge: 'Çok Satan', badgeType: 'hot', desc: 'Sütlü çikolata, muz, çilek, kivi, fındık parçaları', price: '190 ₺', tags: ['Gluten', 'Süt', 'Fındık'], img: 'https://images.unsplash.com/photo-1562376552-0d160a2f238d?auto=format&fit=crop&w=400&q=80' },
+      { cat: 'waffle', name: 'Pink Dream Waffle', badge: 'İmza', badgeType: 'sig', desc: 'Frambuazlı beyaz çikolata, çilek, pembe draje, marshmallow', price: '215 ₺', tags: ['Gluten', 'Süt'], img: 'https://images.unsplash.com/photo-1598214886806-c87b84b7078b?auto=format&fit=crop&w=400&q=80' },
+      { cat: 'waffle', name: 'Lotus Aşkı Waffle', badge: 'Yeni', badgeType: 'new', desc: 'Lotus kreması, beyaz çikolata, muz, Lotus bisküvi kırıntısı', price: '220 ₺', tags: ['Gluten', 'Süt'], img: 'https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=400&q=80' },
+      { cat: 'waffle', name: 'Antep Şöleni Waffle', badge: 'Çok Satan', badgeType: 'hot', desc: 'Bitter & sütlü çikolata, çilek, bol Antep fıstığı', price: '235 ₺', tags: ['Gluten', 'Süt', 'Fıstık'], img: 'https://images.unsplash.com/photo-1504113888839-1c8eb50233d3?auto=format&fit=crop&w=400&q=80' },
+      { cat: 'pankek', name: 'Pufi Waffle-Pankek', badge: 'İmza', badgeType: 'sig', desc: 'Waffle gibi bol malzemeli puf pankekler, sütlü çikolata, muz & çilek', price: '185 ₺', tags: ['Gluten', 'Süt', 'Yumurta'], img: 'https://images.unsplash.com/photo-1528207776546-365bb710ee93?auto=format&fit=crop&w=400&q=80' },
+      { cat: 'pankek', name: 'Mor Orman Pankek', badge: 'Yeni', badgeType: 'new', desc: 'Beyaz çikolata, böğürtlen/yaban mersini sos, orman meyveleri', price: '210 ₺', tags: ['Gluten', 'Süt'], img: 'https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?auto=format&fit=crop&w=400&q=80' },
+      { cat: 'icecek', name: 'Coca-Cola / Fanta / Sprite', badge: '', badgeType: '', desc: 'Soğuk kutu meşrubat (330 ml)', price: '55 ₺', tags: ['Soğuk'], img: 'https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=400&q=80' },
+      { cat: 'icecek', name: 'Meyveli Soda', badge: '', badgeType: '', desc: 'Limon, çilek veya karadut-frenk üzümü', price: '35 ₺', tags: ['Soğuk'], img: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=400&q=80' }
     ];
 
     function renderMenu(filter = 'hepsi') {
@@ -939,15 +784,10 @@
           </div>
           <div class="product-info">
             <div>
-              <div class="product-top">
-                <h3>${item.name}</h3>
-                <div class="price">${item.price}</div>
-              </div>
+              <div class="product-top"><h3>${item.name}</h3><div class="price">${item.price}</div></div>
               <p class="product-desc">${item.desc}</p>
             </div>
-            <div class="tags">
-              ${item.tags.map(t => `<span class="tag">${t}</span>`).join('')}
-            </div>
+            <div class="tags">${item.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
           </div>
         </div>
       `).join('');
@@ -959,7 +799,6 @@
     }
     renderMenu();
 
-    // ZODIAC (NO EMOJIS, MINIMAL SVG GLYPHS)
     const zodiacs = [
       { sym: '♈', name: 'Koç', date: '21 Mar - 19 Nis', el: 'Ateş', elClass: 'el-fire', item: 'Antep Şöleni Waffle', lucky: 'Ekstra Antep Fıstığı', msg: 'Enerjin yüksek, bugün hızına yakışan iddialı ve bol fıstıklı bir seçim yap!' },
       { sym: '♉', name: 'Boğa', date: '20 Nis - 20 May', el: 'Toprak', elClass: 'el-earth', item: 'Lotus Aşkı Waffle', lucky: 'Karamel Sos', msg: 'Damak tadına güveniyoruz! Yoğun karamel ve Lotus bisküvi tam senin keyfine göre.' },
@@ -978,11 +817,7 @@
     let activeZodiac = null;
     document.getElementById('zodiacGrid').innerHTML = zodiacs.map((z, i) => `
       <div class="zodiac-btn" onclick="openZodiacModal(${i})">
-        <div class="zodiac-icon">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-            <text x="12" y="17" text-anchor="middle" fill="#ffd98a" font-size="16" font-family="serif">${z.sym}</text>
-          </svg>
-        </div>
+        <div class="zodiac-icon"><svg width="18" height="18" viewBox="0 0 24 24"><text x="12" y="17" text-anchor="middle" fill="#ffd98a" font-size="16" font-family="serif">${z.sym}</text></svg></div>
         <div class="name">${z.name}</div>
         <div class="date">${z.date}</div>
       </div>
@@ -991,8 +826,7 @@
     function openZodiacModal(i) {
       const z = zodiacs[i];
       activeZodiac = z;
-      const card = document.getElementById('zodiacModalCard');
-      card.className = 'modal-card ' + z.elClass;
+      document.getElementById('zodiacModalCard').className = 'modal-card ' + z.elClass;
       document.getElementById('zmElement').textContent = `${z.el} Elementi • ${z.date}`;
       document.getElementById('zmName').textContent = `${z.name} Burcu`;
       document.getElementById('zmMsg').textContent = z.msg;
@@ -1004,17 +838,13 @@
     function shareZodiac() {
       if (!activeZodiac) return;
       const text = `Pufi Panco'da ${activeZodiac.name} burcuna bugünün önerisi: ${activeZodiac.item} (Şanslı ekstra: ${activeZodiac.lucky}) ✨`;
-      if (navigator.share) {
-        navigator.share({ title: 'Pufi Panco Burç Önerisi', text }).catch(() => {});
-      } else {
-        navigator.clipboard.writeText(text).then(() => alert('Paylaşım metni kopyalandı! Hikayende veya mesajda yapıştırabilirsin.'));
-      }
+      if (navigator.share) navigator.share({ title: 'Pufi Panco Burç Önerisi', text }).catch(() => {});
+      else navigator.clipboard.writeText(text).then(() => alert('Paylaşım metni kopyalandı!'));
     }
 
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
     function closeModalOnBg(e, id) { if (e.target.id === id) closeModal(id); }
 
-    // SVG WHEEL WITH LABELS + TICKING POINTER + CONFETTI
     const wheelData = [
       { label: 'Klasik Waffle', desc: 'Risk yok, mutluluk garanti!', color: '#ff70a6' },
       { label: 'Pink Dream', desc: 'Tatlı bir şımarıklık zamanı!', color: '#9b6dff' },
@@ -1029,65 +859,48 @@
     wheelData.forEach((d, i) => {
       const start = (i * sliceAngle - 90) * Math.PI / 180;
       const end = ((i + 1) * sliceAngle - 90) * Math.PI / 180;
-      const x1 = 150 + 142 * Math.cos(start);
-      const y1 = 150 + 142 * Math.sin(start);
-      const x2 = 150 + 142 * Math.cos(end);
-      const y2 = 150 + 142 * Math.sin(end);
-      const midAngle = (i * sliceAngle + sliceAngle / 2 - 90);
-      const rad = midAngle * Math.PI / 180;
-      const tx = 150 + 92 * Math.cos(rad);
-      const ty = 150 + 92 * Math.sin(rad);
-
+      const x1 = 150 + 142 * Math.cos(start), y1 = 150 + 142 * Math.sin(start);
+      const x2 = 150 + 142 * Math.cos(end), y2 = 150 + 142 * Math.sin(end);
+      const mid = i * sliceAngle + sliceAngle / 2 - 90;
+      const rad = mid * Math.PI / 180;
+      const tx = 150 + 92 * Math.cos(rad), ty = 150 + 92 * Math.sin(rad);
       slicesG.innerHTML += `
-        <path d="M150,150 L${x1},${y1} A142,142 0 0,1 ${x2},${y2} Z" fill="${d.color}" stroke="#160d12" stroke-width="2"/>
+        <path d="M150,150 L${x1},${y1} A142,142 0 0,1 ${x2},${y2} Z" fill="${d.color}" stroke="#24141d" stroke-width="2"/>
         <text x="${tx}" y="${ty}" fill="#fff" font-size="11.5" font-weight="700" font-family="Poppins, sans-serif"
-          text-anchor="middle" dominant-baseline="middle"
-          transform="rotate(${midAngle + 90}, ${tx}, ${ty})">${d.label}</text>
+          text-anchor="middle" dominant-baseline="middle" transform="rotate(${mid + 90}, ${tx}, ${ty})">${d.label}</text>
       `;
     });
 
-    let currentDeg = 0;
-    let spinning = false;
-
+    let currentDeg = 0, spinning = false;
     function spinWheel() {
       if (spinning) return;
       spinning = true;
       const btn = document.getElementById('spinBtn');
       btn.disabled = true;
       document.getElementById('wheelResult').classList.remove('show');
-
       const wheel = document.getElementById('wheelEl');
       const pointer = document.getElementById('pointerWrap');
-      const extra = 1800 + Math.floor(Math.random() * 360);
-      const targetDeg = currentDeg + extra;
-      const duration = 3800;
-      const startTime = performance.now();
       const startDeg = currentDeg;
-      let lastTickIndex = Math.floor(startDeg / sliceAngle);
-
-      function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
+      const targetDeg = startDeg + 1800 + Math.floor(Math.random() * 360);
+      const duration = 3800, startTime = performance.now();
+      let lastTick = Math.floor(startDeg / sliceAngle);
 
       function animate(now) {
-        const elapsed = now - startTime;
-        const progress = Math.min(elapsed / duration, 1);
-        const eased = easeOutCubic(progress);
+        const p = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
         const angle = startDeg + (targetDeg - startDeg) * eased;
         wheel.style.transform = `rotate(${angle}deg)`;
-
-        const tickIndex = Math.floor(angle / sliceAngle);
-        if (tickIndex !== lastTickIndex) {
-          lastTickIndex = tickIndex;
+        const tick = Math.floor(angle / sliceAngle);
+        if (tick !== lastTick) {
+          lastTick = tick;
           pointer.classList.remove('tick');
           void pointer.offsetWidth;
           pointer.classList.add('tick');
         }
-
-        if (progress < 1) {
-          requestAnimationFrame(animate);
-        } else {
+        if (p < 1) requestAnimationFrame(animate);
+        else {
           currentDeg = targetDeg % 360;
-          const normalized = (360 - currentDeg) % 360;
-          const winIndex = Math.floor(normalized / sliceAngle) % wheelData.length;
+          const winIndex = Math.floor(((360 - currentDeg) % 360) / sliceAngle) % wheelData.length;
           const winner = wheelData[winIndex];
           document.getElementById('wTitle').textContent = winner.label;
           document.getElementById('wDesc').textContent = winner.desc;
@@ -1100,34 +913,24 @@
       requestAnimationFrame(animate);
     }
 
-    // CONFETTI
     function launchConfetti() {
       const canvas = document.getElementById('confettiCanvas');
       const ctx = canvas.getContext('2d');
-      canvas.width = window.innerWidth;
+      canvas.width = document.documentElement.clientWidth;
       canvas.height = window.innerHeight;
       const colors = ['#ff85b8', '#f5b942', '#a778ff', '#fff6f2'];
-      const pieces = Array.from({ length: 70 }, () => ({
-        x: canvas.width / 2,
-        y: canvas.height / 2,
-        vx: (Math.random() - 0.5) * 12,
-        vy: Math.random() * -12 - 3,
-        size: Math.random() * 7 + 4,
-        color: colors[Math.floor(Math.random() * colors.length)],
-        life: 90
+      const pieces = Array.from({ length: 65 }, () => ({
+        x: canvas.width / 2, y: canvas.height / 2,
+        vx: (Math.random() - 0.5) * 11, vy: Math.random() * -11 - 3,
+        size: Math.random() * 7 + 4, color: colors[Math.floor(Math.random() * colors.length)], life: 85
       }));
       function frame() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         let alive = false;
         pieces.forEach(p => {
           if (p.life > 0) {
-            alive = true;
-            p.x += p.vx;
-            p.y += p.vy;
-            p.vy += 0.32;
-            p.life--;
-            ctx.fillStyle = p.color;
-            ctx.globalAlpha = p.life / 90;
+            alive = true; p.x += p.vx; p.y += p.vy; p.vy += 0.34; p.life--;
+            ctx.fillStyle = p.color; ctx.globalAlpha = p.life / 85;
             ctx.fillRect(p.x, p.y, p.size, p.size);
           }
         });
@@ -1137,30 +940,29 @@
       requestAnimationFrame(frame);
     }
 
-    // BUILDER
     const bases = [
-      { name: 'Waffle Hamuru', price: 130 },
-      { name: 'Pufi Pankek', price: 130 }
+      { name: 'Waffle Hamuru', price: 130, kind: 'waffle' },
+      { name: 'Pufi Pankek', price: 130, kind: 'pancake' }
     ];
     const chocos = [
-      { name: 'Sütlü Çikolata', price: 20 },
-      { name: 'Bitter Çikolata', price: 20 },
-      { name: 'Beyaz Çikolata', price: 20 },
-      { name: 'Frambuazlı Çikolata', price: 25 },
-      { name: 'Lotus Kreması', price: 30 }
+      { name: 'Sütlü Çikolata', price: 20, color: '#6f3b24' },
+      { name: 'Bitter Çikolata', price: 20, color: '#3b1c12' },
+      { name: 'Beyaz Çikolata', price: 20, color: '#ead3b0' },
+      { name: 'Frambuazlı Çikolata', price: 25, color: '#e14b7d' },
+      { name: 'Lotus Kreması', price: 30, color: '#c47b3a' }
     ];
     const fruits = [
-      { name: 'Çilek', price: 20 },
-      { name: 'Muz', price: 15 },
-      { name: 'Kivi', price: 15 },
-      { name: 'Orman Meyvesi', price: 25 }
+      { name: 'Çilek Dilimi', price: 20, color: '#e03c5f', icon: '🍓' },
+      { name: 'Muz Dilimi', price: 15, color: '#d4a62a', icon: '🍌' },
+      { name: 'Kivi Dilimi', price: 15, color: '#589c45', icon: '🥝' },
+      { name: 'Orman Meyvesi', price: 25, color: '#7a3e9d', icon: '🫐' }
     ];
     const extras = [
-      { name: 'Antep Fıstığı', price: 30 },
-      { name: 'Fındık Kırığı', price: 15 },
-      { name: 'Oreo', price: 20 },
-      { name: 'Lotus Bisküvi', price: 20 },
-      { name: 'Marshmallow', price: 15 }
+      { name: 'Antep Fıstığı', price: 30, icon: '🌿' },
+      { name: 'Fındık Kırığı', price: 15, icon: '🌰' },
+      { name: 'Oreo', price: 20, icon: '🍪' },
+      { name: 'Lotus Bisküvi', price: 20, icon: '✨' },
+      { name: 'Marshmallow', price: 15, icon: '☁️' }
     ];
 
     let state = { base: null, choco: [], fruit: [], extra: [] };
@@ -1168,9 +970,7 @@
 
     function renderChips(id, items, group, single = false) {
       document.getElementById(id).innerHTML = items.map((item, idx) => `
-        <button class="chip" onclick="toggleChip('${group}', ${idx}, ${single}, this)">
-          ${item.name} (+${item.price}₺)
-        </button>
+        <button class="chip" onclick="toggleChip('${group}', ${idx}, ${single}, this)">${item.name} (+${item.price}₺)</button>
       `).join('');
     }
 
@@ -1188,13 +988,32 @@
       updateBuilder();
     }
 
-    function buildLayersHtml() {
-      let pills = [];
-      if (state.base) pills.push(`<span class="layer-pill layer-base">${state.base.name}</span>`);
-      state.choco.forEach(x => pills.push(`<span class="layer-pill layer-choco">${x.name}</span>`));
-      state.fruit.forEach(x => pills.push(`<span class="layer-pill layer-fruit">${x.name}</span>`));
-      state.extra.forEach(x => pills.push(`<span class="layer-pill layer-extra">${x.name}</span>`));
-      return pills.length ? pills.join('') : '<span style="font-size:0.8rem; color:var(--text-muted);">Henüz seçim yapmadın.</span>';
+    function renderDessertStack(targetId) {
+      const box = document.getElementById(targetId);
+      if (!state.base && !state.choco.length && !state.fruit.length && !state.extra.length) {
+        box.innerHTML = '<div style="font-size:0.8rem; color:var(--text-muted); margin:auto;">Seçim yaptıkça tatlın burada katman katman oluşacak.</div>';
+        return;
+      }
+
+      const extrasHtml = state.extra.length
+        ? `<div class="stack-extras">${state.extra.map(e => `<span class="extra-spark">${e.icon} ${e.name}</span>`).join('')}</div>`
+        : '';
+
+      const fruitsHtml = state.fruit.length
+        ? `<div class="stack-fruits">${state.fruit.map(f => `<span class="fruit-slice" style="background:${f.color};">${f.icon} ${f.name}</span>`).join('')}</div>`
+        : '';
+
+      const chocoBg = state.choco.length
+        ? `linear-gradient(90deg, ${state.choco.map(c => c.color).join(', ')})`
+        : 'transparent';
+      const chocoHtml = state.choco.length
+        ? `<div class="stack-choco" style="background:${chocoBg}; color:${state.choco.length === 1 && state.choco[0].name === 'Beyaz Çikolata' ? '#2c1910' : '#fff'};">${state.choco.map(c => c.name).join(' • ')}</div>`
+        : '';
+
+      const baseClass = state.base && state.base.kind === 'pancake' ? 'stack-base pancake' : 'stack-base';
+      const baseLabel = state.base ? state.base.name : 'Hamur Seçilmedi';
+
+      box.innerHTML = `${extrasHtml}${fruitsHtml}${chocoHtml}<div class="${baseClass}">${baseLabel}</div>`;
     }
 
     function calcTotal() {
@@ -1206,12 +1025,12 @@
     }
 
     function updateBuilder() {
-      document.getElementById('visualLayers').innerHTML = buildLayersHtml();
+      renderDessertStack('dessertStack');
       document.getElementById('builderTotal').textContent = `${calcTotal()} ₺`;
     }
 
     function openWaiterModal() {
-      document.getElementById('waiterLayers').innerHTML = buildLayersHtml();
+      renderDessertStack('waiterStack');
       document.getElementById('waiterTotal').textContent = `${calcTotal()} ₺`;
       document.getElementById('waiterModal').classList.add('open');
     }
@@ -1220,6 +1039,7 @@
     renderChips('chocoChips', chocos, 'choco', false);
     renderChips('fruitChips', fruits, 'fruit', false);
     renderChips('extraChips', extras, 'extra', false);
+    updateBuilder();
   </script>
 </body>
 </html>
