@@ -115,30 +115,38 @@
     .section-title { font-family: 'Fredoka', sans-serif; font-size: 1.35rem; color: var(--text); margin-bottom: 3px; }
     .section-sub { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 14px; }
 
-    .cat-pills { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 14px; scrollbar-width: none; }
-    .cat-pills::-webkit-scrollbar { display: none; }
-    .cat-pill {
-      white-space: nowrap; border: 1.5px solid rgba(232, 76, 147, 0.24);
-      background: #fff; color: var(--text);
-      padding: 9px 15px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+    /* KATEGORİ KARTLARI (İLK EKRAN) */
+    .cat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px; }
+    .cat-card {
+      background: #fff; border: 1.5px solid rgba(232, 76, 147, 0.16);
+      border-radius: 20px; padding: 16px 14px; text-align: left;
+      cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+      box-shadow: 0 6px 16px rgba(145, 62, 102, 0.06);
+      transition: transform 0.15s ease, border-color 0.2s ease;
     }
-    .cat-pill.active {
-      background: linear-gradient(135deg, var(--pink-bright), #ff92b7);
-      color: #fff; border-color: transparent;
+    .cat-card:hover { border-color: var(--pink); }
+    .cat-card:active { transform: scale(0.98); }
+    .cat-card-icon { font-size: 1.7rem; line-height: 1; }
+    .cat-card-title { font-family: 'Fredoka', sans-serif; font-size: 1.02rem; color: var(--text); line-height: 1.25; }
+    .cat-card-meta {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 0.72rem; font-weight: 600; color: var(--pink);
+    }
+    .cat-card-meta span:first-child {
+      color: var(--text-muted); background: #fff0f6; padding: 2px 8px; border-radius: 999px;
     }
 
-    .cat-block { margin-bottom: 22px; }
-    .cat-block:last-child { margin-bottom: 0; }
-    .cat-heading {
-      display: flex; align-items: center; justify-content: space-between;
-      background: linear-gradient(90deg, #ffe4f0 0%, #fff7fa 100%);
-      border-left: 5px solid var(--pink); border-radius: 14px;
-      padding: 10px 14px; margin-bottom: 12px;
-      font-family: 'Fredoka', sans-serif; font-size: 1.15rem; color: var(--text);
+    .cat-toolbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      margin-bottom: 14px;
     }
-    .cat-count {
-      font-family: 'Poppins', sans-serif; font-size: 0.72rem; font-weight: 600;
-      color: var(--pink); background: #fff; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--border);
+    .back-btn {
+      border: 1.5px solid rgba(232, 76, 147, 0.28); background: #fff; color: var(--text);
+      font-family: inherit; font-size: 0.82rem; font-weight: 600;
+      padding: 8px 14px; border-radius: 999px; cursor: pointer;
+    }
+    .active-cat-label {
+      font-family: 'Fredoka', sans-serif; font-size: 1.12rem; color: var(--pink);
     }
 
     .menu-list { display: grid; gap: 10px; }
@@ -230,12 +238,17 @@
       color: #a96300; font-size: 0.82rem; font-weight: 600; padding: 6px 14px; border-radius: 999px;
     }
 
-    .builder-group { margin-bottom: 15px; }
-    .builder-group h4 { font-size: 0.88rem; margin-bottom: 8px; color: var(--pink); }
+    .builder-group { margin-bottom: 16px; }
+    .builder-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .builder-group h4 { font-size: 0.9rem; color: var(--pink); }
+    .limit-badge {
+      font-size: 0.72rem; font-weight: 600; color: #8c4a68;
+      background: #ffe9f3; padding: 2px 9px; border-radius: 999px;
+    }
     .chips { display: flex; flex-wrap: wrap; gap: 7px; }
     .chip {
       border: 1px solid rgba(232, 76, 147, 0.22); background: #fff;
-      color: var(--text); padding: 7px 12px; border-radius: 12px; font-size: 0.79rem; font-weight: 500; cursor: pointer;
+      color: var(--text); padding: 7px 12px; border-radius: 12px; font-size: 0.8rem; font-weight: 500; cursor: pointer;
     }
     .chip.active { background: linear-gradient(135deg, var(--pink-bright), var(--purple)); color: #fff; border-color: transparent; font-weight: 600; }
 
@@ -254,13 +267,8 @@
       background: #fff; border: 1.5px dashed rgba(217, 145, 22, 0.55);
       border-radius: 18px; padding: 14px; margin-top: 12px;
     }
-    .summary-text { font-size: 0.84rem; color: var(--text-muted); line-height: 1.6; }
-    .summary-total {
-      display: flex; justify-content: space-between; align-items: center;
-      margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border);
-      font-weight: 700; font-size: 1.1rem; color: var(--text);
-    }
-    .builder-actions { display: grid; gap: 8px; margin-top: 12px; }
+    .summary-text { font-size: 0.85rem; color: var(--text-muted); line-height: 1.65; }
+    .builder-actions { display: grid; gap: 8px; margin-top: 14px; }
     .wp-btn {
       width: 100%; border: none; background: #25D366; color: #fff;
       font-family: inherit; font-size: 0.94rem; font-weight: 700; padding: 13px; border-radius: 14px; cursor: pointer;
@@ -314,19 +322,8 @@
     <section id="menu" class="section active">
       <div class="glass-card">
         <h2 class="section-title">Menü</h2>
-        <p class="section-sub">İçerik ve not detayları için herhangi bir ürüne dokun.</p>
-        <div class="cat-pills">
-          <button class="cat-pill active" onclick="filterMenu('hepsi', this)">Tümü</button>
-          <button class="cat-pill" onclick="filterMenu('waffle', this)">🧇 Waffle</button>
-          <button class="cat-pill" onclick="filterMenu('krep', this)">🌯 Krep</button>
-          <button class="cat-pill" onclick="filterMenu('pankek', this)">🥞 Pankek</button>
-          <button class="cat-pill" onclick="filterMenu('tatli', this)">🍰 Tatlı</button>
-          <button class="cat-pill" onclick="filterMenu('sandvic', this)">🥪 Soğuk Sandviç</button>
-          <button class="cat-pill" onclick="filterMenu('sicak', this)">☕ Sıcak İçecekler</button>
-          <button class="cat-pill" onclick="filterMenu('soguk', this)">🧋 Soğuk İçecekler</button>
-          <button class="cat-pill" onclick="filterMenu('mesrubat', this)">🥤 Meşrubat & Su</button>
-        </div>
-        <div id="menuContainer"></div>
+        <p class="section-sub" id="menuSub">İncelemek istediğin kategoriyi seç.</p>
+        <div id="menuView"></div>
       </div>
     </section>
 
@@ -356,11 +353,27 @@
     <section id="builder" class="section">
       <div class="glass-card">
         <h2 class="section-title">Kendi Tatlını Oluştur</h2>
-        <p class="section-sub">Seçimlerini yap, masanı ve ismini yazıp doğrudan WhatsApp'tan gönder!</p>
-        <div class="builder-group"><h4>1. Taban Seçimi</h4><div class="chips" id="baseChips"></div></div>
-        <div class="builder-group"><h4>2. Çikolata Seçimi (Çoklu seçilebilir)</h4><div class="chips" id="chocoChips"></div></div>
-        <div class="builder-group"><h4>3. Meyve Seçimi</h4><div class="chips" id="fruitChips"></div></div>
-        <div class="builder-group"><h4>4. Süsleme & Ekstra</h4><div class="chips" id="extraChips"></div></div>
+        <p class="section-sub">Hamurunu, çikolatalarını, meyvelerini ve süslemelerini seçip WhatsApp'tan gönder.</p>
+
+        <div class="builder-group">
+          <div class="builder-head"><h4>1. Hamur Seçimi</h4><span class="limit-badge">1 seçim</span></div>
+          <div class="chips" id="baseChips"></div>
+        </div>
+
+        <div class="builder-group">
+          <div class="builder-head"><h4>2. Çikolatalar</h4><span class="limit-badge" id="chocoCounter">0 / 3</span></div>
+          <div class="chips" id="chocoChips"></div>
+        </div>
+
+        <div class="builder-group">
+          <div class="builder-head"><h4>3. Meyveler</h4><span class="limit-badge" id="fruitCounter">0 / 2</span></div>
+          <div class="chips" id="fruitChips"></div>
+        </div>
+
+        <div class="builder-group">
+          <div class="builder-head"><h4>4. Süslemeler</h4><span class="limit-badge" id="extraCounter">0 / 5</span></div>
+          <div class="chips" id="extraChips"></div>
+        </div>
 
         <div class="order-meta">
           <div class="meta-row">
@@ -387,19 +400,15 @@
           </div>
           <div class="meta-field">
             <label for="orderNote">Not (Opsiyonel)</label>
-            <input id="orderNote" type="text" placeholder="Örn: Az soslu olsun, fıstık olmasın" maxlength="80">
+            <input id="orderNote" type="text" placeholder="Örn: Az soslu olsun" maxlength="80">
           </div>
         </div>
 
         <div class="summary-card">
-          <div style="font-size:0.85rem; font-weight:700; color:var(--pink); margin-bottom:4px;">Sipariş Özeti:</div>
+          <div style="font-size:0.85rem; font-weight:700; color:var(--pink); margin-bottom:4px;">Seçim Özeti:</div>
           <div id="builderSummary" class="summary-text">Henüz seçim yapmadın.</div>
-          <div class="summary-total">
-            <span>Tahmini Tutar</span>
-            <span id="builderTotal" style="color:var(--pink);">0 ₺</span>
-          </div>
           <div class="builder-actions">
-            <button class="wp-btn" onclick="sendBuilderToWhatsApp()">💬 WhatsApp'tan Sipariş Gönder</button>
+            <button class="wp-btn" onclick="sendBuilderToWhatsApp()">💬 WhatsApp'tan Gönder</button>
             <button class="waiter-btn" onclick="openWaiterModal()">📱 Garsona Göster (Tam Ekran)</button>
           </div>
         </div>
@@ -447,11 +456,9 @@
   <div class="modal-overlay" id="waiterModal" onclick="closeModalOnBg(event, 'waiterModal')">
     <div class="modal-card" style="border-color: var(--gold);">
       <button class="modal-close" onclick="closeModal('waiterModal')">✕</button>
-      <div class="modal-el-badge">PUFİ PANCO SİPARİŞ ÖZETİ</div>
+      <div class="modal-el-badge">PUFİ PANCO SEÇİM ÖZETİ</div>
       <h2 style="font-family:Fredoka,sans-serif; font-size:1.45rem; color:var(--text); margin-bottom:10px;">Bunu Hazırlayabilir Miyiz?</h2>
       <div id="waiterSummary" class="summary-text" style="text-align:left; background:#fff0f6; padding:12px; border-radius:14px; color:var(--text);"></div>
-      <div style="font-size:0.82rem; color:var(--text-muted); margin-top:14px;">Tahmini Tutar</div>
-      <div id="waiterTotal" style="font-family:Fredoka,sans-serif; font-size:2rem; color:#b66c00; font-weight:700;">0 ₺</div>
     </div>
   </div>
 
@@ -475,18 +482,17 @@
     }
 
     const categoryMeta = {
-      waffle: '🧇 Waffle Çeşitleri',
-      krep: '🌯 Krep Çeşitleri',
-      pankek: '🥞 Pankek Çeşitleri',
-      tatli: '🍰 Tatlı',
-      sandvic: '🥪 Soğuk Sandviç',
-      sicak: '☕ Sıcak İçecekler & Kahve',
-      soguk: '🧋 Soğuk İçecekler',
-      mesrubat: '🥤 Meşrubat & Su'
+      waffle: { icon: '🧇', title: 'Waffle Çeşitleri' },
+      krep: { icon: '🌯', title: 'Krep Çeşitleri' },
+      pankek: { icon: '🥞', title: 'Pankek Çeşitleri' },
+      tatli: { icon: '🍰', title: 'Tatlı' },
+      sandvic: { icon: '🥪', title: 'Soğuk Sandviç' },
+      sicak: { icon: '☕', title: 'Sıcak İçecekler & Kahve' },
+      soguk: { icon: '🧋', title: 'Soğuk İçecekler' },
+      mesrubat: { icon: '🥤', title: 'Meşrubat & Su' }
     };
 
     const menuItems = [
-      // Waffle Çeşitleri
       { cat: 'waffle', name: 'Klasik Waffle', price: '250 ₺', desc: 'Taze hamurlu klasik waffle', note: 'Her zaman tutan, hiç sıkmayan favori.' },
       { cat: 'waffle', name: 'Tost Waffle', price: '300 ₺', desc: 'Preslenmiş çıtır dokulu waffle', note: 'Kenarı çıtır, içi dopdolu keyif.' },
       { cat: 'waffle', name: 'Kova Waffle', price: '250 ₺', desc: 'Kova sunumlu waffle', note: 'Kaşık kaşık mutluluk arayanlara.' },
@@ -495,7 +501,6 @@
       { cat: 'waffle', name: 'Mini Kruvasan Roll', price: '260 ₺', desc: 'Rulo sunumlu mini kruvasan waffle', note: 'Tek lokmada tatlı sürpriz.' },
       { cat: 'waffle', name: 'Sushi Waffle', price: '280 ₺', desc: 'Dilimli sushi sunumlu waffle', note: 'Masada en çok fotoğraf çekilen tabak.' },
 
-      // Krep Çeşitleri
       { cat: 'krep', name: 'Krep Roll', price: '270 ₺', desc: 'Rulo krep', note: 'Yumuşacık sarılmış tatlı mola.' },
       { cat: 'krep', name: 'Krep Sandviç', price: '265 ₺', desc: 'Sandviç formunda krep', note: 'Doyurucu ve pratik seçim.' },
       { cat: 'krep', name: 'Krep Sushi', price: '270 ₺', desc: 'Dilimli krep sunumu', note: 'Paylaşması en keyifli krep.' },
@@ -504,7 +509,6 @@
       { cat: 'krep', name: 'Çikolatalı Krep', price: '270 ₺', desc: 'Bol çikolatalı krep', note: 'Çikolata krizine birebir.' },
       { cat: 'krep', name: 'Dilim Dilim Krep', price: '280 ₺', desc: 'Dilimlenmiş krep tabağı', note: 'Lokma lokma keyif.' },
 
-      // Pankek Çeşitleri
       { cat: 'pankek', name: 'Oreolu Pankek', price: '250 ₺', desc: 'Oreo dokunuşlu pankek', note: 'Kakaolu bisküvi severlerin favorisi.' },
       { cat: 'pankek', name: 'Bebe Bisküvili Pankek', price: '250 ₺', desc: 'Bebe bisküvili pankek', note: 'En tatlı nostalji.' },
       { cat: 'pankek', name: 'Frambuazlı Pankek', price: '250 ₺', desc: 'Frambuaz aromalı pankek', note: 'Hafif mayhoş, tam kararında.' },
@@ -518,14 +522,12 @@
       { cat: 'pankek', name: 'Ballı Pankek', price: '250 ₺', desc: 'Ballı pankek', note: 'Doğal ve sade kahvaltı/tatlı molası.' },
       { cat: 'pankek', name: 'Antep Fıstıklı Pankek', price: '300 ₺', desc: 'Antep fıstıklı pankek', note: 'Fıstık severlerin baş tacı.' },
 
-      // Tatlı
       { cat: 'tatli', name: 'Browni Bowl', price: '300 ₺', desc: 'Kasede browni tatlısı', note: 'Yoğun kıvamlı kase mutluluğu.' },
       { cat: 'tatli', name: 'San Sebastian', price: '350 ₺', desc: 'San Sebastian cheesecake', note: 'Akışkan içi, karamelize üstü.' },
       { cat: 'tatli', name: 'Cheesecake', price: '330 ₺', desc: 'Klasik cheesecake', note: 'Kahve yanına en yakışan dilim.' },
       { cat: 'tatli', name: 'Kruvasan', price: '300 ₺', desc: 'Katmanlı kruvasan', note: 'Çıtır ve tereyağlı.' },
       { cat: 'tatli', name: 'Kruvasan Roll', price: '300 ₺', desc: 'Rulo kruvasan', note: 'Göz alıcı tatlı sunum.' },
 
-      // Soğuk Sandviç
       { cat: 'sandvic', name: 'Hindi Füme ve Peynirli', price: '250 ₺', desc: 'İnce dilim hindi füme, krem peynir ve yumuşak peynir, marul ve salatalık ile', note: 'Hafif ve dengeli ara öğün.' },
       { cat: 'sandvic', name: 'Dana Jambon ve Salamlı', price: '270 ₺', desc: 'Jambon, salam, domates, yeşillik, maydanoz, salatalık, ezme zeytin', note: 'Bol malzemeli klasik.' },
       { cat: 'sandvic', name: 'Ton Balıklı', price: '260 ₺', desc: 'Konserve ton balığı, soğan, mayonez, marul, domates', note: 'Ferah ve doyurucu.' },
@@ -536,7 +538,6 @@
       { cat: 'sandvic', name: 'Acuka Sandviç', price: '260 ₺', desc: 'Acuka sos, zeytin ezmesi, salam, hindi füme, taze otlar', note: 'Baharatlı ve karakterli.' },
       { cat: 'sandvic', name: 'Ezine Peynirli Kekikli Sandviç', price: '230 ₺', desc: 'Ezine peyniri, salatalık, domates, kekik', note: 'Çanakkale dokunuşlu klasik.' },
 
-      // Sıcak İçecekler & Kahve
       { cat: 'sicak', name: 'Çay', price: '30 ₺', desc: 'Taze dem sıcak çay', note: 'Her sohbetin başlangıcı.' },
       { cat: 'sicak', name: 'Türk Kahvesi', price: '100 ₺', desc: 'Klasik Türk kahvesi', note: 'Köpüğü yerinde, geleneksel.' },
       { cat: 'sicak', name: 'Bitki Çayları', price: '130 ₺', desc: 'Bitki çayı seçenekleri', note: 'Sakin bir mola için.' },
@@ -550,7 +551,6 @@
       { cat: 'sicak', name: 'Salep', price: '130 ₺', desc: 'Sıcak salep', note: 'Serin havalarda birebir.' },
       { cat: 'sicak', name: 'Pumpkin Spice Latte', price: '130 ₺', desc: 'Baharatlı balkabağı aromalı latte', note: 'Mevsimin en keyifli fincanı.' },
 
-      // Soğuk İçecekler
       { cat: 'soguk', name: 'Iced Americano', price: '150 ₺', desc: 'Buzlu americano', note: 'Hızlı ve ferah.' },
       { cat: 'soguk', name: 'Iced Latte', price: '150 ₺', desc: 'Buzlu latte', note: 'Serin sütlü kahve.' },
       { cat: 'soguk', name: 'Iced Mocha', price: '150 ₺', desc: 'Buzlu mocha', note: 'Çikolata + buz.' },
@@ -570,7 +570,6 @@
       { cat: 'soguk', name: 'Sade Soda', price: '40 ₺', desc: 'Sade soda', note: 'Hafif ve gazlı.' },
       { cat: 'soguk', name: 'Limonlu Soda', price: '50 ₺', desc: 'Limonlu soda', note: 'Tatlı sonrası birebir.' },
 
-      // Meşrubat & Su
       { cat: 'mesrubat', name: 'Kola', price: '90 ₺', desc: 'Soğuk kutu kola', note: 'Klasik eşlikçi.' },
       { cat: 'mesrubat', name: 'Fanta', price: '90 ₺', desc: 'Soğuk kutu fanta', note: 'Portakal aromalı.' },
       { cat: 'mesrubat', name: 'Fuse Tea Mango', price: '90 ₺', desc: 'Mango aromalı soğuk çay', note: 'Tropikal esinti.' },
@@ -581,54 +580,72 @@
       { cat: 'mesrubat', name: 'Su', price: '25 ₺', desc: 'İçme suyu', note: 'Her zaman masada.' }
     ];
 
-    function buildProductCardHtml(item) {
-      const idx = menuItems.indexOf(item);
-      return `
-        <div class="product-card" onclick="openProductModal(${idx})">
-          <div class="product-info">
-            <h3>${item.name}</h3>
-            <p class="product-desc">${item.desc}</p>
-          </div>
-          <div class="product-right">
-            <div class="price">${item.price}</div>
-            <span class="detail-hint">Detay →</span>
-          </div>
+    let activeCategory = null;
+
+    function renderMenu() {
+      const view = document.getElementById('menuView');
+      const sub = document.getElementById('menuSub');
+
+      if (!activeCategory) {
+        sub.textContent = 'İncelemek istediğin kategoriyi seç.';
+        view.innerHTML = `<div class="cat-grid">${
+          Object.entries(categoryMeta).map(([key, meta]) => {
+            const count = menuItems.filter(i => i.cat === key).length;
+            return `
+              <button class="cat-card" onclick="selectCategory('${key}')">
+                <div class="cat-card-icon">${meta.icon}</div>
+                <div class="cat-card-title">${meta.title}</div>
+                <div class="cat-card-meta"><span>${count} ürün</span><span>Aç →</span></div>
+              </button>
+            `;
+          }).join('')
+        }</div>`;
+        return;
+      }
+
+      const meta = categoryMeta[activeCategory];
+      const items = menuItems.filter(i => i.cat === activeCategory);
+      sub.textContent = 'Detay ve not için ürüne dokun.';
+      view.innerHTML = `
+        <div class="cat-toolbar">
+          <button class="back-btn" onclick="selectCategory(null)">← Kategoriler</button>
+          <div class="active-cat-label">${meta.icon} ${meta.title}</div>
         </div>
+        <div class="menu-list">${
+          items.map(item => {
+            const idx = menuItems.indexOf(item);
+            return `
+              <div class="product-card" onclick="openProductModal(${idx})">
+                <div class="product-info">
+                  <h3>${item.name}</h3>
+                  <p class="product-desc">${item.desc}</p>
+                </div>
+                <div class="product-right">
+                  <div class="price">${item.price}</div>
+                  <span class="detail-hint">Detay →</span>
+                </div>
+              </div>
+            `;
+          }).join('')
+        }</div>
       `;
     }
 
-    function renderMenu(filter = 'hepsi') {
-      const container = document.getElementById('menuContainer');
-      const cats = filter === 'hepsi' ? Object.keys(categoryMeta) : [filter];
-      container.innerHTML = cats.map(cat => {
-        const items = menuItems.filter(i => i.cat === cat);
-        if (!items.length) return '';
-        return `
-          <div class="cat-block">
-            <div class="cat-heading">
-              <span>${categoryMeta[cat]}</span>
-              <span class="cat-count">${items.length} ürün</span>
-            </div>
-            <div class="menu-list">${items.map(buildProductCardHtml).join('')}</div>
-          </div>
-        `;
-      }).join('');
+    function selectCategory(cat) {
+      activeCategory = cat;
+      renderMenu();
+      document.getElementById('menu').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     function openProductModal(idx) {
       const item = menuItems[idx];
-      document.getElementById('pmCat').textContent = categoryMeta[item.cat];
+      const meta = categoryMeta[item.cat];
+      document.getElementById('pmCat').textContent = `${meta.icon} ${meta.title}`;
       document.getElementById('pmName').textContent = item.name;
       document.getElementById('pmPrice').textContent = item.price;
       document.getElementById('pmNote').textContent = `“${item.note}”`;
       document.getElementById('pmDesc').textContent = item.desc;
       document.getElementById('productModal').classList.add('open');
-    }
-
-    function filterMenu(cat, btn) {
-      document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
-      btn.classList.add('active');
-      renderMenu(cat);
     }
     renderMenu();
 
@@ -761,60 +778,68 @@
       })(t0);
     };
 
-    const bases = [{ name: 'Waffle Hamuru', price: 130 }, { name: 'Pufi Pankek', price: 130 }];
-    const chocos = [
-      { name: 'Sütlü Çikolata', price: 20 }, { name: 'Bitter Çikolata', price: 20 },
-      { name: 'Beyaz Çikolata', price: 20 }, { name: 'Frambuazlı Çikolata', price: 25 },
-      { name: 'Lotus Kreması', price: 30 }
-    ];
-    const fruits = [
-      { name: 'Çilek', price: 20 }, { name: 'Muz', price: 15 },
-      { name: 'Kivi', price: 15 }, { name: 'Orman Meyvesi', price: 25 }
-    ];
+    const bases = ['Waffle hamuru', 'Pankek hamuru', 'Krep hamuru', 'Kruvasan hamuru'];
+    const chocos = ['Antep fıstığı', 'Bitter', 'Frambuaz', 'Beyaz çikolata', 'Sütlü çikolata'];
+    const fruits = ['Çilek', 'Muz', 'Kivi'];
     const extras = [
-      { name: 'Antep Fıstığı', price: 30 }, { name: 'Fındık Kırığı', price: 15 },
-      { name: 'Oreo', price: 20 }, { name: 'Lotus Bisküvi', price: 20 }, { name: 'Marshmallow', price: 15 }
+      'Çakıl taşı', 'Bonibon', 'Fıstık', 'Bebe bisküvisi', 'Tel kadayıf',
+      'Jelibon', 'Sütlü damla çikolata', 'Bitter damla çikolata',
+      'Pasta süsü', 'Hindistan cevizi', 'Pudra şekeri'
     ];
-    let state = { base: null, choco: [], fruit: [], extra: [] };
+
+    const limits = { choco: 3, fruit: 2, extra: 5 };
+    const counterIds = { choco: 'chocoCounter', fruit: 'fruitCounter', extra: 'extraCounter' };
     const groupMap = { base: bases, choco: chocos, fruit: fruits, extra: extras };
+    let state = { base: null, choco: [], fruit: [], extra: [] };
 
     function renderChips(id, items, group, single = false) {
-      document.getElementById(id).innerHTML = items.map((item, idx) => `
-        <button class="chip" onclick="toggleChip('${group}', ${idx}, ${single}, this)">${item.name} (+${item.price}₺)</button>
+      document.getElementById(id).innerHTML = items.map((name, idx) => `
+        <button class="chip" onclick="toggleChip('${group}', ${idx}, ${single}, this)">${name}</button>
       `).join('');
     }
+
     function toggleChip(group, idx, single, btn) {
       const item = groupMap[group][idx];
       if (single) {
         btn.parentElement.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
         btn.classList.add('active');
         state[group] = item;
+        updateBuilder();
+        return;
+      }
+
+      const exists = state[group].includes(item);
+      if (exists) {
+        state[group] = state[group].filter(x => x !== item);
+        btn.classList.remove('active');
       } else {
-        btn.classList.toggle('active');
-        const exists = state[group].find(x => x.name === item.name);
-        state[group] = exists ? state[group].filter(x => x.name !== item.name) : [...state[group], item];
+        const max = limits[group];
+        if (state[group].length >= max) {
+          alert(`Bu bölümde en fazla ${max} seçim yapabilirsin.`);
+          return;
+        }
+        state[group].push(item);
+        btn.classList.add('active');
       }
       updateBuilder();
     }
+
     function buildSummaryHtml() {
       const lines = [];
-      if (state.base) lines.push(`<strong>Taban:</strong> ${state.base.name}`);
-      if (state.choco.length) lines.push(`<strong>Çikolata:</strong> ${state.choco.map(x => x.name).join(', ')}`);
-      if (state.fruit.length) lines.push(`<strong>Meyve:</strong> ${state.fruit.map(x => x.name).join(', ')}`);
-      if (state.extra.length) lines.push(`<strong>Ekstra:</strong> ${state.extra.map(x => x.name).join(', ')}`);
+      if (state.base) lines.push(`<strong>Hamur:</strong> ${state.base}`);
+      if (state.choco.length) lines.push(`<strong>Çikolata:</strong> ${state.choco.join(', ')}`);
+      if (state.fruit.length) lines.push(`<strong>Meyve:</strong> ${state.fruit.join(', ')}`);
+      if (state.extra.length) lines.push(`<strong>Süsleme:</strong> ${state.extra.join(', ')}`);
       return lines.length ? lines.join('<br>') : 'Henüz seçim yapmadın.';
     }
-    function calcTotal() {
-      let total = state.base ? state.base.price : 0;
-      state.choco.forEach(x => total += x.price);
-      state.fruit.forEach(x => total += x.price);
-      state.extra.forEach(x => total += x.price);
-      return total;
-    }
+
     function updateBuilder() {
+      document.getElementById('chocoCounter').textContent = `${state.choco.length} / ${limits.choco}`;
+      document.getElementById('fruitCounter').textContent = `${state.fruit.length} / ${limits.fruit}`;
+      document.getElementById('extraCounter').textContent = `${state.extra.length} / ${limits.extra}`;
       document.getElementById('builderSummary').innerHTML = buildSummaryHtml();
-      document.getElementById('builderTotal').textContent = `${calcTotal()} ₺`;
     }
+
     function openWaiterModal() {
       const masa = document.getElementById('tableSelect').value;
       const isim = document.getElementById('customerName').value.trim();
@@ -822,11 +847,11 @@
       const header = [masa ? `<strong>${masa}</strong>` : '', isim ? `(${isim})` : ''].filter(Boolean).join(' ');
       const extraNote = not ? `<br><strong>Not:</strong> ${not}` : '';
       document.getElementById('waiterSummary').innerHTML = (header ? `${header}<br>` : '') + buildSummaryHtml() + extraNote;
-      document.getElementById('waiterTotal').textContent = `${calcTotal()} ₺`;
       document.getElementById('waiterModal').classList.add('open');
     }
+
     function sendBuilderToWhatsApp() {
-      if (!state.base) return alert('Lütfen önce 1. adımdan taban (Waffle veya Pankek) seçin.');
+      if (!state.base) return alert('Lütfen önce 1. adımdan bir hamur seçin.');
       const masa = document.getElementById('tableSelect').value;
       if (!masa) {
         alert('Lütfen siparişin hangi masaya ait olduğunu seçin.');
@@ -838,25 +863,25 @@
       const saat = new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
       const kod = 'PF-' + Math.floor(100 + Math.random() * 900);
       const lines = [
-        `🧇 *PUFİ PANCO ÖZEL SİPARİŞ* (${kod})`,
+        `🧇 *PUFİ PANCO ÖZEL SEÇİM* (${kod})`,
         `📍 *Masa:* ${masa}`,
         `👤 *Müşteri:* ${isim}`,
         `🕒 *Saat:* ${saat}`,
         ``,
-        `• *Taban:* ${state.base.name}`,
-        state.choco.length ? `• *Çikolata:* ${state.choco.map(x => x.name).join(', ')}` : null,
-        state.fruit.length ? `• *Meyve:* ${state.fruit.map(x => x.name).join(', ')}` : null,
-        state.extra.length ? `• *Ekstra:* ${state.extra.map(x => x.name).join(', ')}` : null,
-        not ? `• *Not:* ${not}` : null,
-        ``,
-        `💰 *Tahmini Tutar:* ${calcTotal()} ₺`
+        `• *Hamur:* ${state.base}`,
+        state.choco.length ? `• *Çikolata:* ${state.choco.join(', ')}` : null,
+        state.fruit.length ? `• *Meyve:* ${state.fruit.join(', ')}` : null,
+        state.extra.length ? `• *Süsleme:* ${state.extra.join(', ')}` : null,
+        not ? `• *Not:* ${not}` : null
       ].filter(Boolean);
       window.open(`https://wa.me/905016760417?text=${encodeURIComponent(lines.join('\n'))}`, '_blank');
     }
+
     renderChips('baseChips', bases, 'base', true);
     renderChips('chocoChips', chocos, 'choco', false);
     renderChips('fruitChips', fruits, 'fruit', false);
     renderChips('extraChips', extras, 'extra', false);
+    updateBuilder();
   </script>
 </body>
 </html>
