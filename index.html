@@ -115,17 +115,14 @@
     .section-title { font-family: 'Fredoka', sans-serif; font-size: 1.35rem; color: var(--text); margin-bottom: 3px; }
     .section-sub { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 14px; }
 
-    /* KATEGORİ KARTLARI (İLK EKRAN) */
     .cat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px; }
     .cat-card {
       background: #fff; border: 1.5px solid rgba(232, 76, 147, 0.16);
       border-radius: 20px; padding: 16px 14px; text-align: left;
       cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
       box-shadow: 0 6px 16px rgba(145, 62, 102, 0.06);
-      transition: transform 0.15s ease, border-color 0.2s ease;
     }
     .cat-card:hover { border-color: var(--pink); }
-    .cat-card:active { transform: scale(0.98); }
     .cat-card-icon { font-size: 1.7rem; line-height: 1; }
     .cat-card-title { font-family: 'Fredoka', sans-serif; font-size: 1.02rem; color: var(--text); line-height: 1.25; }
     .cat-card-meta {
@@ -136,26 +133,24 @@
       color: var(--text-muted); background: #fff0f6; padding: 2px 8px; border-radius: 999px;
     }
 
-    .cat-toolbar {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      margin-bottom: 14px;
-    }
+    .cat-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
     .back-btn {
       border: 1.5px solid rgba(232, 76, 147, 0.28); background: #fff; color: var(--text);
-      font-family: inherit; font-size: 0.82rem; font-weight: 600;
-      padding: 8px 14px; border-radius: 999px; cursor: pointer;
+      font-family: inherit; font-size: 0.82rem; font-weight: 600; padding: 8px 14px; border-radius: 999px; cursor: pointer;
     }
-    .active-cat-label {
-      font-family: 'Fredoka', sans-serif; font-size: 1.12rem; color: var(--pink);
-    }
+    .active-cat-label { font-family: 'Fredoka', sans-serif; font-size: 1.12rem; color: var(--pink); }
 
     .menu-list { display: grid; gap: 10px; }
     .product-card {
-      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      display: flex; align-items: center; gap: 12px;
       background: #fff; border: 1px solid rgba(232, 76, 147, 0.14); border-radius: 16px;
-      padding: 12px 14px; box-shadow: 0 5px 14px rgba(145, 62, 102, 0.05); cursor: pointer;
+      padding: 10px 12px; box-shadow: 0 5px 14px rgba(145, 62, 102, 0.05); cursor: pointer;
     }
     .product-card:hover { border-color: var(--pink); }
+    .product-thumb {
+      width: 58px; height: 58px; border-radius: 12px; object-fit: cover; flex-shrink: 0;
+      background: #fff0f6; border: 1px solid var(--border);
+    }
     .product-info { flex: 1; min-width: 0; }
     .product-info h3 { font-family: 'Fredoka', sans-serif; font-size: 1rem; color: var(--text); line-height: 1.25; }
     .product-desc { font-size: 0.75rem; color: var(--text-muted); line-height: 1.38; margin-top: 3px; }
@@ -190,6 +185,7 @@
       position: absolute; top: 14px; right: 14px; width: 32px; height: 32px; border-radius: 50%;
       border: 1px solid var(--border); background: #fff0f6; color: var(--text); font-size: 1rem; cursor: pointer;
     }
+    .modal-img { width: 100%; height: 175px; object-fit: cover; border-radius: 16px; margin-bottom: 12px; display: none; }
     .modal-el-badge {
       display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 4px 12px;
       border-radius: 999px; background: #ffe4f0; color: var(--pink); margin-bottom: 10px;
@@ -359,17 +355,14 @@
           <div class="builder-head"><h4>1. Hamur Seçimi</h4><span class="limit-badge">1 seçim</span></div>
           <div class="chips" id="baseChips"></div>
         </div>
-
         <div class="builder-group">
           <div class="builder-head"><h4>2. Çikolatalar</h4><span class="limit-badge" id="chocoCounter">0 / 3</span></div>
           <div class="chips" id="chocoChips"></div>
         </div>
-
         <div class="builder-group">
           <div class="builder-head"><h4>3. Meyveler</h4><span class="limit-badge" id="fruitCounter">0 / 2</span></div>
           <div class="chips" id="fruitChips"></div>
         </div>
-
         <div class="builder-group">
           <div class="builder-head"><h4>4. Süslemeler</h4><span class="limit-badge" id="extraCounter">0 / 5</span></div>
           <div class="chips" id="extraChips"></div>
@@ -430,6 +423,7 @@
   <div class="modal-overlay" id="productModal" onclick="closeModalOnBg(event, 'productModal')">
     <div class="modal-card">
       <button class="modal-close" onclick="closeModal('productModal')">✕</button>
+      <img id="pmImg" class="modal-img" src="" alt="">
       <div class="modal-el-badge" id="pmCat"></div>
       <h2 id="pmName" style="font-family:Fredoka,sans-serif; font-size:1.5rem; color:var(--text);"></h2>
       <div id="pmPrice" style="font-family:Fredoka,sans-serif; font-size:1.25rem; color:#b66c00; margin-top:4px;"></div>
@@ -463,6 +457,9 @@
   </div>
 
   <script>
+    // Google Sheets "Web'de yayınla -> CSV" bağlantısını buraya yapıştır
+    const SHEETS_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vT6RSn2N7W2sD6MV1ZugCVNfyGcIonthVbqquU6hwmmyzU-1g6HFkeF3elqkKC0M5maofmeHCP4CZ4V/pub?gid=0&single=true&output=csv';
+
     window.addEventListener('load', () => setTimeout(() => document.getElementById('splash').classList.add('hide'), 900));
 
     const urlMasa = new URLSearchParams(window.location.search).get('masa');
@@ -492,95 +489,147 @@
       mesrubat: { icon: '🥤', title: 'Meşrubat & Su' }
     };
 
-    const menuItems = [
-      { cat: 'waffle', name: 'Klasik Waffle', price: '250 ₺', desc: 'Taze hamurlu klasik waffle', note: 'Her zaman tutan, hiç sıkmayan favori.' },
-      { cat: 'waffle', name: 'Tost Waffle', price: '300 ₺', desc: 'Preslenmiş çıtır dokulu waffle', note: 'Kenarı çıtır, içi dopdolu keyif.' },
-      { cat: 'waffle', name: 'Kova Waffle', price: '250 ₺', desc: 'Kova sunumlu waffle', note: 'Kaşık kaşık mutluluk arayanlara.' },
-      { cat: 'waffle', name: 'Bubble Bardak Waffle', price: '200 ₺', desc: 'Bardakta pratik bubble waffle', note: 'Yürürken bile keyfini kaçırmayan seçenek.' },
-      { cat: 'waffle', name: 'Mini Kruvasan Waffle', price: '260 ₺', desc: 'Mini kruvasan formunda waffle', note: 'Katmanlı ve iddialı bir dokunuş.' },
-      { cat: 'waffle', name: 'Mini Kruvasan Roll', price: '260 ₺', desc: 'Rulo sunumlu mini kruvasan waffle', note: 'Tek lokmada tatlı sürpriz.' },
-      { cat: 'waffle', name: 'Sushi Waffle', price: '280 ₺', desc: 'Dilimli sushi sunumlu waffle', note: 'Masada en çok fotoğraf çekilen tabak.' },
-
-      { cat: 'krep', name: 'Krep Roll', price: '270 ₺', desc: 'Rulo krep', note: 'Yumuşacık sarılmış tatlı mola.' },
-      { cat: 'krep', name: 'Krep Sandviç', price: '265 ₺', desc: 'Sandviç formunda krep', note: 'Doyurucu ve pratik seçim.' },
-      { cat: 'krep', name: 'Krep Sushi', price: '270 ₺', desc: 'Dilimli krep sunumu', note: 'Paylaşması en keyifli krep.' },
-      { cat: 'krep', name: 'Krep Special', price: '270 ₺', desc: 'Özel sunum krep', note: 'Şefin en iddialı krep yorumu.' },
-      { cat: 'krep', name: 'Çilekli Krep', price: '270 ₺', desc: 'Taze çilekli krep', note: 'Ferah ve tatlı dengesi yerinde.' },
-      { cat: 'krep', name: 'Çikolatalı Krep', price: '270 ₺', desc: 'Bol çikolatalı krep', note: 'Çikolata krizine birebir.' },
-      { cat: 'krep', name: 'Dilim Dilim Krep', price: '280 ₺', desc: 'Dilimlenmiş krep tabağı', note: 'Lokma lokma keyif.' },
-
-      { cat: 'pankek', name: 'Oreolu Pankek', price: '250 ₺', desc: 'Oreo dokunuşlu pankek', note: 'Kakaolu bisküvi severlerin favorisi.' },
-      { cat: 'pankek', name: 'Bebe Bisküvili Pankek', price: '250 ₺', desc: 'Bebe bisküvili pankek', note: 'En tatlı nostalji.' },
-      { cat: 'pankek', name: 'Frambuazlı Pankek', price: '250 ₺', desc: 'Frambuaz aromalı pankek', note: 'Hafif mayhoş, tam kararında.' },
-      { cat: 'pankek', name: 'Çilekli Pankek', price: '250 ₺', desc: 'Çilekli pankek', note: 'Bahar gibi hafif ve tatlı.' },
-      { cat: 'pankek', name: 'Muzlu Pankek', price: '250 ₺', desc: 'Muzlu pankek', note: 'Klasik ve yumuşacık ikili.' },
-      { cat: 'pankek', name: 'Çikolatalı Pankek', price: '250 ₺', desc: 'Çikolatalı pankek', note: 'Sıcak pankek + yoğun çikolata.' },
-      { cat: 'pankek', name: 'Karamelli Pankek', price: '250 ₺', desc: 'Karamelli pankek', note: 'Tatlı karamel sevenlere.' },
-      { cat: 'pankek', name: 'Beyaz Çikolatalı Pankek', price: '250 ₺', desc: 'Beyaz çikolatalı pankek', note: 'Yumuşak ve kremamsı bitiş.' },
-      { cat: 'pankek', name: 'Fındıklı Pankek', price: '250 ₺', desc: 'Fındıklı pankek', note: 'Kavrulmuş fındık aromasıyla.' },
-      { cat: 'pankek', name: 'Lotuslu Pankek', price: '250 ₺', desc: 'Lotuslu pankek', note: 'Karamelize bisküvi tutkunlarına.' },
-      { cat: 'pankek', name: 'Ballı Pankek', price: '250 ₺', desc: 'Ballı pankek', note: 'Doğal ve sade kahvaltı/tatlı molası.' },
-      { cat: 'pankek', name: 'Antep Fıstıklı Pankek', price: '300 ₺', desc: 'Antep fıstıklı pankek', note: 'Fıstık severlerin baş tacı.' },
-
-      { cat: 'tatli', name: 'Browni Bowl', price: '300 ₺', desc: 'Kasede browni tatlısı', note: 'Yoğun kıvamlı kase mutluluğu.' },
-      { cat: 'tatli', name: 'San Sebastian', price: '350 ₺', desc: 'San Sebastian cheesecake', note: 'Akışkan içi, karamelize üstü.' },
-      { cat: 'tatli', name: 'Cheesecake', price: '330 ₺', desc: 'Klasik cheesecake', note: 'Kahve yanına en yakışan dilim.' },
-      { cat: 'tatli', name: 'Kruvasan', price: '300 ₺', desc: 'Katmanlı kruvasan', note: 'Çıtır ve tereyağlı.' },
-      { cat: 'tatli', name: 'Kruvasan Roll', price: '300 ₺', desc: 'Rulo kruvasan', note: 'Göz alıcı tatlı sunum.' },
-
-      { cat: 'sandvic', name: 'Hindi Füme ve Peynirli', price: '250 ₺', desc: 'İnce dilim hindi füme, krem peynir ve yumuşak peynir, marul ve salatalık ile', note: 'Hafif ve dengeli ara öğün.' },
-      { cat: 'sandvic', name: 'Dana Jambon ve Salamlı', price: '270 ₺', desc: 'Jambon, salam, domates, yeşillik, maydanoz, salatalık, ezme zeytin', note: 'Bol malzemeli klasik.' },
-      { cat: 'sandvic', name: 'Ton Balıklı', price: '260 ₺', desc: 'Konserve ton balığı, soğan, mayonez, marul, domates', note: 'Ferah ve doyurucu.' },
-      { cat: 'sandvic', name: 'Ekmek Arası Kahvaltı', price: '240 ₺', desc: 'Beyaz peynir, kaşar, labne, domates, salatalık, zeytin ve taze otlar', note: 'Günün her saatine kahvaltı.' },
-      { cat: 'sandvic', name: 'Peynirli Gurme', price: '240 ₺', desc: 'Beyaz peynir, kaşar, labne, taze otlar', note: 'Peynir severlere sade lezzet.' },
-      { cat: 'sandvic', name: 'Tatlı Sandviç', price: '280 ₺', desc: 'Muz, çilek, sütlü çikolata, fıstık, fındık, Hindistan cevizi', note: 'Sandviç formunda tatlı sürpriz.' },
-      { cat: 'sandvic', name: 'Köy Kahvaltısı', price: '230 ₺', desc: 'Peynir, zeytin, roka, domates, salatalık, biber', note: 'Memleket esintili taze seçim.' },
-      { cat: 'sandvic', name: 'Acuka Sandviç', price: '260 ₺', desc: 'Acuka sos, zeytin ezmesi, salam, hindi füme, taze otlar', note: 'Baharatlı ve karakterli.' },
-      { cat: 'sandvic', name: 'Ezine Peynirli Kekikli Sandviç', price: '230 ₺', desc: 'Ezine peyniri, salatalık, domates, kekik', note: 'Çanakkale dokunuşlu klasik.' },
-
-      { cat: 'sicak', name: 'Çay', price: '30 ₺', desc: 'Taze dem sıcak çay', note: 'Her sohbetin başlangıcı.' },
-      { cat: 'sicak', name: 'Türk Kahvesi', price: '100 ₺', desc: 'Klasik Türk kahvesi', note: 'Köpüğü yerinde, geleneksel.' },
-      { cat: 'sicak', name: 'Bitki Çayları', price: '130 ₺', desc: 'Bitki çayı seçenekleri', note: 'Sakin bir mola için.' },
-      { cat: 'sicak', name: 'Americano', price: '130 ₺', desc: 'Espresso ve sıcak su', note: 'Net ve dengeli kahve.' },
-      { cat: 'sicak', name: 'Cappuccino', price: '130 ₺', desc: 'Espresso ve süt köpüğü', note: 'Kadifemsi köpük.' },
-      { cat: 'sicak', name: 'Flat White', price: '130 ₺', desc: 'Yoğun espresso ve mikro süt', note: 'Kahve tadı önde.' },
-      { cat: 'sicak', name: 'Latte', price: '130 ₺', desc: 'Sütlü espresso', note: 'Yumuşak içim.' },
-      { cat: 'sicak', name: 'Caramel Latte', price: '130 ₺', desc: 'Karamelli latte', note: 'Tatlı kahve molası.' },
-      { cat: 'sicak', name: 'White Chocolate Mocha', price: '130 ₺', desc: 'Beyaz çikolatalı mocha', note: 'Tatlı ve kremamsı.' },
-      { cat: 'sicak', name: 'Filtre Kahve', price: '130 ₺', desc: 'Taze dem filtre kahve', note: 'Gün boyu eşlikçi.' },
-      { cat: 'sicak', name: 'Salep', price: '130 ₺', desc: 'Sıcak salep', note: 'Serin havalarda birebir.' },
-      { cat: 'sicak', name: 'Pumpkin Spice Latte', price: '130 ₺', desc: 'Baharatlı balkabağı aromalı latte', note: 'Mevsimin en keyifli fincanı.' },
-
-      { cat: 'soguk', name: 'Iced Americano', price: '150 ₺', desc: 'Buzlu americano', note: 'Hızlı ve ferah.' },
-      { cat: 'soguk', name: 'Iced Latte', price: '150 ₺', desc: 'Buzlu latte', note: 'Serin sütlü kahve.' },
-      { cat: 'soguk', name: 'Iced Mocha', price: '150 ₺', desc: 'Buzlu mocha', note: 'Çikolata + buz.' },
-      { cat: 'soguk', name: 'Iced Caramel Latte', price: '150 ₺', desc: 'Buzlu karamelli latte', note: 'Tatlı ferahlık.' },
-      { cat: 'soguk', name: 'Iced White Chocolate Mocha', price: '150 ₺', desc: 'Buzlu beyaz çikolatalı mocha', note: 'Kremamsı soğuk seçenek.' },
-      { cat: 'soguk', name: 'Milkshake', price: '160 ₺', desc: 'Soğuk milkshake', note: 'Tatlı yanına kıvamlı eşlikçi.' },
-      { cat: 'soguk', name: 'Oreo Shake', price: '170 ₺', desc: 'Oreolu shake', note: 'Bisküvi parçalı.' },
-      { cat: 'soguk', name: 'Frozen', price: '160 ₺', desc: 'Buzlu frozen içecek', note: 'Tek yudumda serinlik.' },
-      { cat: 'soguk', name: 'Bubble Tea', price: '170 ₺', desc: 'Bubble tea', note: 'Eğlenceli dokulu.' },
-      { cat: 'soguk', name: 'Iced Matcha', price: '170 ₺', desc: 'Buzlu matcha', note: 'Farklı ve enerjik.' },
-      { cat: 'soguk', name: 'Smoothie', price: '160 ₺', desc: 'Meyveli smoothie', note: 'Meyve dolu bardak.' },
-      { cat: 'soguk', name: 'Strawberry Milkshake', price: '170 ₺', desc: 'Çilekli milkshake', note: 'Pembe tatlı keyfi.' },
-      { cat: 'soguk', name: 'Virgin Mojito', price: '140 ₺', desc: 'Alkolsüz mojito', note: 'Nane ve limon ferahlığı.' },
-      { cat: 'soguk', name: 'Portakal Suyu', price: '120 ₺', desc: 'Soğuk portakal suyu', note: 'C vitamini molası.' },
-      { cat: 'soguk', name: 'Limonata', price: '120 ₺', desc: 'Soğuk limonata', note: 'Ekşi-ferah denge.' },
-      { cat: 'soguk', name: 'Maden Suyu', price: '40 ₺', desc: 'Doğal maden suyu', note: 'Sade ferahlık.' },
-      { cat: 'soguk', name: 'Sade Soda', price: '40 ₺', desc: 'Sade soda', note: 'Hafif ve gazlı.' },
-      { cat: 'soguk', name: 'Limonlu Soda', price: '50 ₺', desc: 'Limonlu soda', note: 'Tatlı sonrası birebir.' },
-
-      { cat: 'mesrubat', name: 'Kola', price: '90 ₺', desc: 'Soğuk kutu kola', note: 'Klasik eşlikçi.' },
-      { cat: 'mesrubat', name: 'Fanta', price: '90 ₺', desc: 'Soğuk kutu fanta', note: 'Portakal aromalı.' },
-      { cat: 'mesrubat', name: 'Fuse Tea Mango', price: '90 ₺', desc: 'Mango aromalı soğuk çay', note: 'Tropikal esinti.' },
-      { cat: 'mesrubat', name: 'Fuse Tea Şeftali', price: '90 ₺', desc: 'Şeftali aromalı soğuk çay', note: 'Yumuşak meyve.' },
-      { cat: 'mesrubat', name: 'Fuse Tea Karpuz Çilek', price: '90 ₺', desc: 'Karpuz ve çilek aromalı soğuk çay', note: 'Yaz ferahlığı.' },
-      { cat: 'mesrubat', name: 'Capri Sun', price: '50 ₺', desc: 'Meyveli içecek', note: 'Pratik paket.' },
-      { cat: 'mesrubat', name: 'Link', price: '50 ₺', desc: 'Meyveli içecek', note: 'Klasik lezzet.' },
-      { cat: 'mesrubat', name: 'Su', price: '25 ₺', desc: 'İçme suyu', note: 'Her zaman masada.' }
+    const fallbackMenuItems = [
+      { cat: 'waffle', name: 'Klasik Waffle', price: '250 ₺', desc: 'Taze hamurlu klasik waffle', note: 'Her zaman tutan, hiç sıkmayan favori.', img: '' },
+      { cat: 'waffle', name: 'Tost Waffle', price: '300 ₺', desc: 'Preslenmiş çıtır dokulu waffle', note: 'Kenarı çıtır, içi dopdolu keyif.', img: '' },
+      { cat: 'waffle', name: 'Kova Waffle', price: '250 ₺', desc: 'Kova sunumlu waffle', note: 'Kaşık kaşık mutluluk arayanlara.', img: '' },
+      { cat: 'waffle', name: 'Bubble Bardak Waffle', price: '200 ₺', desc: 'Bardakta pratik bubble waffle', note: 'Yürürken bile keyfini kaçırmayan seçenek.', img: '' },
+      { cat: 'waffle', name: 'Mini Kruvasan Waffle', price: '260 ₺', desc: 'Mini kruvasan formunda waffle', note: 'Katmanlı ve iddialı bir dokunuş.', img: '' },
+      { cat: 'waffle', name: 'Mini Kruvasan Roll', price: '260 ₺', desc: 'Rulo sunumlu mini kruvasan waffle', note: 'Tek lokmada tatlı sürpriz.', img: '' },
+      { cat: 'waffle', name: 'Sushi Waffle', price: '280 ₺', desc: 'Dilimli sushi sunumlu waffle', note: 'Masada en çok fotoğraf çekilen tabak.', img: '' },
+      { cat: 'krep', name: 'Krep Roll', price: '270 ₺', desc: 'Rulo krep', note: 'Yumuşacık sarılmış tatlı mola.', img: '' },
+      { cat: 'krep', name: 'Krep Sandviç', price: '265 ₺', desc: 'Sandviç formunda krep', note: 'Doyurucu ve pratik seçim.', img: '' },
+      { cat: 'krep', name: 'Krep Sushi', price: '270 ₺', desc: 'Dilimli krep sunumu', note: 'Paylaşması en keyifli krep.', img: '' },
+      { cat: 'krep', name: 'Krep Special', price: '270 ₺', desc: 'Özel sunum krep', note: 'Şefin en iddialı krep yorumu.', img: '' },
+      { cat: 'krep', name: 'Çilekli Krep', price: '270 ₺', desc: 'Taze çilekli krep', note: 'Ferah ve tatlı dengesi yerinde.', img: '' },
+      { cat: 'krep', name: 'Çikolatalı Krep', price: '270 ₺', desc: 'Bol çikolatalı krep', note: 'Çikolata krizine birebir.', img: '' },
+      { cat: 'krep', name: 'Dilim Dilim Krep', price: '280 ₺', desc: 'Dilimlenmiş krep tabağı', note: 'Lokma lokma keyif.', img: '' },
+      { cat: 'pankek', name: 'Oreolu Pankek', price: '250 ₺', desc: 'Oreo dokunuşlu pankek', note: 'Kakaolu bisküvi severlerin favorisi.', img: '' },
+      { cat: 'pankek', name: 'Bebe Bisküvili Pankek', price: '250 ₺', desc: 'Bebe bisküvili pankek', note: 'En tatlı nostalji.', img: '' },
+      { cat: 'pankek', name: 'Frambuazlı Pankek', price: '250 ₺', desc: 'Frambuaz aromalı pankek', note: 'Hafif mayhoş, tam kararında.', img: '' },
+      { cat: 'pankek', name: 'Çilekli Pankek', price: '250 ₺', desc: 'Çilekli pankek', note: 'Bahar gibi hafif ve tatlı.', img: '' },
+      { cat: 'pankek', name: 'Muzlu Pankek', price: '250 ₺', desc: 'Muzlu pankek', note: 'Klasik ve yumuşacık ikili.', img: '' },
+      { cat: 'pankek', name: 'Çikolatalı Pankek', price: '250 ₺', desc: 'Çikolatalı pankek', note: 'Sıcak pankek + yoğun çikolata.', img: '' },
+      { cat: 'pankek', name: 'Karamelli Pankek', price: '250 ₺', desc: 'Karamelli pankek', note: 'Tatlı karamel sevenlere.', img: '' },
+      { cat: 'pankek', name: 'Beyaz Çikolatalı Pankek', price: '250 ₺', desc: 'Beyaz çikolatalı pankek', note: 'Yumuşak ve kremamsı bitiş.', img: '' },
+      { cat: 'pankek', name: 'Fındıklı Pankek', price: '250 ₺', desc: 'Fındıklı pankek', note: 'Kavrulmuş fındık aromasıyla.', img: '' },
+      { cat: 'pankek', name: 'Lotuslu Pankek', price: '250 ₺', desc: 'Lotuslu pankek', note: 'Karamelize bisküvi tutkunlarına.', img: '' },
+      { cat: 'pankek', name: 'Ballı Pankek', price: '250 ₺', desc: 'Ballı pankek', note: 'Doğal ve sade kahvaltı/tatlı molası.', img: '' },
+      { cat: 'pankek', name: 'Antep Fıstıklı Pankek', price: '300 ₺', desc: 'Antep fıstıklı pankek', note: 'Fıstık severlerin baş tacı.', img: '' },
+      { cat: 'tatli', name: 'Browni Bowl', price: '300 ₺', desc: 'Kasede browni tatlısı', note: 'Yoğun kıvamlı kase mutluluğu.', img: '' },
+      { cat: 'tatli', name: 'San Sebastian', price: '350 ₺', desc: 'San Sebastian cheesecake', note: 'Akışkan içi, karamelize üstü.', img: '' },
+      { cat: 'tatli', name: 'Cheesecake', price: '330 ₺', desc: 'Klasik cheesecake', note: 'Kahve yanına en yakışan dilim.', img: '' },
+      { cat: 'tatli', name: 'Kruvasan', price: '300 ₺', desc: 'Katmanlı kruvasan', note: 'Çıtır ve tereyağlı.', img: '' },
+      { cat: 'tatli', name: 'Kruvasan Roll', price: '300 ₺', desc: 'Rulo kruvasan', note: 'Göz alıcı tatlı sunum.', img: '' },
+      { cat: 'sandvic', name: 'Hindi Füme ve Peynirli', price: '250 ₺', desc: 'İnce dilim hindi füme, krem peynir ve yumuşak peynir, marul ve salatalık ile', note: 'Hafif ve dengeli ara öğün.', img: '' },
+      { cat: 'sandvic', name: 'Dana Jambon ve Salamlı', price: '270 ₺', desc: 'Jambon, salam, domates, yeşillik, maydanoz, salatalık, ezme zeytin', note: 'Bol malzemeli klasik.', img: '' },
+      { cat: 'sandvic', name: 'Ton Balıklı', price: '260 ₺', desc: 'Konserve ton balığı, soğan, mayonez, marul, domates', note: 'Ferah ve doyurucu.', img: '' },
+      { cat: 'sandvic', name: 'Ekmek Arası Kahvaltı', price: '240 ₺', desc: 'Beyaz peynir, kaşar, labne, domates, salatalık, zeytin ve taze otlar', note: 'Günün her saatine kahvaltı.', img: '' },
+      { cat: 'sandvic', name: 'Peynirli Gurme', price: '240 ₺', desc: 'Beyaz peynir, kaşar, labne, taze otlar', note: 'Peynir severlere sade lezzet.', img: '' },
+      { cat: 'sandvic', name: 'Tatlı Sandviç', price: '280 ₺', desc: 'Muz, çilek, sütlü çikolata, fıstık, fındık, Hindistan cevizi', note: 'Sandviç formunda tatlı sürpriz.', img: '' },
+      { cat: 'sandvic', name: 'Köy Kahvaltısı', price: '230 ₺', desc: 'Peynir, zeytin, roka, domates, salatalık, biber', note: 'Memleket esintili taze seçim.', img: '' },
+      { cat: 'sandvic', name: 'Acuka Sandviç', price: '260 ₺', desc: 'Acuka sos, zeytin ezmesi, salam, hindi füme, taze otlar', note: 'Baharatlı ve karakterli.', img: '' },
+      { cat: 'sandvic', name: 'Ezine Peynirli Kekikli Sandviç', price: '230 ₺', desc: 'Ezine peyniri, salatalık, domates, kekik', note: 'Çanakkale dokunuşlu klasik.', img: '' },
+      { cat: 'sicak', name: 'Çay', price: '30 ₺', desc: 'Taze dem sıcak çay', note: 'Her sohbetin başlangıcı.', img: '' },
+      { cat: 'sicak', name: 'Türk Kahvesi', price: '100 ₺', desc: 'Klasik Türk kahvesi', note: 'Köpüğü yerinde, geleneksel.', img: '' },
+      { cat: 'sicak', name: 'Bitki Çayları', price: '130 ₺', desc: 'Bitki çayı seçenekleri', note: 'Sakin bir mola için.', img: '' },
+      { cat: 'sicak', name: 'Americano', price: '130 ₺', desc: 'Espresso ve sıcak su', note: 'Net ve dengeli kahve.', img: '' },
+      { cat: 'sicak', name: 'Cappuccino', price: '130 ₺', desc: 'Espresso ve süt köpüğü', note: 'Kadifemsi köpük.', img: '' },
+      { cat: 'sicak', name: 'Flat White', price: '130 ₺', desc: 'Yoğun espresso ve mikro süt', note: 'Kahve tadı önde.', img: '' },
+      { cat: 'sicak', name: 'Latte', price: '130 ₺', desc: 'Sütlü espresso', note: 'Yumuşak içim.', img: '' },
+      { cat: 'sicak', name: 'Caramel Latte', price: '130 ₺', desc: 'Karamelli latte', note: 'Tatlı kahve molası.', img: '' },
+      { cat: 'sicak', name: 'White Chocolate Mocha', price: '130 ₺', desc: 'Beyaz çikolatalı mocha', note: 'Tatlı ve kremamsı.', img: '' },
+      { cat: 'sicak', name: 'Filtre Kahve', price: '130 ₺', desc: 'Taze dem filtre kahve', note: 'Gün boyu eşlikçi.', img: '' },
+      { cat: 'sicak', name: 'Salep', price: '130 ₺', desc: 'Sıcak salep', note: 'Serin havalarda birebir.', img: '' },
+      { cat: 'sicak', name: 'Pumpkin Spice Latte', price: '130 ₺', desc: 'Baharatlı balkabağı aromalı latte', note: 'Mevsimin en keyifli fincanı.', img: '' },
+      { cat: 'soguk', name: 'Iced Americano', price: '150 ₺', desc: 'Buzlu americano', note: 'Hızlı ve ferah.', img: '' },
+      { cat: 'soguk', name: 'Iced Latte', price: '150 ₺', desc: 'Buzlu latte', note: 'Serin sütlü kahve.', img: '' },
+      { cat: 'soguk', name: 'Iced Mocha', price: '150 ₺', desc: 'Buzlu mocha', note: 'Çikolata + buz.', img: '' },
+      { cat: 'soguk', name: 'Iced Caramel Latte', price: '150 ₺', desc: 'Buzlu karamelli latte', note: 'Tatlı ferahlık.', img: '' },
+      { cat: 'soguk', name: 'Iced White Chocolate Mocha', price: '150 ₺', desc: 'Buzlu beyaz çikolatalı mocha', note: 'Kremamsı soğuk seçenek.', img: '' },
+      { cat: 'soguk', name: 'Milkshake', price: '160 ₺', desc: 'Soğuk milkshake', note: 'Tatlı yanına kıvamlı eşlikçi.', img: '' },
+      { cat: 'soguk', name: 'Oreo Shake', price: '170 ₺', desc: 'Oreolu shake', note: 'Bisküvi parçalı.', img: '' },
+      { cat: 'soguk', name: 'Frozen', price: '160 ₺', desc: 'Buzlu frozen içecek', note: 'Tek yudumda serinlik.', img: '' },
+      { cat: 'soguk', name: 'Bubble Tea', price: '170 ₺', desc: 'Bubble tea', note: 'Eğlenceli dokulu.', img: '' },
+      { cat: 'soguk', name: 'Iced Matcha', price: '170 ₺', desc: 'Buzlu matcha', note: 'Farklı ve enerjik.', img: '' },
+      { cat: 'soguk', name: 'Smoothie', price: '160 ₺', desc: 'Meyveli smoothie', note: 'Meyve dolu bardak.', img: '' },
+      { cat: 'soguk', name: 'Strawberry Milkshake', price: '170 ₺', desc: 'Çilekli milkshake', note: 'Pembe tatlı keyfi.', img: '' },
+      { cat: 'soguk', name: 'Virgin Mojito', price: '140 ₺', desc: 'Alkolsüz mojito', note: 'Nane ve limon ferahlığı.', img: '' },
+      { cat: 'soguk', name: 'Portakal Suyu', price: '120 ₺', desc: 'Soğuk portakal suyu', note: 'C vitamini molası.', img: '' },
+      { cat: 'soguk', name: 'Limonata', price: '120 ₺', desc: 'Soğuk limonata', note: 'Ekşi-ferah denge.', img: '' },
+      { cat: 'soguk', name: 'Maden Suyu', price: '40 ₺', desc: 'Doğal maden suyu', note: 'Sade ferahlık.', img: '' },
+      { cat: 'soguk', name: 'Sade Soda', price: '40 ₺', desc: 'Sade soda', note: 'Hafif ve gazlı.', img: '' },
+      { cat: 'soguk', name: 'Limonlu Soda', price: '50 ₺', desc: 'Limonlu soda', note: 'Tatlı sonrası birebir.', img: '' },
+      { cat: 'mesrubat', name: 'Kola', price: '90 ₺', desc: 'Soğuk kutu kola', note: 'Klasik eşlikçi.', img: '' },
+      { cat: 'mesrubat', name: 'Fanta', price: '90 ₺', desc: 'Soğuk kutu fanta', note: 'Portakal aromalı.', img: '' },
+      { cat: 'mesrubat', name: 'Fuse Tea Mango', price: '90 ₺', desc: 'Mango aromalı soğuk çay', note: 'Tropikal esinti.', img: '' },
+      { cat: 'mesrubat', name: 'Fuse Tea Şeftali', price: '90 ₺', desc: 'Şeftali aromalı soğuk çay', note: 'Yumuşak meyve.', img: '' },
+      { cat: 'mesrubat', name: 'Fuse Tea Karpuz Çilek', price: '90 ₺', desc: 'Karpuz ve çilek aromalı soğuk çay', note: 'Yaz ferahlığı.', img: '' },
+      { cat: 'mesrubat', name: 'Capri Sun', price: '50 ₺', desc: 'Meyveli içecek', note: 'Pratik paket.', img: '' },
+      { cat: 'mesrubat', name: 'Link', price: '50 ₺', desc: 'Meyveli içecek', note: 'Klasik lezzet.', img: '' },
+      { cat: 'mesrubat', name: 'Su', price: '25 ₺', desc: 'İçme suyu', note: 'Her zaman masada.', img: '' }
     ];
 
+    let menuItems = [...fallbackMenuItems];
     let activeCategory = null;
+
+    function parseCsv(text) {
+      const rows = [];
+      let row = [], val = '', inQuotes = false;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i], next = text[i + 1];
+        if (ch === '"' && inQuotes && next === '"') { val += '"'; i++; continue; }
+        if (ch === '"') { inQuotes = !inQuotes; continue; }
+        if (ch === ',' && !inQuotes) { row.push(val.trim()); val = ''; continue; }
+        if ((ch === '\n' || ch === '\r') && !inQuotes) {
+          if (ch === '\r' && next === '\n') i++;
+          row.push(val.trim());
+          if (row.some(Boolean)) rows.push(row);
+          row = []; val = ''; continue;
+        }
+        val += ch;
+      }
+      if (val.length || row.length) { row.push(val.trim()); if (row.some(Boolean)) rows.push(row); }
+      return rows;
+    }
+
+    function formatPrice(raw) {
+      const clean = (raw || '').trim();
+      if (!clean) return '';
+      return clean.includes('₺') ? clean : `${clean} ₺`;
+    }
+
+    async function loadMenuFromSheets() {
+      if (!SHEETS_CSV_URL) return;
+      try {
+        const res = await fetch(SHEETS_CSV_URL, { cache: 'no-store' });
+        if (!res.ok) throw new Error('CSV fetch failed');
+        const csv = await res.text();
+        const rows = parseCsv(csv);
+        if (rows.length < 2) return;
+        const headers = rows[0].map(h => h.toLowerCase());
+        const idx = name => headers.indexOf(name);
+        const parsed = rows.slice(1).map(r => {
+          const activeRaw = (r[idx('active')] ?? '1').toLowerCase();
+          const active = activeRaw === '' || ['1', 'true', 'evet', 'yes'].includes(activeRaw);
+          return {
+            cat: (r[idx('cat')] || '').toLowerCase(),
+            name: r[idx('name')] || '',
+            price: formatPrice(r[idx('price')] || ''),
+            desc: r[idx('desc')] || '',
+            note: r[idx('note')] || '',
+            img: r[idx('img')] || '',
+            active
+          };
+        }).filter(item => item.active && item.name && categoryMeta[item.cat]);
+        if (parsed.length) {
+          menuItems = parsed;
+          renderMenu();
+        }
+      } catch (_) {
+        // Ağ hatasında yedek liste sorunsuz çalışır
+      }
+    }
 
     function renderMenu() {
       const view = document.getElementById('menuView');
@@ -614,8 +663,12 @@
         <div class="menu-list">${
           items.map(item => {
             const idx = menuItems.indexOf(item);
+            const thumb = item.img
+              ? `<img class="product-thumb" src="${item.img}" alt="${item.name}" onerror="this.style.display='none';">`
+              : '';
             return `
               <div class="product-card" onclick="openProductModal(${idx})">
+                ${thumb}
                 <div class="product-info">
                   <h3>${item.name}</h3>
                   <p class="product-desc">${item.desc}</p>
@@ -640,14 +693,25 @@
     function openProductModal(idx) {
       const item = menuItems[idx];
       const meta = categoryMeta[item.cat];
+      const imgEl = document.getElementById('pmImg');
+      if (item.img) {
+        imgEl.src = item.img;
+        imgEl.alt = item.name;
+        imgEl.style.display = 'block';
+        imgEl.onerror = () => { imgEl.style.display = 'none'; };
+      } else {
+        imgEl.style.display = 'none';
+      }
       document.getElementById('pmCat').textContent = `${meta.icon} ${meta.title}`;
       document.getElementById('pmName').textContent = item.name;
       document.getElementById('pmPrice').textContent = item.price;
-      document.getElementById('pmNote').textContent = `“${item.note}”`;
-      document.getElementById('pmDesc').textContent = item.desc;
+      document.getElementById('pmNote').textContent = item.note ? `“${item.note}”` : '';
+      document.getElementById('pmDesc').textContent = item.desc || '-';
       document.getElementById('productModal').classList.add('open');
     }
+
     renderMenu();
+    loadMenuFromSheets();
 
     const zodiacs = [
       { sym: '♈', name: 'Koç', date: '21 Mar - 19 Nis', el: 'Ateş', item: 'Antep Fıstıklı Pankek', lucky: 'Limonlu Soda', msg: 'Enerjin yüksek, bugün hızına yakışan iddialı bir seçim yap!' },
@@ -786,9 +850,7 @@
       'Jelibon', 'Sütlü damla çikolata', 'Bitter damla çikolata',
       'Pasta süsü', 'Hindistan cevizi', 'Pudra şekeri'
     ];
-
     const limits = { choco: 3, fruit: 2, extra: 5 };
-    const counterIds = { choco: 'chocoCounter', fruit: 'fruitCounter', extra: 'extraCounter' };
     const groupMap = { base: bases, choco: chocos, fruit: fruits, extra: extras };
     let state = { base: null, choco: [], fruit: [], extra: [] };
 
@@ -797,7 +859,6 @@
         <button class="chip" onclick="toggleChip('${group}', ${idx}, ${single}, this)">${name}</button>
       `).join('');
     }
-
     function toggleChip(group, idx, single, btn) {
       const item = groupMap[group][idx];
       if (single) {
@@ -807,7 +868,6 @@
         updateBuilder();
         return;
       }
-
       const exists = state[group].includes(item);
       if (exists) {
         state[group] = state[group].filter(x => x !== item);
@@ -823,7 +883,6 @@
       }
       updateBuilder();
     }
-
     function buildSummaryHtml() {
       const lines = [];
       if (state.base) lines.push(`<strong>Hamur:</strong> ${state.base}`);
@@ -832,14 +891,12 @@
       if (state.extra.length) lines.push(`<strong>Süsleme:</strong> ${state.extra.join(', ')}`);
       return lines.length ? lines.join('<br>') : 'Henüz seçim yapmadın.';
     }
-
     function updateBuilder() {
       document.getElementById('chocoCounter').textContent = `${state.choco.length} / ${limits.choco}`;
       document.getElementById('fruitCounter').textContent = `${state.fruit.length} / ${limits.fruit}`;
       document.getElementById('extraCounter').textContent = `${state.extra.length} / ${limits.extra}`;
       document.getElementById('builderSummary').innerHTML = buildSummaryHtml();
     }
-
     function openWaiterModal() {
       const masa = document.getElementById('tableSelect').value;
       const isim = document.getElementById('customerName').value.trim();
@@ -849,7 +906,6 @@
       document.getElementById('waiterSummary').innerHTML = (header ? `${header}<br>` : '') + buildSummaryHtml() + extraNote;
       document.getElementById('waiterModal').classList.add('open');
     }
-
     function sendBuilderToWhatsApp() {
       if (!state.base) return alert('Lütfen önce 1. adımdan bir hamur seçin.');
       const masa = document.getElementById('tableSelect').value;
@@ -876,7 +932,6 @@
       ].filter(Boolean);
       window.open(`https://wa.me/905016760417?text=${encodeURIComponent(lines.join('\n'))}`, '_blank');
     }
-
     renderChips('baseChips', bases, 'base', true);
     renderChips('chocoChips', chocos, 'choco', false);
     renderChips('fruitChips', fruits, 'fruit', false);
