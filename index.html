@@ -6,16 +6,18 @@
   <title>Pufi Panco | Dijital Menü</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap&subset=latin-ext" rel="stylesheet">
   <style>
     :root {
       --bg-light: #fff6fa;
-      --surface: rgba(255, 255, 255, 0.92);
+      --surface: rgba(255, 255, 255, 0.94);
       --gold: #d99116;
       --gold-soft: #fff4d8;
       --pink: #e84c93;
       --pink-bright: #ff5ca3;
       --purple: #9b6dff;
+      --plum: #6d2645;
+      --plum-dark: #4b152d;
       --text: #3a1f2d;
       --text-muted: #7a5868;
       --border: rgba(232, 76, 147, 0.16);
@@ -27,7 +29,9 @@
     html, body { width: 100%; max-width: 100%; overflow-x: clip; }
 
     body {
-      font-family: 'Poppins', sans-serif;
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-synthesis-weight: none;
+      font-variant-ligatures: none;
       color: var(--text);
       background-color: var(--bg-light);
       background-image:
@@ -39,6 +43,11 @@
       padding-bottom: 48px;
     }
 
+    .tr-text {
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-feature-settings: "locl" 1, "liga" 0, "clig" 0;
+    }
+
     #splash {
       position: fixed; inset: 0; z-index: 9999;
       background: #fff5f9;
@@ -48,7 +57,7 @@
     #splash.hide { opacity: 0; visibility: hidden; pointer-events: none; }
     #splash img { width: 185px; background: transparent; animation: splashPop 0.85s ease forwards; }
     #splash .splash-text {
-      margin-top: 12px; font-family: 'Fredoka', sans-serif;
+      margin-top: 12px; font-family: 'Poppins', sans-serif; font-weight: 600;
       color: var(--pink); font-size: 1rem; opacity: 0;
       animation: fadeInUp 0.6s ease 0.2s forwards;
     }
@@ -65,15 +74,14 @@
     .container { max-width: 720px; margin: 0 auto; padding: 14px; overflow-x: clip; }
 
     .hero { text-align: center; padding: 18px 12px 12px; margin-bottom: 8px; }
-    .logo-wrap { display: inline-flex; align-items: center; justify-content: center; margin-bottom: 4px; }
+    .logo-wrap { display: inline-flex; align-items: center; justify-content: center; margin-bottom: 6px; }
     .logo-wrap img { width: 204px; max-height: 152px; object-fit: contain; background: transparent; }
-    .hero h1 { font-family: 'Fredoka', sans-serif; font-size: 2.05rem; font-weight: 700; color: var(--text); }
     .slogan {
-      display: inline-flex; align-items: center; gap: 6px; margin-top: 6px;
-      padding: 6px 16px; border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 6px; margin-top: 4px;
+      padding: 7px 18px; border-radius: 999px;
       background: #fff; border: 1px solid rgba(217, 145, 22, 0.3);
       box-shadow: 0 4px 12px rgba(232, 76, 147, 0.08);
-      font-size: 0.84rem; font-weight: 600; color: #b66c00;
+      font-size: 0.88rem; font-weight: 600; color: var(--text);
     }
 
     .quick-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
@@ -88,19 +96,23 @@
     .tabs {
       display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 18px;
       position: sticky; top: 10px; z-index: 30;
-      background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(14px);
+      background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(14px);
       padding: 6px; border-radius: 20px; border: 1px solid var(--border);
       box-shadow: 0 10px 26px rgba(145, 62, 102, 0.12);
     }
     .tab-btn {
       border: none; background: transparent; color: var(--text-muted); font-family: inherit;
-      font-size: 0.75rem; font-weight: 600; padding: 10px 4px; border-radius: 14px;
+      font-size: 0.76rem; font-weight: 600; padding: 10px 4px; border-radius: 14px;
       cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px;
     }
-    .tab-btn .icon { font-size: 1.15rem; }
+    .tab-btn .icon { font-size: 1.15rem; display: inline-flex; align-items: center; justify-content: center; }
+    .tab-btn .tab-svg {
+      width: 20px; height: 20px; fill: none; stroke: currentColor;
+      stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round;
+    }
     .tab-btn.active {
-      background: linear-gradient(135deg, var(--pink-bright), var(--purple));
-      color: #fff; box-shadow: 0 6px 14px rgba(232, 76, 147, 0.28);
+      background: linear-gradient(135deg, var(--plum), var(--pink));
+      color: #fff; box-shadow: 0 6px 14px rgba(109, 38, 69, 0.25);
     }
 
     .section { display: none; }
@@ -115,19 +127,23 @@
     .section-title { font-family: 'Fredoka', sans-serif; font-size: 1.35rem; color: var(--text); margin-bottom: 3px; }
     .section-sub { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 14px; }
 
+    /* KATEGORİ KARTLARI */
     .cat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px; }
     .cat-card {
       background: #fff; border: 1.5px solid rgba(232, 76, 147, 0.16);
-      border-radius: 20px; padding: 16px 14px; text-align: left;
-      cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+      border-radius: 20px; padding: 10px; text-align: left;
+      cursor: pointer; display: flex; flex-direction: column; gap: 9px;
       box-shadow: 0 6px 16px rgba(145, 62, 102, 0.06);
     }
     .cat-card:hover { border-color: var(--pink); }
-    .cat-card-icon { font-size: 1.7rem; line-height: 1; }
-    .cat-card-title { font-family: 'Fredoka', sans-serif; font-size: 1.02rem; color: var(--text); line-height: 1.25; }
+    .cat-card-img {
+      width: 100%; height: 96px; object-fit: cover; border-radius: 14px;
+      background: #ffe8f2; display: block;
+    }
+    .cat-card-title { font-weight: 700; font-size: 0.94rem; color: var(--text); line-height: 1.25; padding: 0 2px; }
     .cat-card-meta {
       display: flex; align-items: center; justify-content: space-between;
-      font-size: 0.72rem; font-weight: 600; color: var(--pink);
+      font-size: 0.72rem; font-weight: 600; color: var(--plum); padding: 0 2px 2px;
     }
     .cat-card-meta span:first-child {
       color: var(--text-muted); background: #fff0f6; padding: 2px 8px; border-radius: 999px;
@@ -138,38 +154,74 @@
       border: 1.5px solid rgba(232, 76, 147, 0.28); background: #fff; color: var(--text);
       font-family: inherit; font-size: 0.82rem; font-weight: 600; padding: 8px 14px; border-radius: 999px; cursor: pointer;
     }
-    .active-cat-label { font-family: 'Fredoka', sans-serif; font-size: 1.12rem; color: var(--pink); }
+    .active-cat-label { font-weight: 700; font-size: 1.05rem; color: var(--plum); }
 
-    .menu-list { display: grid; gap: 10px; }
-    .product-card {
-      display: flex; align-items: center; gap: 12px;
-      background: #fff; border: 1px solid rgba(232, 76, 147, 0.14); border-radius: 16px;
-      padding: 10px 12px; box-shadow: 0 5px 14px rgba(145, 62, 102, 0.05); cursor: pointer;
+    /* 2 SÜTUNLU ÜRÜN KARTLARI */
+    .menu-grid-2col { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .grid-product-card {
+      background: #fff; border: 1px solid rgba(109, 38, 69, 0.14);
+      border-radius: 20px; padding: 10px; display: flex; flex-direction: column;
+      box-shadow: 0 6px 16px rgba(109, 38, 69, 0.06); cursor: pointer;
     }
-    .product-card:hover { border-color: var(--pink); }
-    .product-thumb {
-      width: 58px; height: 58px; border-radius: 12px; object-fit: cover; flex-shrink: 0;
-      background: #fff0f6; border: 1px solid var(--border);
+    .grid-product-card:hover { border-color: var(--plum); }
+    .grid-product-img {
+      width: 100%; height: 124px; object-fit: cover; border-radius: 14px;
+      background: #fff0f6; margin-bottom: 9px;
     }
-    .product-info { flex: 1; min-width: 0; }
-    .product-info h3 { font-family: 'Fredoka', sans-serif; font-size: 1rem; color: var(--text); line-height: 1.25; }
-    .product-desc { font-size: 0.75rem; color: var(--text-muted); line-height: 1.38; margin-top: 3px; }
-    .product-right { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; flex-shrink: 0; }
-    .price {
-      font-family: 'Fredoka', sans-serif; font-size: 0.96rem; color: #a96300;
-      background: var(--gold-soft); border: 1px solid rgba(217, 145, 22, 0.28);
-      padding: 3px 10px; border-radius: 10px; white-space: nowrap;
+    .grid-product-title { font-weight: 700; font-size: 0.94rem; color: var(--text); line-height: 1.25; }
+    .grid-product-desc {
+      font-size: 0.72rem; color: var(--text-muted); line-height: 1.35;
+      margin: 4px 0 10px; flex: 1;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
     }
-    .detail-hint { font-size: 0.68rem; color: var(--pink); font-weight: 600; }
+    .grid-product-footer { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .grid-price-pill {
+      flex: 1; background: #f8edf2; color: var(--plum-dark);
+      font-weight: 700; font-size: 0.84rem; padding: 7px 10px; border-radius: 12px;
+      text-align: left;
+    }
+    .grid-arrow-btn {
+      width: 32px; height: 32px; border-radius: 10px;
+      background: var(--plum); color: #fff; font-weight: 700; font-size: 0.9rem;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
 
+    /* İÇECEK LİSTESİ */
+    .drink-list { display: grid; gap: 9px; }
+    .drink-row-card {
+      background: linear-gradient(135deg, #6d2645 0%, #4b152d 100%);
+      color: #fff; border-radius: 18px; padding: 10px 14px;
+      display: flex; align-items: center; gap: 12px; cursor: pointer;
+      box-shadow: 0 8px 18px rgba(75, 21, 45, 0.22);
+    }
+    .drink-row-img {
+      width: 46px; height: 46px; border-radius: 12px; object-fit: cover;
+      background: rgba(255,255,255,0.16); flex-shrink: 0;
+    }
+    .drink-row-info { flex: 1; min-width: 0; }
+    .drink-row-title { font-weight: 700; font-size: 0.94rem; color: #fff; line-height: 1.2; }
+    .drink-row-desc { font-size: 0.72rem; color: rgba(255,255,255,0.82); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .drink-price-pill {
+      background: rgba(255,255,255,0.18); color: #fff;
+      font-weight: 700; font-size: 0.84rem; padding: 6px 12px; border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* BURÇLAR (CLAUDE SVG ŞEKİLLERİ) */
     .zodiac-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
     .zodiac-btn {
-      background: #fff; border: 1px solid var(--border);
-      border-radius: 18px; padding: 14px 6px; text-align: center; cursor: pointer;
+      background: #fff; border: 1.5px solid rgba(109, 38, 69, 0.16);
+      border-radius: 18px; padding: 15px 6px; text-align: center; cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
     }
-    .zodiac-emoji { font-size: 2rem; line-height: 1.1; margin-bottom: 6px; }
-    .zodiac-btn .name { font-size: 0.88rem; font-weight: 600; color: var(--text); }
-    .zodiac-btn .date { font-size: 0.63rem; color: var(--text-muted); margin-top: 2px; }
+    .zodiac-btn:hover { border-color: var(--plum); background: #fdf5f8; }
+    .zi {
+      width: 44px; height: 44px; display: block; margin: 0 auto 6px;
+      fill: none; stroke: var(--plum); stroke-width: 1.8;
+      stroke-linecap: round; stroke-linejoin: round;
+    }
+    .zodiac-btn .name { font-size: 0.9rem; font-weight: 700; color: var(--text); }
+    .zodiac-btn .date { font-size: 0.66rem; color: var(--text-muted); margin-top: 2px; }
 
     .modal-overlay {
       position: fixed; inset: 0; z-index: 1000; background: rgba(58, 31, 45, 0.55);
@@ -188,14 +240,14 @@
     .modal-img { width: 100%; height: 175px; object-fit: cover; border-radius: 16px; margin-bottom: 12px; display: none; }
     .modal-el-badge {
       display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 4px 12px;
-      border-radius: 999px; background: #ffe4f0; color: var(--pink); margin-bottom: 10px;
+      border-radius: 999px; background: #ffe4f0; color: var(--plum); margin-bottom: 10px;
     }
     .modal-lucky {
       margin: 12px 0 16px; padding: 10px 12px; border-radius: 14px;
       background: var(--gold-soft); border: 1px dashed rgba(217, 145, 22, 0.45); font-size: 0.84rem; color: var(--text);
     }
     .share-btn {
-      width: 100%; border: none; background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af);
+      width: 100%; border: none; background: linear-gradient(135deg, var(--plum), var(--pink));
       color: #fff; font-family: inherit; font-size: 0.9rem; font-weight: 600; padding: 12px; border-radius: 14px; cursor: pointer;
     }
     .detail-box {
@@ -217,7 +269,7 @@
     }
     .spin-btn {
       font-family: 'Fredoka', sans-serif; font-size: 1.25rem; font-weight: 700;
-      background: linear-gradient(135deg, #ff5ca3, #ff85b8); color: #fff;
+      background: linear-gradient(135deg, var(--plum), var(--pink)); color: #fff;
       border: 0; border-radius: 30px; padding: 12px 42px; margin-top: 18px; cursor: pointer;
     }
     .wheel-result {
@@ -226,7 +278,7 @@
       border: 1.5px solid rgba(232, 76, 147, 0.3);
       min-height: 112px; display: flex; flex-direction: column; align-items: center; justify-content: center;
     }
-    .wheel-result h2 { font-family: 'Fredoka', sans-serif; color: var(--pink); margin: 4px 0; font-size: 1.48rem; }
+    .wheel-result h2 { font-family: 'Fredoka', sans-serif; color: var(--plum); margin: 4px 0; font-size: 1.48rem; }
     .wheel-quote { margin-top: 6px; font-size: 0.84rem; color: var(--text-muted); font-style: italic; line-height: 1.45; }
     .wheel-drink {
       margin-top: 10px; display: inline-flex; align-items: center; gap: 6px;
@@ -236,9 +288,9 @@
 
     .builder-group { margin-bottom: 16px; }
     .builder-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
-    .builder-group h4 { font-size: 0.9rem; color: var(--pink); }
+    .builder-group h4 { font-size: 0.9rem; color: var(--plum); }
     .limit-badge {
-      font-size: 0.72rem; font-weight: 600; color: #8c4a68;
+      font-size: 0.72rem; font-weight: 600; color: var(--plum);
       background: #ffe9f3; padding: 2px 9px; border-radius: 999px;
     }
     .chips { display: flex; flex-wrap: wrap; gap: 7px; }
@@ -246,7 +298,7 @@
       border: 1px solid rgba(232, 76, 147, 0.22); background: #fff;
       color: var(--text); padding: 7px 12px; border-radius: 12px; font-size: 0.8rem; font-weight: 500; cursor: pointer;
     }
-    .chip.active { background: linear-gradient(135deg, var(--pink-bright), var(--purple)); color: #fff; border-color: transparent; font-weight: 600; }
+    .chip.active { background: linear-gradient(135deg, var(--plum), var(--pink)); color: #fff; border-color: transparent; font-weight: 600; }
 
     .order-meta {
       display: grid; gap: 10px; margin: 14px 0 6px;
@@ -287,10 +339,10 @@
     .signature strong { color: #b66c00; }
   </style>
 </head>
-<body>
+<body class="tr-text">
   <div id="splash">
     <img src="pufipancologo.png" alt="Pufi Panco" onerror="this.style.display='none';">
-    <div class="splash-text">Her lokmada mutluluk ✨</div>
+    <div class="splash-text">Küçük bir mola, Büyük bir mutluluk</div>
   </div>
 
   <div class="container">
@@ -298,8 +350,7 @@
       <div class="logo-wrap">
         <img src="pufipancologo.png" alt="Pufi Panco Logo" onerror="this.style.display='none';">
       </div>
-      <h1>Pufi Panco</h1>
-      <div class="slogan">✨ Pankek • Waffle • Tatlı</div>
+      <div class="slogan">Küçük bir mola, Büyük bir mutluluk</div>
     </header>
 
     <div class="quick-bar">
@@ -310,7 +361,13 @@
 
     <nav class="tabs">
       <button class="tab-btn active" onclick="openTab('menu', this)"><span class="icon">🧇</span>Menü</button>
-      <button class="tab-btn" onclick="openTab('zodiac', this)"><span class="icon">✨</span>Burçlar</button>
+      <button class="tab-btn" onclick="openTab('zodiac', this)">
+        <span class="icon">
+          <svg class="tab-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 21V9C12 2 3 2 4 8M12 9C12 2 21 2 20 8"/>
+          </svg>
+        </span>Burçlar
+      </button>
       <button class="tab-btn" onclick="openTab('wheel', this)"><span class="icon">🎡</span>Çark</button>
       <button class="tab-btn" onclick="openTab('builder', this)"><span class="icon">🎨</span>Oluştur</button>
     </nav>
@@ -326,7 +383,7 @@
     <section id="zodiac" class="section">
       <div class="glass-card">
         <h2 class="section-title">Burcuna Göre Lezzet</h2>
-        <p class="section-sub">Burcunu seç, elementine göre özel öneri kartın açılsın!</p>
+        <p class="section-sub">Burcunu seç, elementine göre özel öneri kartın açılsın.</p>
         <div class="zodiac-grid" id="zodiacGrid"></div>
       </div>
     </section>
@@ -398,7 +455,7 @@
         </div>
 
         <div class="summary-card">
-          <div style="font-size:0.85rem; font-weight:700; color:var(--pink); margin-bottom:4px;">Seçim Özeti:</div>
+          <div style="font-size:0.85rem; font-weight:700; color:var(--plum); margin-bottom:4px;">Seçim Özeti:</div>
           <div id="builderSummary" class="summary-text">Henüz seçim yapmadın.</div>
           <div class="builder-actions">
             <button class="wp-btn" onclick="sendBuilderToWhatsApp()">💬 WhatsApp'tan Gönder</button>
@@ -409,7 +466,7 @@
     </section>
 
     <footer class="footer">
-      <div style="font-weight:700; color:var(--text); margin-bottom:4px; font-family:'Fredoka',sans-serif; font-size:1.05rem;">Pufi Panco Çanakkale</div>
+      <div style="font-weight:700; color:var(--text); margin-bottom:4px; font-size:1.02rem;">Pufi Panco Çanakkale</div>
       <div>Çanakkale / Merkez / Troya Caddesi No:95/B</div>
       <div class="footer-links">
         <a href="tel:+905016760417">📞 0 501 676 04 17</a>
@@ -425,8 +482,8 @@
       <button class="modal-close" onclick="closeModal('productModal')">✕</button>
       <img id="pmImg" class="modal-img" src="" alt="">
       <div class="modal-el-badge" id="pmCat"></div>
-      <h2 id="pmName" style="font-family:Fredoka,sans-serif; font-size:1.5rem; color:var(--text);"></h2>
-      <div id="pmPrice" style="font-family:Fredoka,sans-serif; font-size:1.25rem; color:#b66c00; margin-top:4px;"></div>
+      <h2 id="pmName" style="font-weight:700; font-size:1.45rem; color:var(--text);"></h2>
+      <div id="pmPrice" style="font-weight:700; font-size:1.2rem; color:var(--plum); margin-top:4px;"></div>
       <p id="pmNote" style="font-size:0.86rem; color:var(--text-muted); font-style:italic; margin:10px 0;"></p>
       <div class="detail-box">
         <div><strong>İçerik / Detay:</strong> <span id="pmDesc"></span></div>
@@ -438,10 +495,10 @@
     <div class="modal-card" id="zodiacModalCard">
       <button class="modal-close" onclick="closeModal('zodiacModal')">✕</button>
       <div class="modal-el-badge" id="zmElement"></div>
-      <h2 id="zmName" style="font-family:Fredoka,sans-serif; font-size:1.6rem; color:var(--text);"></h2>
+      <h2 id="zmName" style="font-weight:700; font-size:1.55rem; color:var(--text);"></h2>
       <p id="zmMsg" style="font-size:0.86rem; color:var(--text-muted); margin:10px 0 14px; line-height:1.5;"></p>
       <div style="font-size:0.78rem; color:#b66c00; font-weight:700;">ÖNERİLEN LEZZET</div>
-      <div id="zmItem" style="font-family:Fredoka,sans-serif; font-size:1.28rem; color:var(--pink); margin-top:2px;"></div>
+      <div id="zmItem" style="font-weight:700; font-size:1.25rem; color:var(--plum); margin-top:2px;"></div>
       <div class="modal-lucky">🍀 <strong>Şanslı Ekstra:</strong> <span id="zmLucky"></span></div>
       <button class="share-btn" onclick="shareZodiac()">📸 Arkadaşına Paylaş / Hikayede Göster</button>
     </div>
@@ -451,16 +508,15 @@
     <div class="modal-card" style="border-color: var(--gold);">
       <button class="modal-close" onclick="closeModal('waiterModal')">✕</button>
       <div class="modal-el-badge">PUFİ PANCO SEÇİM ÖZETİ</div>
-      <h2 style="font-family:Fredoka,sans-serif; font-size:1.45rem; color:var(--text); margin-bottom:10px;">Bunu Hazırlayabilir Miyiz?</h2>
+      <h2 style="font-weight:700; font-size:1.4rem; color:var(--text); margin-bottom:10px;">Bunu Hazırlayabilir Miyiz?</h2>
       <div id="waiterSummary" class="summary-text" style="text-align:left; background:#fff0f6; padding:12px; border-radius:14px; color:var(--text);"></div>
     </div>
   </div>
 
   <script>
-    // Google Sheets "Web'de yayınla -> CSV" bağlantısını buraya yapıştır
     const SHEETS_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vT6RSn2N7W2sD6MV1ZugCVNfyGcIonthVbqquU6hwmmyzU-1g6HFkeF3elqkKC0M5maofmeHCP4CZ4V/pub?gid=0&single=true&output=csv';
 
-    window.addEventListener('load', () => setTimeout(() => document.getElementById('splash').classList.add('hide'), 900));
+    window.addEventListener('load', () => setTimeout(() => document.getElementById('splash').classList.add('hide'), 800));
 
     const urlMasa = new URLSearchParams(window.location.search).get('masa');
     if (urlMasa) {
@@ -479,87 +535,89 @@
     }
 
     const categoryMeta = {
-      waffle: { icon: '🧇', title: 'Waffle Çeşitleri' },
-      krep: { icon: '🌯', title: 'Krep Çeşitleri' },
-      pankek: { icon: '🥞', title: 'Pankek Çeşitleri' },
-      tatli: { icon: '🍰', title: 'Tatlı' },
-      sandvic: { icon: '🥪', title: 'Soğuk Sandviç' },
-      sicak: { icon: '☕', title: 'Sıcak İçecekler & Kahve' },
-      soguk: { icon: '🧋', title: 'Soğuk İçecekler' },
-      mesrubat: { icon: '🥤', title: 'Meşrubat & Su' }
+      waffle: { title: 'Waffle Çeşitleri', img: 'https://images.unsplash.com/photo-1562376552-0d160a2f238d?auto=format&fit=crop&w=500&q=75' },
+      krep: { title: 'Krep Çeşitleri', img: 'https://images.unsplash.com/photo-1519676867240-f03562e64548?auto=format&fit=crop&w=500&q=75' },
+      pankek: { title: 'Pankek Çeşitleri', img: 'https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?auto=format&fit=crop&w=500&q=75' },
+      tatli: { title: 'Tatlı', img: 'https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=500&q=75' },
+      sandvic: { title: 'Soğuk Sandviç', img: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=500&q=75' },
+      sicak: { title: 'Sıcak İçecekler & Kahve', img: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=500&q=75' },
+      soguk: { title: 'Soğuk İçecekler', img: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=500&q=75' },
+      mesrubat: { title: 'Meşrubat & Su', img: 'https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=500&q=75' }
     };
 
+    const drinkCats = new Set(['sicak', 'soguk', 'mesrubat']);
+
     const fallbackMenuItems = [
-      { cat: 'waffle', name: 'Klasik Waffle', price: '250 ₺', desc: 'Taze hamurlu klasik waffle', note: 'Her zaman tutan, hiç sıkmayan favori.', img: '' },
-      { cat: 'waffle', name: 'Tost Waffle', price: '300 ₺', desc: 'Preslenmiş çıtır dokulu waffle', note: 'Kenarı çıtır, içi dopdolu keyif.', img: '' },
-      { cat: 'waffle', name: 'Kova Waffle', price: '250 ₺', desc: 'Kova sunumlu waffle', note: 'Kaşık kaşık mutluluk arayanlara.', img: '' },
-      { cat: 'waffle', name: 'Bubble Bardak Waffle', price: '200 ₺', desc: 'Bardakta pratik bubble waffle', note: 'Yürürken bile keyfini kaçırmayan seçenek.', img: '' },
-      { cat: 'waffle', name: 'Mini Kruvasan Waffle', price: '260 ₺', desc: 'Mini kruvasan formunda waffle', note: 'Katmanlı ve iddialı bir dokunuş.', img: '' },
-      { cat: 'waffle', name: 'Mini Kruvasan Roll', price: '260 ₺', desc: 'Rulo sunumlu mini kruvasan waffle', note: 'Tek lokmada tatlı sürpriz.', img: '' },
-      { cat: 'waffle', name: 'Sushi Waffle', price: '280 ₺', desc: 'Dilimli sushi sunumlu waffle', note: 'Masada en çok fotoğraf çekilen tabak.', img: '' },
+      { cat: 'waffle', name: 'Klasik Waffle', price: '250 ₺', desc: 'Çıtır kenarlar, yumuşacık içi', note: 'Her zaman tutan favori.', img: 'https://images.unsplash.com/photo-1562376552-0d160a2f238d?auto=format&fit=crop&w=500&q=75' },
+      { cat: 'waffle', name: 'Tost Waffle', price: '300 ₺', desc: 'Waffle makinesinde tost keyfi', note: 'Kenarı çıtır, içi dopdolu.', img: 'https://images.unsplash.com/photo-1598214886806-c87b84b7078b?auto=format&fit=crop&w=500&q=75' },
+      { cat: 'waffle', name: 'Kova Waffle', price: '250 ₺', desc: 'Kovada sunumlu waffle', note: 'Kaşık kaşık mutluluk.', img: 'https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=500&q=75' },
+      { cat: 'waffle', name: 'Bubble Bardak Waffle', price: '200 ₺', desc: 'Bardakta pratik waffle', note: 'Yürürken bile keyifli.', img: 'https://images.unsplash.com/photo-1504113888839-1c8eb50233d3?auto=format&fit=crop&w=500&q=75' },
+      { cat: 'waffle', name: 'Mini Kruvasan Waffle', price: '260 ₺', desc: 'Mini kruvasan formunda waffle', note: 'Katmanlı ve iddialı.', img: '' },
+      { cat: 'waffle', name: 'Mini Kruvasan Roll', price: '260 ₺', desc: 'Rulo sunumlu mini kruvasan waffle', note: 'Tek lokmada sürpriz.', img: '' },
+      { cat: 'waffle', name: 'Sushi Waffle', price: '280 ₺', desc: 'Dilimli sushi sunumlu waffle', note: 'Masada en çok çekilen tabak.', img: '' },
       { cat: 'krep', name: 'Krep Roll', price: '270 ₺', desc: 'Rulo krep', note: 'Yumuşacık sarılmış tatlı mola.', img: '' },
       { cat: 'krep', name: 'Krep Sandviç', price: '265 ₺', desc: 'Sandviç formunda krep', note: 'Doyurucu ve pratik seçim.', img: '' },
       { cat: 'krep', name: 'Krep Sushi', price: '270 ₺', desc: 'Dilimli krep sunumu', note: 'Paylaşması en keyifli krep.', img: '' },
-      { cat: 'krep', name: 'Krep Special', price: '270 ₺', desc: 'Özel sunum krep', note: 'Şefin en iddialı krep yorumu.', img: '' },
-      { cat: 'krep', name: 'Çilekli Krep', price: '270 ₺', desc: 'Taze çilekli krep', note: 'Ferah ve tatlı dengesi yerinde.', img: '' },
+      { cat: 'krep', name: 'Krep Special', price: '270 ₺', desc: 'Özel sunum krep', note: 'Şefin krep yorumu.', img: '' },
+      { cat: 'krep', name: 'Çilekli Krep', price: '270 ₺', desc: 'Taze çilekli krep', note: 'Ferah ve tatlı denge.', img: '' },
       { cat: 'krep', name: 'Çikolatalı Krep', price: '270 ₺', desc: 'Bol çikolatalı krep', note: 'Çikolata krizine birebir.', img: '' },
       { cat: 'krep', name: 'Dilim Dilim Krep', price: '280 ₺', desc: 'Dilimlenmiş krep tabağı', note: 'Lokma lokma keyif.', img: '' },
-      { cat: 'pankek', name: 'Oreolu Pankek', price: '250 ₺', desc: 'Oreo dokunuşlu pankek', note: 'Kakaolu bisküvi severlerin favorisi.', img: '' },
-      { cat: 'pankek', name: 'Bebe Bisküvili Pankek', price: '250 ₺', desc: 'Bebe bisküvili pankek', note: 'En tatlı nostalji.', img: '' },
-      { cat: 'pankek', name: 'Frambuazlı Pankek', price: '250 ₺', desc: 'Frambuaz aromalı pankek', note: 'Hafif mayhoş, tam kararında.', img: '' },
-      { cat: 'pankek', name: 'Çilekli Pankek', price: '250 ₺', desc: 'Çilekli pankek', note: 'Bahar gibi hafif ve tatlı.', img: '' },
-      { cat: 'pankek', name: 'Muzlu Pankek', price: '250 ₺', desc: 'Muzlu pankek', note: 'Klasik ve yumuşacık ikili.', img: '' },
-      { cat: 'pankek', name: 'Çikolatalı Pankek', price: '250 ₺', desc: 'Çikolatalı pankek', note: 'Sıcak pankek + yoğun çikolata.', img: '' },
-      { cat: 'pankek', name: 'Karamelli Pankek', price: '250 ₺', desc: 'Karamelli pankek', note: 'Tatlı karamel sevenlere.', img: '' },
-      { cat: 'pankek', name: 'Beyaz Çikolatalı Pankek', price: '250 ₺', desc: 'Beyaz çikolatalı pankek', note: 'Yumuşak ve kremamsı bitiş.', img: '' },
-      { cat: 'pankek', name: 'Fındıklı Pankek', price: '250 ₺', desc: 'Fındıklı pankek', note: 'Kavrulmuş fındık aromasıyla.', img: '' },
-      { cat: 'pankek', name: 'Lotuslu Pankek', price: '250 ₺', desc: 'Lotuslu pankek', note: 'Karamelize bisküvi tutkunlarına.', img: '' },
-      { cat: 'pankek', name: 'Ballı Pankek', price: '250 ₺', desc: 'Ballı pankek', note: 'Doğal ve sade kahvaltı/tatlı molası.', img: '' },
+      { cat: 'pankek', name: 'Oreolu Pankek', price: '250 ₺', desc: 'Oreo dokunuşlu pankek', note: 'Kakaolu bisküvi favorisi.', img: '' },
+      { cat: 'pankek', name: 'Bebe Bisküvili Pankek', price: '250 ₺', desc: 'Bebe bisküvili pankek', note: 'Tatlı nostalji.', img: '' },
+      { cat: 'pankek', name: 'Frambuazlı Pankek', price: '250 ₺', desc: 'Frambuaz aromalı pankek', note: 'Hafif mayhoş.', img: '' },
+      { cat: 'pankek', name: 'Çilekli Pankek', price: '250 ₺', desc: 'Çilekli pankek', note: 'Hafif ve tatlı.', img: '' },
+      { cat: 'pankek', name: 'Muzlu Pankek', price: '250 ₺', desc: 'Muzlu pankek', note: 'Klasik ikili.', img: '' },
+      { cat: 'pankek', name: 'Çikolatalı Pankek', price: '250 ₺', desc: 'Çikolatalı pankek', note: 'Yoğun çikolata.', img: '' },
+      { cat: 'pankek', name: 'Karamelli Pankek', price: '250 ₺', desc: 'Karamelli pankek', note: 'Karamel sevenlere.', img: '' },
+      { cat: 'pankek', name: 'Beyaz Çikolatalı Pankek', price: '250 ₺', desc: 'Beyaz çikolatalı pankek', note: 'Kremamsı bitiş.', img: '' },
+      { cat: 'pankek', name: 'Fındıklı Pankek', price: '250 ₺', desc: 'Fındıklı pankek', note: 'Fındık aromalı.', img: '' },
+      { cat: 'pankek', name: 'Lotuslu Pankek', price: '250 ₺', desc: 'Lotuslu pankek', note: 'Lotus tutkunlarına.', img: '' },
+      { cat: 'pankek', name: 'Ballı Pankek', price: '250 ₺', desc: 'Ballı pankek', note: 'Doğal ve sade.', img: '' },
       { cat: 'pankek', name: 'Antep Fıstıklı Pankek', price: '300 ₺', desc: 'Antep fıstıklı pankek', note: 'Fıstık severlerin baş tacı.', img: '' },
-      { cat: 'tatli', name: 'Browni Bowl', price: '300 ₺', desc: 'Kasede browni tatlısı', note: 'Yoğun kıvamlı kase mutluluğu.', img: '' },
-      { cat: 'tatli', name: 'San Sebastian', price: '350 ₺', desc: 'San Sebastian cheesecake', note: 'Akışkan içi, karamelize üstü.', img: '' },
-      { cat: 'tatli', name: 'Cheesecake', price: '330 ₺', desc: 'Klasik cheesecake', note: 'Kahve yanına en yakışan dilim.', img: '' },
+      { cat: 'tatli', name: 'Browni Bowl', price: '300 ₺', desc: 'Kasede browni tatlısı', note: 'Yoğun kıvamlı kase.', img: '' },
+      { cat: 'tatli', name: 'San Sebastian', price: '350 ₺', desc: 'San Sebastian cheesecake', note: 'Akışkan iç, karamelize üst.', img: '' },
+      { cat: 'tatli', name: 'Cheesecake', price: '330 ₺', desc: 'Klasik cheesecake', note: 'Kahve yanına en yakışan.', img: '' },
       { cat: 'tatli', name: 'Kruvasan', price: '300 ₺', desc: 'Katmanlı kruvasan', note: 'Çıtır ve tereyağlı.', img: '' },
-      { cat: 'tatli', name: 'Kruvasan Roll', price: '300 ₺', desc: 'Rulo kruvasan', note: 'Göz alıcı tatlı sunum.', img: '' },
-      { cat: 'sandvic', name: 'Hindi Füme ve Peynirli', price: '250 ₺', desc: 'İnce dilim hindi füme, krem peynir ve yumuşak peynir, marul ve salatalık ile', note: 'Hafif ve dengeli ara öğün.', img: '' },
-      { cat: 'sandvic', name: 'Dana Jambon ve Salamlı', price: '270 ₺', desc: 'Jambon, salam, domates, yeşillik, maydanoz, salatalık, ezme zeytin', note: 'Bol malzemeli klasik.', img: '' },
+      { cat: 'tatli', name: 'Kruvasan Roll', price: '300 ₺', desc: 'Rulo kruvasan', note: 'Göz alıcı sunum.', img: '' },
+      { cat: 'sandvic', name: 'Hindi Füme ve Peynirli', price: '250 ₺', desc: 'İnce dilim hindi füme, krem peynir ve yumuşak peynir, marul ve salatalık ile', note: 'Hafif ara öğün.', img: '' },
+      { cat: 'sandvic', name: 'Dana Jambon ve Salamlı', price: '270 ₺', desc: 'Jambon, salam, domates, yeşillik, maydanoz, salatalık, ezme zeytin', note: 'Bol malzemeli.', img: '' },
       { cat: 'sandvic', name: 'Ton Balıklı', price: '260 ₺', desc: 'Konserve ton balığı, soğan, mayonez, marul, domates', note: 'Ferah ve doyurucu.', img: '' },
-      { cat: 'sandvic', name: 'Ekmek Arası Kahvaltı', price: '240 ₺', desc: 'Beyaz peynir, kaşar, labne, domates, salatalık, zeytin ve taze otlar', note: 'Günün her saatine kahvaltı.', img: '' },
-      { cat: 'sandvic', name: 'Peynirli Gurme', price: '240 ₺', desc: 'Beyaz peynir, kaşar, labne, taze otlar', note: 'Peynir severlere sade lezzet.', img: '' },
-      { cat: 'sandvic', name: 'Tatlı Sandviç', price: '280 ₺', desc: 'Muz, çilek, sütlü çikolata, fıstık, fındık, Hindistan cevizi', note: 'Sandviç formunda tatlı sürpriz.', img: '' },
-      { cat: 'sandvic', name: 'Köy Kahvaltısı', price: '230 ₺', desc: 'Peynir, zeytin, roka, domates, salatalık, biber', note: 'Memleket esintili taze seçim.', img: '' },
+      { cat: 'sandvic', name: 'Ekmek Arası Kahvaltı', price: '240 ₺', desc: 'Beyaz peynir, kaşar, labne, domates, salatalık, zeytin ve taze otlar', note: 'Kahvaltı keyfi.', img: '' },
+      { cat: 'sandvic', name: 'Peynirli Gurme', price: '240 ₺', desc: 'Beyaz peynir, kaşar, labne, taze otlar', note: 'Sade lezzet.', img: '' },
+      { cat: 'sandvic', name: 'Tatlı Sandviç', price: '280 ₺', desc: 'Muz, çilek, sütlü çikolata, fıstık, fındık, Hindistan cevizi', note: 'Tatlı sürpriz.', img: '' },
+      { cat: 'sandvic', name: 'Köy Kahvaltısı', price: '230 ₺', desc: 'Peynir, zeytin, roka, domates, salatalık, biber', note: 'Taze seçim.', img: '' },
       { cat: 'sandvic', name: 'Acuka Sandviç', price: '260 ₺', desc: 'Acuka sos, zeytin ezmesi, salam, hindi füme, taze otlar', note: 'Baharatlı ve karakterli.', img: '' },
-      { cat: 'sandvic', name: 'Ezine Peynirli Kekikli Sandviç', price: '230 ₺', desc: 'Ezine peyniri, salatalık, domates, kekik', note: 'Çanakkale dokunuşlu klasik.', img: '' },
-      { cat: 'sicak', name: 'Çay', price: '30 ₺', desc: 'Taze dem sıcak çay', note: 'Her sohbetin başlangıcı.', img: '' },
-      { cat: 'sicak', name: 'Türk Kahvesi', price: '100 ₺', desc: 'Klasik Türk kahvesi', note: 'Köpüğü yerinde, geleneksel.', img: '' },
-      { cat: 'sicak', name: 'Bitki Çayları', price: '130 ₺', desc: 'Bitki çayı seçenekleri', note: 'Sakin bir mola için.', img: '' },
-      { cat: 'sicak', name: 'Americano', price: '130 ₺', desc: 'Espresso ve sıcak su', note: 'Net ve dengeli kahve.', img: '' },
-      { cat: 'sicak', name: 'Cappuccino', price: '130 ₺', desc: 'Espresso ve süt köpüğü', note: 'Kadifemsi köpük.', img: '' },
+      { cat: 'sandvic', name: 'Ezine Peynirli Kekikli Sandviç', price: '230 ₺', desc: 'Ezine peyniri, salatalık, domates, kekik', note: 'Çanakkale dokunuşlu.', img: '' },
+      { cat: 'sicak', name: 'Çay', price: '30 ₺', desc: 'Demli, ince belli bardakta', note: 'Her sohbetin başlangıcı.', img: 'https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=300&q=75' },
+      { cat: 'sicak', name: 'Türk Kahvesi', price: '100 ₺', desc: 'Bol köpüklü, fincanında', note: 'Geleneksel keyif.', img: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=300&q=75' },
+      { cat: 'sicak', name: 'Bitki Çayları', price: '130 ₺', desc: 'Sıcak bitki çayı seçenekleri', note: 'Sakin mola.', img: '' },
+      { cat: 'sicak', name: 'Americano', price: '130 ₺', desc: 'Sıcak suyla uzatılmış espresso', note: 'Net ve dengeli.', img: '' },
+      { cat: 'sicak', name: 'Cappuccino', price: '130 ₺', desc: 'Espresso, süt ve bol köpük', note: 'Kadifemsi.', img: '' },
       { cat: 'sicak', name: 'Flat White', price: '130 ₺', desc: 'Yoğun espresso ve mikro süt', note: 'Kahve tadı önde.', img: '' },
-      { cat: 'sicak', name: 'Latte', price: '130 ₺', desc: 'Sütlü espresso', note: 'Yumuşak içim.', img: '' },
-      { cat: 'sicak', name: 'Caramel Latte', price: '130 ₺', desc: 'Karamelli latte', note: 'Tatlı kahve molası.', img: '' },
-      { cat: 'sicak', name: 'White Chocolate Mocha', price: '130 ₺', desc: 'Beyaz çikolatalı mocha', note: 'Tatlı ve kremamsı.', img: '' },
+      { cat: 'sicak', name: 'Latte', price: '130 ₺', desc: 'Bol sütlü, yumuşak içim', note: 'Günün klasiği.', img: '' },
+      { cat: 'sicak', name: 'Caramel Latte', price: '130 ₺', desc: 'Karamelli latte', note: 'Tatlı kahve.', img: '' },
+      { cat: 'sicak', name: 'White Chocolate Mocha', price: '130 ₺', desc: 'Beyaz çikolatalı mocha', note: 'Kremamsı.', img: '' },
       { cat: 'sicak', name: 'Filtre Kahve', price: '130 ₺', desc: 'Taze dem filtre kahve', note: 'Gün boyu eşlikçi.', img: '' },
-      { cat: 'sicak', name: 'Salep', price: '130 ₺', desc: 'Sıcak salep', note: 'Serin havalarda birebir.', img: '' },
-      { cat: 'sicak', name: 'Pumpkin Spice Latte', price: '130 ₺', desc: 'Baharatlı balkabağı aromalı latte', note: 'Mevsimin en keyifli fincanı.', img: '' },
+      { cat: 'sicak', name: 'Salep', price: '130 ₺', desc: 'Sıcak salep', note: 'Serin havalarda.', img: '' },
+      { cat: 'sicak', name: 'Pumpkin Spice Latte', price: '130 ₺', desc: 'Baharatlı balkabağı aromalı latte', note: 'Mevsimlik favori.', img: '' },
       { cat: 'soguk', name: 'Iced Americano', price: '150 ₺', desc: 'Buzlu americano', note: 'Hızlı ve ferah.', img: '' },
       { cat: 'soguk', name: 'Iced Latte', price: '150 ₺', desc: 'Buzlu latte', note: 'Serin sütlü kahve.', img: '' },
       { cat: 'soguk', name: 'Iced Mocha', price: '150 ₺', desc: 'Buzlu mocha', note: 'Çikolata + buz.', img: '' },
       { cat: 'soguk', name: 'Iced Caramel Latte', price: '150 ₺', desc: 'Buzlu karamelli latte', note: 'Tatlı ferahlık.', img: '' },
-      { cat: 'soguk', name: 'Iced White Chocolate Mocha', price: '150 ₺', desc: 'Buzlu beyaz çikolatalı mocha', note: 'Kremamsı soğuk seçenek.', img: '' },
-      { cat: 'soguk', name: 'Milkshake', price: '160 ₺', desc: 'Soğuk milkshake', note: 'Tatlı yanına kıvamlı eşlikçi.', img: '' },
+      { cat: 'soguk', name: 'Iced White Chocolate Mocha', price: '150 ₺', desc: 'Buzlu beyaz çikolatalı mocha', note: 'Kremamsı soğuk.', img: '' },
+      { cat: 'soguk', name: 'Milkshake', price: '160 ₺', desc: 'Soğuk milkshake', note: 'Kıvamlı eşlikçi.', img: '' },
       { cat: 'soguk', name: 'Oreo Shake', price: '170 ₺', desc: 'Oreolu shake', note: 'Bisküvi parçalı.', img: '' },
       { cat: 'soguk', name: 'Frozen', price: '160 ₺', desc: 'Buzlu frozen içecek', note: 'Tek yudumda serinlik.', img: '' },
       { cat: 'soguk', name: 'Bubble Tea', price: '170 ₺', desc: 'Bubble tea', note: 'Eğlenceli dokulu.', img: '' },
       { cat: 'soguk', name: 'Iced Matcha', price: '170 ₺', desc: 'Buzlu matcha', note: 'Farklı ve enerjik.', img: '' },
       { cat: 'soguk', name: 'Smoothie', price: '160 ₺', desc: 'Meyveli smoothie', note: 'Meyve dolu bardak.', img: '' },
       { cat: 'soguk', name: 'Strawberry Milkshake', price: '170 ₺', desc: 'Çilekli milkshake', note: 'Pembe tatlı keyfi.', img: '' },
-      { cat: 'soguk', name: 'Virgin Mojito', price: '140 ₺', desc: 'Alkolsüz mojito', note: 'Nane ve limon ferahlığı.', img: '' },
-      { cat: 'soguk', name: 'Portakal Suyu', price: '120 ₺', desc: 'Soğuk portakal suyu', note: 'C vitamini molası.', img: '' },
+      { cat: 'soguk', name: 'Virgin Mojito', price: '140 ₺', desc: 'Alkolsüz mojito', note: 'Nane ve limon.', img: '' },
+      { cat: 'soguk', name: 'Portakal Suyu', price: '120 ₺', desc: 'Soğuk portakal suyu', note: 'C vitamini.', img: '' },
       { cat: 'soguk', name: 'Limonata', price: '120 ₺', desc: 'Soğuk limonata', note: 'Ekşi-ferah denge.', img: '' },
       { cat: 'soguk', name: 'Maden Suyu', price: '40 ₺', desc: 'Doğal maden suyu', note: 'Sade ferahlık.', img: '' },
       { cat: 'soguk', name: 'Sade Soda', price: '40 ₺', desc: 'Sade soda', note: 'Hafif ve gazlı.', img: '' },
-      { cat: 'soguk', name: 'Limonlu Soda', price: '50 ₺', desc: 'Limonlu soda', note: 'Tatlı sonrası birebir.', img: '' },
+      { cat: 'soguk', name: 'Limonlu Soda', price: '50 ₺', desc: 'Limonlu soda', note: 'Tatlı sonrası.', img: '' },
       { cat: 'mesrubat', name: 'Kola', price: '90 ₺', desc: 'Soğuk kutu kola', note: 'Klasik eşlikçi.', img: '' },
       { cat: 'mesrubat', name: 'Fanta', price: '90 ₺', desc: 'Soğuk kutu fanta', note: 'Portakal aromalı.', img: '' },
       { cat: 'mesrubat', name: 'Fuse Tea Mango', price: '90 ₺', desc: 'Mango aromalı soğuk çay', note: 'Tropikal esinti.', img: '' },
@@ -604,8 +662,7 @@
       try {
         const res = await fetch(SHEETS_CSV_URL, { cache: 'no-store' });
         if (!res.ok) throw new Error('CSV fetch failed');
-        const csv = await res.text();
-        const rows = parseCsv(csv);
+        const rows = parseCsv(await res.text());
         if (rows.length < 2) return;
         const headers = rows[0].map(h => h.toLowerCase());
         const idx = name => headers.indexOf(name);
@@ -626,9 +683,7 @@
           menuItems = parsed;
           renderMenu();
         }
-      } catch (_) {
-        // Ağ hatasında yedek liste sorunsuz çalışır
-      }
+      } catch (_) {}
     }
 
     function renderMenu() {
@@ -642,9 +697,9 @@
             const count = menuItems.filter(i => i.cat === key).length;
             return `
               <button class="cat-card" onclick="selectCategory('${key}')">
-                <div class="cat-card-icon">${meta.icon}</div>
+                <img class="cat-card-img" src="${meta.img}" alt="${meta.title}" onerror="this.style.display='none';">
                 <div class="cat-card-title">${meta.title}</div>
-                <div class="cat-card-meta"><span>${count} ürün</span><span>Aç →</span></div>
+                <div class="cat-card-meta"><span>${count} çeşit</span><span>Aç →</span></div>
               </button>
             `;
           }).join('')
@@ -655,32 +710,50 @@
       const meta = categoryMeta[activeCategory];
       const items = menuItems.filter(i => i.cat === activeCategory);
       sub.textContent = 'Detay ve not için ürüne dokun.';
+
+      const listHtml = drinkCats.has(activeCategory)
+        ? `<div class="drink-list">${
+            items.map(item => {
+              const idx = menuItems.indexOf(item);
+              const imgHtml = item.img
+                ? `<img class="drink-row-img" src="${item.img}" alt="${item.name}" onerror="this.style.display='none';">`
+                : '';
+              return `
+                <div class="drink-row-card" onclick="openProductModal(${idx})">
+                  ${imgHtml}
+                  <div class="drink-row-info">
+                    <div class="drink-row-title">${item.name}</div>
+                    <div class="drink-row-desc">${item.desc}</div>
+                  </div>
+                  <div class="drink-price-pill">${item.price}</div>
+                </div>
+              `;
+            }).join('')
+          }</div>`
+        : `<div class="menu-grid-2col">${
+            items.map(item => {
+              const idx = menuItems.indexOf(item);
+              const imgSrc = item.img || meta.img;
+              return `
+                <div class="grid-product-card" onclick="openProductModal(${idx})">
+                  <img class="grid-product-img" src="${imgSrc}" alt="${item.name}" onerror="this.style.display='none';">
+                  <div class="grid-product-title">${item.name}</div>
+                  <div class="grid-product-desc">${item.desc}</div>
+                  <div class="grid-product-footer">
+                    <div class="grid-price-pill">${item.price}</div>
+                    <span class="grid-arrow-btn">↗</span>
+                  </div>
+                </div>
+              `;
+            }).join('')
+          }</div>`;
+
       view.innerHTML = `
         <div class="cat-toolbar">
           <button class="back-btn" onclick="selectCategory(null)">← Kategoriler</button>
-          <div class="active-cat-label">${meta.icon} ${meta.title}</div>
+          <div class="active-cat-label">${meta.title}</div>
         </div>
-        <div class="menu-list">${
-          items.map(item => {
-            const idx = menuItems.indexOf(item);
-            const thumb = item.img
-              ? `<img class="product-thumb" src="${item.img}" alt="${item.name}" onerror="this.style.display='none';">`
-              : '';
-            return `
-              <div class="product-card" onclick="openProductModal(${idx})">
-                ${thumb}
-                <div class="product-info">
-                  <h3>${item.name}</h3>
-                  <p class="product-desc">${item.desc}</p>
-                </div>
-                <div class="product-right">
-                  <div class="price">${item.price}</div>
-                  <span class="detail-hint">Detay →</span>
-                </div>
-              </div>
-            `;
-          }).join('')
-        }</div>
+        ${listHtml}
       `;
     }
 
@@ -694,15 +767,16 @@
       const item = menuItems[idx];
       const meta = categoryMeta[item.cat];
       const imgEl = document.getElementById('pmImg');
-      if (item.img) {
-        imgEl.src = item.img;
+      const imgSrc = item.img || (!drinkCats.has(item.cat) ? meta.img : '');
+      if (imgSrc) {
+        imgEl.src = imgSrc;
         imgEl.alt = item.name;
         imgEl.style.display = 'block';
         imgEl.onerror = () => { imgEl.style.display = 'none'; };
       } else {
         imgEl.style.display = 'none';
       }
-      document.getElementById('pmCat').textContent = `${meta.icon} ${meta.title}`;
+      document.getElementById('pmCat').textContent = meta.title;
       document.getElementById('pmName').textContent = item.name;
       document.getElementById('pmPrice').textContent = item.price;
       document.getElementById('pmNote').textContent = item.note ? `“${item.note}”` : '';
@@ -713,25 +787,40 @@
     renderMenu();
     loadMenuFromSheets();
 
+    const Z_PATHS = {
+      'Koç': 'M12 21V9C12 2 3 2 4 8M12 9C12 2 21 2 20 8',
+      'Boğa': 'M6 15a6 6 0 1 0 12 0a6 6 0 1 0-12 0M4 3C8 3 8 9 12 9S16 3 20 3',
+      'İkizler': 'M5 3Q12 6 19 3M5 21Q12 18 19 21M9 5V19M15 5V19',
+      'Yengeç': 'M4 9a3 3 0 1 0 6 0a3 3 0 1 0-6 0M14 15a3 3 0 1 0 6 0a3 3 0 1 0-6 0M4 9C6 3 16 3 21 7M20 15C18 21 8 21 3 17',
+      'Aslan': 'M4 15a3 3 0 1 0 6 0a3 3 0 1 0-6 0M10 15C10 11 7 9 8 6C10 1 18 3 17 8C16 12 13 16 15 19Q17 22 20 19',
+      'Başak': 'M3 5Q6 4 6 8V17M6 8C7 3 10 3 10 8V17M10 8C11 3 14 3 14 8V17Q14 21 18 22M14 12C21 6 22 17 12 21',
+      'Terazi': 'M3 20H21M3 16H8C4 11 6 5 12 5S20 11 16 16H21',
+      'Akrep': 'M3 5Q6 4 6 8V18M6 8C7 3 11 3 11 8V18M11 8C12 3 16 3 16 8V16Q16 20 21 19M18 16L21 19L18 22',
+      'Yay': 'M4 20L20 4M12 4H20V12M7 11L13 17',
+      'Oğlak': 'M3 5Q7 4 8 9L10 17L13 8C15 4 18 7 15 14C13 19 11 21 9 21M15 17a3 3 0 1 0 6 0a3 3 0 1 0-6 0',
+      'Kova': 'M3 10L7 6L11 10L15 6L19 10L21 8M3 17L7 13L11 17L15 13L19 17L21 15',
+      'Balık': 'M5 3Q13 12 5 21M19 3Q11 12 19 21M4 12H20'
+    };
+
     const zodiacs = [
-      { sym: '♈', name: 'Koç', date: '21 Mar - 19 Nis', el: 'Ateş', item: 'Antep Fıstıklı Pankek', lucky: 'Limonlu Soda', msg: 'Enerjin yüksek, bugün hızına yakışan iddialı bir seçim yap!' },
-      { sym: '♉', name: 'Boğa', date: '20 Nis - 20 May', el: 'Toprak', item: 'Lotuslu Pankek', lucky: 'Türk Kahvesi', msg: 'Damak tadına güveniyoruz! Karamelize dokunuş tam sana göre.' },
-      { sym: '♊', name: 'İkizler', date: '21 May - 20 Haz', el: 'Hava', item: 'Sushi Waffle', lucky: 'Oreo Shake', msg: 'Birini seçemiyorsan sunumu en keyifli tabağı al!' },
-      { sym: '♋', name: 'Yengeç', date: '21 Haz - 22 Tem', el: 'Su', item: 'Krep Roll', lucky: 'Çilekli Milkshake', msg: 'Yumuşacık, sıcacık ve tam bir mutluluk molası.' },
-      { sym: '♌', name: 'Aslan', date: '23 Tem - 22 Ağu', el: 'Ateş', item: 'San Sebastian', lucky: 'Iced Latte', msg: 'Gözler üzerinde! Masanın yıldızı senin olsun.' },
-      { sym: '♍', name: 'Başak', date: '23 Ağu - 22 Eyl', el: 'Toprak', item: 'Klasik Waffle', lucky: 'Filtre Kahve', msg: 'Dengeli, düzenli ve risksiz mükemmel lezzet.' },
-      { sym: '♎', name: 'Terazi', date: '23 Eyl - 22 Eki', el: 'Hava', item: 'Cheesecake', lucky: 'Limonata', msg: 'Estetik ve zarif bir tatlı molası zamanı.' },
-      { sym: '♏', name: 'Akrep', date: '23 Eki - 21 Kas', el: 'Su', item: 'Browni Bowl', lucky: 'Iced Mocha', msg: 'Derin ve yoğun tatlar bugün seni çağırıyor.' },
-      { sym: '♐', name: 'Yay', date: '22 Kas - 21 Ara', el: 'Ateş', item: 'Mini Kruvasan Waffle', lucky: 'Virgin Mojito', msg: 'Yeni tatlar, küçük maceralar… Bu mola iyi gelecek!' },
-      { sym: '♑', name: 'Oğlak', date: '22 Ara - 19 Oca', el: 'Toprak', item: 'Tost Waffle', lucky: 'Çay', msg: 'Yoğun çalışmanın ödülü sağlam bir klasik!' },
-      { sym: '♒', name: 'Kova', date: '20 Oca - 18 Şub', el: 'Hava', item: 'Kendi Tatlını Oluştur', lucky: 'Bubble Tea', msg: 'Kalıplara sığmazsın, "Oluştur" sekmesinden kendi karışımını yap!' },
-      { sym: '♓', name: 'Balık', date: '19 Şub - 20 Mar', el: 'Su', item: 'Frambuazlı Pankek', lucky: 'Strawberry Milkshake', msg: 'Hayal gücün kadar tatlı bir mola.' }
+      { name: 'Koç', date: '21 Mar - 19 Nis', el: 'Ateş', item: 'Antep Fıstıklı Pankek', lucky: 'Limonlu Soda', msg: 'Enerjin yüksek, bugün hızına yakışan iddialı bir seçim yap!' },
+      { name: 'Boğa', date: '20 Nis - 20 May', el: 'Toprak', item: 'Lotuslu Pankek', lucky: 'Türk Kahvesi', msg: 'Damak tadına güveniyoruz! Karamelize dokunuş tam sana göre.' },
+      { name: 'İkizler', date: '21 May - 20 Haz', el: 'Hava', item: 'Sushi Waffle', lucky: 'Oreo Shake', msg: 'Birini seçemiyorsan sunumu en keyifli tabağı al!' },
+      { name: 'Yengeç', date: '21 Haz - 22 Tem', el: 'Su', item: 'Krep Roll', lucky: 'Çilekli Milkshake', msg: 'Yumuşacık, sıcacık ve tam bir mutluluk molası.' },
+      { name: 'Aslan', date: '23 Tem - 22 Ağu', el: 'Ateş', item: 'San Sebastian', lucky: 'Iced Latte', msg: 'Gözler üzerinde! Masanın yıldızı senin olsun.' },
+      { name: 'Başak', date: '23 Ağu - 22 Eyl', el: 'Toprak', item: 'Klasik Waffle', lucky: 'Filtre Kahve', msg: 'Dengeli, düzenli ve risksiz mükemmel lezzet.' },
+      { name: 'Terazi', date: '23 Eyl - 22 Eki', el: 'Hava', item: 'Cheesecake', lucky: 'Limonata', msg: 'Estetik ve zarif bir tatlı molası zamanı.' },
+      { name: 'Akrep', date: '23 Eki - 21 Kas', el: 'Su', item: 'Browni Bowl', lucky: 'Iced Mocha', msg: 'Derin ve yoğun tatlar bugün seni çağırıyor.' },
+      { name: 'Yay', date: '22 Kas - 21 Ara', el: 'Ateş', item: 'Mini Kruvasan Waffle', lucky: 'Virgin Mojito', msg: 'Yeni tatlar, küçük maceralar… Bu mola iyi gelecek!' },
+      { name: 'Oğlak', date: '22 Ara - 19 Oca', el: 'Toprak', item: 'Tost Waffle', lucky: 'Çay', msg: 'Yoğun çalışmanın ödülü sağlam bir klasik!' },
+      { name: 'Kova', date: '20 Oca - 18 Şub', el: 'Hava', item: 'Kendi Tatlını Oluştur', lucky: 'Bubble Tea', msg: 'Kalıplara sığmazsın, "Oluştur" sekmesinden kendi karışımını yap!' },
+      { name: 'Balık', date: '19 Şub - 20 Mar', el: 'Su', item: 'Frambuazlı Pankek', lucky: 'Strawberry Milkshake', msg: 'Hayal gücün kadar tatlı bir mola.' }
     ];
 
     let activeZodiac = null;
     document.getElementById('zodiacGrid').innerHTML = zodiacs.map((z, i) => `
       <div class="zodiac-btn" onclick="openZodiacModal(${i})">
-        <div class="zodiac-emoji">${z.sym}</div>
+        <svg class="zi" viewBox="0 0 24 24" aria-hidden="true"><path d="${Z_PATHS[z.name]}"/></svg>
         <div class="name">${z.name}</div>
         <div class="date">${z.date}</div>
       </div>
@@ -774,14 +863,14 @@
     const wWin = document.getElementById('wheelWin');
     const wSpinBtn = document.getElementById('spinWheelBtn');
     const S = Math.PI / 4;
-    const wCol = ['#ff6bae', '#fff6fa', '#7a3f57', '#ffd1e6'];
+    const wCol = ['#6d2645', '#fff6fa', '#e84c93', '#ffd1e6'];
     let wRot = 0, wBusy = false, wLastSlice = -1;
 
     function wCirc(x, y, r, f) { wg.beginPath(); wg.arc(x, y, r, 0, Math.PI * 2); wg.fillStyle = f; wg.fill(); }
     function drawWheel(t) {
       wg.clearRect(0, 0, 840, 840);
       wg.save(); wg.translate(420, 420);
-      wCirc(0, 0, 416, '#4f2437');
+      wCirc(0, 0, 416, '#4b152d');
       wg.save(); wg.rotate(wRot);
       W.forEach((w, i) => {
         wg.beginPath(); wg.moveTo(0, 0); wg.arc(0, 0, 370, i * S, (i + 1) * S);
@@ -790,7 +879,7 @@
         wg.save(); wg.rotate((i + 0.5) * S);
         wg.fillStyle = (i % 4 === 0 || i % 4 === 2) ? '#fff' : '#3a1f2d';
         wg.textAlign = 'right'; wg.textBaseline = 'middle';
-        wg.font = "800 24px 'Poppins', sans-serif";
+        wg.font = "700 24px 'Poppins', sans-serif";
         wg.fillText(w[0], 345, 0, 232);
         wg.restore();
       });
@@ -804,7 +893,7 @@
       wg.shadowBlur = 22; wCirc(0, 0, 85, '#ffd98a');
       wg.shadowBlur = 0; wCirc(0, 0, 70, '#fff6fa');
       wg.fillStyle = '#3a1f2d'; wg.textAlign = 'center'; wg.font = "700 32px 'Fredoka', sans-serif";
-      wg.fillText('Pufi', 0, -4); wg.fillStyle = '#e84c93'; wg.fillText('Panco', 0, 32);
+      wg.fillText('Pufi', 0, -4); wg.fillStyle = '#6d2645'; wg.fillText('Panco', 0, 32);
       wg.restore();
     }
     (function loopWheel(t = 0) { drawWheel(t); requestAnimationFrame(loopWheel); })();
