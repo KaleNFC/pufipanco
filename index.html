@@ -6,21 +6,22 @@
   <title>Pufi Panco | Dijital Menü</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Lilita+One&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-dark: #140b10;
-      --gold: #f5b942;
-      --pink: #ff85b8;
+      --bg-light: #fff6fa;
+      --surface: rgba(255, 255, 255, 0.9);
+      --surface-soft: #fff0f6;
+      --gold: #d99116;
+      --gold-soft: #fff4d8;
+      --pink: #e84c93;
       --pink-bright: #ff5ca3;
-      --purple: #a778ff;
-      --cream: #fff6f2;
-      --text: #fff5f8;
-      --text-muted: #c9b5c2;
-      --glass: rgba(255, 245, 248, 0.06);
-      --glass-border: rgba(255, 220, 235, 0.14);
+      --purple: #9b6dff;
+      --text: #3a1f2d;
+      --text-muted: #7a5868;
+      --border: rgba(232, 76, 147, 0.16);
       --radius: 22px;
-      --shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+      --shadow: 0 12px 30px rgba(145, 62, 102, 0.1);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -29,12 +30,12 @@
     body {
       font-family: 'Poppins', sans-serif;
       color: var(--text);
-      background-color: var(--bg-dark);
+      background-color: var(--bg-light);
       background-image:
-        radial-gradient(circle at 50% -5%, rgba(255, 133, 184, 0.22), transparent 46%),
-        radial-gradient(circle at 10% 18%, rgba(245, 185, 66, 0.13), transparent 40%),
-        radial-gradient(circle at 90% 24%, rgba(167, 120, 255, 0.18), transparent 44%),
-        linear-gradient(180deg, #1d1017 0%, #12090e 100%);
+        radial-gradient(circle at 12% 4%, rgba(255, 166, 206, 0.42), transparent 36%),
+        radial-gradient(circle at 88% 8%, rgba(255, 214, 153, 0.35), transparent 38%),
+        radial-gradient(circle at 50% 45%, rgba(214, 190, 255, 0.22), transparent 45%),
+        linear-gradient(180deg, #fffafd 0%, #fff1f7 100%);
       min-height: 100vh;
       padding-bottom: 48px;
     }
@@ -42,73 +43,62 @@
     /* SPLASH */
     #splash {
       position: fixed; inset: 0; z-index: 9999;
-      background: #140b10;
+      background: #fff5f9;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      transition: opacity 0.5s ease, visibility 0.5s ease;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
     }
     #splash.hide { opacity: 0; visibility: hidden; pointer-events: none; }
-    #splash img {
-      width: 168px; background: transparent; border: none; box-shadow: none;
-      -webkit-mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 68%, transparent 100%);
-      mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 68%, transparent 100%);
-      animation: splashPop 0.9s ease forwards;
-    }
+    #splash img { width: 185px; background: transparent; animation: splashPop 0.85s ease forwards; }
     #splash .splash-text {
-      margin-top: 14px; font-family: 'Fredoka', sans-serif;
-      color: #ffe7b3; font-size: 0.98rem; opacity: 0;
-      animation: fadeInUp 0.6s ease 0.25s forwards;
+      margin-top: 12px; font-family: 'Fredoka', sans-serif;
+      color: var(--pink); font-size: 1rem; opacity: 0;
+      animation: fadeInUp 0.6s ease 0.2s forwards;
     }
     @keyframes splashPop {
-      0% { transform: scale(0.75); opacity: 0; }
-      75% { transform: scale(1.05); opacity: 1; }
+      0% { transform: scale(0.8); opacity: 0; }
+      75% { transform: scale(1.04); opacity: 1; }
       100% { transform: scale(1); opacity: 1; }
     }
     @keyframes fadeInUp {
-      from { opacity: 0; transform: translateY(10px); }
+      from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
     .container { max-width: 720px; margin: 0 auto; padding: 14px; overflow-x: clip; }
 
     /* HERO */
-    .hero { text-align: center; padding: 20px 16px 12px; margin-bottom: 10px; }
-    .logo-wrap { display: inline-flex; align-items: center; justify-content: center; margin-bottom: 6px; }
-    .logo-wrap img {
-      width: 196px; max-height: 156px; object-fit: contain;
-      background: transparent; border: none; box-shadow: none;
-      -webkit-mask-image: radial-gradient(ellipse 74% 74% at 50% 50%, #000 66%, transparent 100%);
-      mask-image: radial-gradient(ellipse 74% 74% at 50% 50%, #000 66%, transparent 100%);
-    }
-    .hero h1 { font-family: 'Fredoka', sans-serif; font-size: 2.1rem; font-weight: 700; color: var(--cream); }
+    .hero { text-align: center; padding: 18px 12px 12px; margin-bottom: 8px; }
+    .logo-wrap { display: inline-flex; align-items: center; justify-content: center; margin-bottom: 4px; }
+    .logo-wrap img { width: 204px; max-height: 152px; object-fit: contain; background: transparent; }
+    .hero h1 { font-family: 'Fredoka', sans-serif; font-size: 2.05rem; font-weight: 700; color: var(--text); }
     .slogan {
-      display: inline-flex; align-items: center; gap: 6px; margin-top: 7px;
+      display: inline-flex; align-items: center; gap: 6px; margin-top: 6px;
       padding: 6px 16px; border-radius: 999px;
-      background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(245, 185, 66, 0.35);
-      font-size: 0.86rem; font-weight: 500; color: #ffe7b3;
+      background: #fff; border: 1px solid rgba(217, 145, 22, 0.3);
+      box-shadow: 0 4px 12px rgba(232, 76, 147, 0.08);
+      font-size: 0.84rem; font-weight: 600; color: #b66c00;
     }
 
-    /* ÜST İNCE İLETİŞİM ŞERİDİ */
-    .quick-bar {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
-      margin-bottom: 14px;
-    }
+    /* ÜST İLETİŞİM ŞERİDİ */
+    .quick-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
     .quick-btn {
       display: flex; align-items: center; justify-content: center; gap: 6px;
-      text-decoration: none; color: var(--cream); font-size: 0.78rem; font-weight: 600;
+      text-decoration: none; color: var(--text); font-size: 0.78rem; font-weight: 600;
       padding: 10px 8px; border-radius: 16px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 220, 235, 0.16);
+      background: #fff; border: 1px solid var(--border);
+      box-shadow: 0 6px 16px rgba(145, 62, 102, 0.06);
       transition: transform 0.15s ease, border-color 0.2s ease;
     }
     .quick-btn:active { transform: scale(0.97); }
-    .quick-btn:hover { border-color: rgba(245, 185, 66, 0.5); }
+    .quick-btn:hover { border-color: var(--pink); }
 
     /* TABS */
     .tabs {
       display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 18px;
       position: sticky; top: 10px; z-index: 30;
-      background: rgba(24, 14, 19, 0.88); backdrop-filter: blur(14px);
-      padding: 6px; border-radius: 20px; border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(14px);
+      padding: 6px; border-radius: 20px; border: 1px solid var(--border);
+      box-shadow: 0 10px 26px rgba(145, 62, 102, 0.12);
     }
     .tab-btn {
       border: none; background: transparent; color: var(--text-muted); font-family: inherit;
@@ -118,121 +108,142 @@
     }
     .tab-btn:active { transform: scale(0.95); }
     .tab-btn .icon { font-size: 1.15rem; }
-    .tab-btn.active { background: linear-gradient(135deg, var(--pink-bright), var(--purple)); color: #fff; }
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--pink-bright), var(--purple));
+      color: #fff; box-shadow: 0 6px 14px rgba(232, 76, 147, 0.28);
+    }
 
     .section { display: none; }
-    .section.active { display: block; animation: tabFade 0.28s ease; }
+    .section.active { display: block; animation: tabFade 0.25s ease; }
     @keyframes tabFade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
     .glass-card {
-      background: var(--glass); backdrop-filter: blur(14px);
-      border: 1px solid var(--glass-border); border-radius: var(--radius);
+      background: var(--surface); backdrop-filter: blur(12px);
+      border: 1px solid var(--border); border-radius: var(--radius);
       padding: 18px 15px; box-shadow: var(--shadow); margin-bottom: 14px; overflow: hidden;
     }
-    .section-title { font-family: 'Fredoka', sans-serif; font-size: 1.32rem; color: var(--cream); margin-bottom: 3px; }
+    .section-title { font-family: 'Fredoka', sans-serif; font-size: 1.35rem; color: var(--text); margin-bottom: 3px; }
     .section-sub { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 14px; }
 
-    /* MENU */
-    .cat-pills { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 12px; scrollbar-width: none; }
+    /* MENU KATEGORİLERİ */
+    .cat-pills { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 14px; scrollbar-width: none; }
     .cat-pills::-webkit-scrollbar { display: none; }
     .cat-pill {
-      white-space: nowrap; border: 1px solid rgba(255, 220, 235, 0.2);
-      background: rgba(255, 255, 255, 0.06); color: var(--cream);
-      padding: 8px 15px; border-radius: 999px; font-size: 0.82rem; font-weight: 500; cursor: pointer;
+      white-space: nowrap; border: 1.5px solid rgba(232, 76, 147, 0.24);
+      background: #fff; color: var(--text);
+      padding: 9px 16px; border-radius: 999px; font-size: 0.84rem; font-weight: 600; cursor: pointer;
     }
-    .cat-pill.active { background: linear-gradient(135deg, var(--gold), #ff9e5e); color: #1f1108; border-color: transparent; font-weight: 600; }
-    .menu-list { display: grid; gap: 12px; }
+    .cat-pill.active {
+      background: linear-gradient(135deg, var(--pink-bright), #ff92b7);
+      color: #fff; border-color: transparent;
+      box-shadow: 0 6px 14px rgba(232, 76, 147, 0.24);
+    }
+
+    .cat-block { margin-bottom: 20px; }
+    .cat-block:last-child { margin-bottom: 0; }
+    .cat-heading {
+      display: flex; align-items: center; justify-content: space-between;
+      background: linear-gradient(90deg, #ffe4f0 0%, #fff7fa 100%);
+      border-left: 5px solid var(--pink);
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.15rem;
+      color: var(--text);
+    }
+    .cat-count {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.72rem; font-weight: 600;
+      color: var(--pink); background: #fff;
+      padding: 3px 9px; border-radius: 999px; border: 1px solid var(--border);
+    }
+
+    .menu-list { display: grid; gap: 11px; }
     .product-card {
-      display: flex; gap: 12px; background: rgba(255, 255, 255, 0.055);
-      border: 1px solid rgba(255, 220, 235, 0.12); border-radius: 18px; padding: 10px;
+      display: flex; gap: 12px; background: #fff;
+      border: 1px solid rgba(232, 76, 147, 0.14); border-radius: 18px; padding: 10px;
+      box-shadow: 0 6px 16px rgba(145, 62, 102, 0.06);
       cursor: pointer; transition: transform 0.15s ease, border-color 0.2s ease;
     }
-    .product-card:hover { border-color: rgba(255, 133, 184, 0.45); }
+    .product-card:hover { border-color: var(--pink); }
     .product-card:active { transform: scale(0.99); }
-    .product-img-wrap { position: relative; width: 96px; height: 96px; flex-shrink: 0; border-radius: 14px; overflow: hidden; background: #2b1a23; }
+    .product-img-wrap { position: relative; width: 96px; height: 96px; flex-shrink: 0; border-radius: 14px; overflow: hidden; background: #ffeaf3; }
     .product-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .badge { position: absolute; top: 6px; left: 6px; font-size: 0.6rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; }
-    .badge.hot { background: linear-gradient(135deg, #ff5ca3, #ff9966); color: #fff; }
-    .badge.new { background: linear-gradient(135deg, #a778ff, #6ec3ff); color: #fff; }
-    .badge.sig { background: linear-gradient(135deg, #f5b942, #ffe08a); color: #24140a; }
+    .badge.hot { background: linear-gradient(135deg, #ff5ca3, #ff8f66); color: #fff; }
+    .badge.new { background: linear-gradient(135deg, #8e6bff, #57b5ff); color: #fff; }
+    .badge.sig { background: linear-gradient(135deg, #f5b942, #ffd97d); color: #3a1f05; }
     .product-info { flex: 1; display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
     .product-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-    .product-info h3 { font-family: 'Fredoka', sans-serif; font-size: 1rem; color: var(--cream); line-height: 1.25; }
+    .product-info h3 { font-family: 'Fredoka', sans-serif; font-size: 1rem; color: var(--text); line-height: 1.25; }
     .price {
-      font-family: 'Fredoka', sans-serif; font-size: 0.96rem; color: #ffd98a;
-      background: rgba(245, 185, 66, 0.14); border: 1px solid rgba(245, 185, 66, 0.3);
+      font-family: 'Fredoka', sans-serif; font-size: 0.95rem; color: #a96300;
+      background: var(--gold-soft); border: 1px solid rgba(217, 145, 22, 0.28);
       padding: 3px 9px; border-radius: 10px; white-space: nowrap;
     }
     .product-desc { font-size: 0.75rem; color: var(--text-muted); line-height: 1.38; margin: 4px 0 6px; }
     .tags { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
-    .tag { font-size: 0.62rem; color: #ebd9e5; background: rgba(255, 255, 255, 0.08); padding: 2px 6px; border-radius: 6px; }
-    .detail-hint { margin-left: auto; font-size: 0.66rem; color: #ffd98a; font-weight: 600; }
+    .tag { font-size: 0.62rem; color: #6e4558; background: #fff0f6; padding: 2px 7px; border-radius: 6px; font-weight: 500; }
+    .detail-hint { margin-left: auto; font-size: 0.68rem; color: var(--pink); font-weight: 600; }
 
     /* ZODIAC */
     .zodiac-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
     .zodiac-btn {
-      background: rgba(255, 255, 255, 0.055); border: 1px solid rgba(255, 220, 235, 0.14);
+      background: #fff; border: 1px solid var(--border);
       border-radius: 18px; padding: 14px 6px; text-align: center; cursor: pointer;
+      box-shadow: 0 5px 14px rgba(145, 62, 102, 0.05);
     }
-    .zodiac-emoji {
-      font-size: 2rem; line-height: 1.1; margin-bottom: 6px;
-      filter: drop-shadow(0 0 8px rgba(255, 217, 138, 0.35));
-    }
-    .zodiac-btn .name { font-size: 0.88rem; font-weight: 600; color: var(--cream); }
+    .zodiac-emoji { font-size: 2rem; line-height: 1.1; margin-bottom: 6px; }
+    .zodiac-btn .name { font-size: 0.88rem; font-weight: 600; color: var(--text); }
     .zodiac-btn .date { font-size: 0.63rem; color: var(--text-muted); margin-top: 2px; }
 
     /* MODALS */
     .modal-overlay {
-      position: fixed; inset: 0; z-index: 1000; background: rgba(12, 6, 10, 0.82);
-      backdrop-filter: blur(10px); display: none; align-items: center; justify-content: center; padding: 18px;
+      position: fixed; inset: 0; z-index: 1000; background: rgba(58, 31, 45, 0.55);
+      backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 18px;
     }
     .modal-overlay.open { display: flex; }
     .modal-card {
-      width: 100%; max-width: 395px; background: linear-gradient(160deg, #281621 0%, #170d13 100%);
+      width: 100%; max-width: 400px; background: #fffafd;
       border-radius: 26px; padding: 24px 20px; text-align: center; position: relative;
-      border: 2px solid rgba(255, 220, 235, 0.2); animation: modalPop 0.28s ease;
+      border: 2px solid var(--border); box-shadow: 0 20px 50px rgba(80, 28, 52, 0.22);
+      animation: modalPop 0.25s ease;
     }
-    @keyframes modalPop { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-    .modal-card.el-fire { border-color: #ff6b4a; box-shadow: 0 0 34px rgba(255, 107, 74, 0.35); }
-    .modal-card.el-earth { border-color: #7ee081; box-shadow: 0 0 34px rgba(126, 224, 129, 0.3); }
-    .modal-card.el-air { border-color: #b794ff; box-shadow: 0 0 34px rgba(183, 148, 255, 0.35); }
-    .modal-card.el-water { border-color: #56ccf2; box-shadow: 0 0 34px rgba(86, 204, 242, 0.35); }
+    @keyframes modalPop { from { transform: scale(0.92); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    .modal-card.el-fire { border-color: #ff7a5c; }
+    .modal-card.el-earth { border-color: #6bc975; }
+    .modal-card.el-air { border-color: #a682ff; }
+    .modal-card.el-water { border-color: #46b8e6; }
     .modal-close {
       position: absolute; top: 14px; right: 14px; width: 32px; height: 32px; border-radius: 50%;
-      border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.08); color: #fff; font-size: 1rem; cursor: pointer;
+      border: 1px solid var(--border); background: #fff0f6; color: var(--text); font-size: 1rem; cursor: pointer;
     }
     .modal-el-badge {
       display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 4px 12px;
-      border-radius: 999px; background: rgba(255,255,255,0.12); color: #ffe7b3; margin-bottom: 10px;
+      border-radius: 999px; background: #ffe4f0; color: var(--pink); margin-bottom: 10px;
     }
     .modal-lucky {
       margin: 12px 0 16px; padding: 10px 12px; border-radius: 14px;
-      background: rgba(255, 255, 255, 0.06); border: 1px dashed rgba(245, 185, 66, 0.45); font-size: 0.84rem;
+      background: var(--gold-soft); border: 1px dashed rgba(217, 145, 22, 0.45); font-size: 0.84rem; color: var(--text);
     }
     .share-btn {
       width: 100%; border: none; background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af);
       color: #fff; font-family: inherit; font-size: 0.9rem; font-weight: 600; padding: 12px; border-radius: 14px; cursor: pointer;
     }
-
-    /* ÜRÜN DETAY MODAL */
-    .product-modal-img {
-      width: 100%; height: 185px; object-fit: cover; border-radius: 18px;
-      margin-bottom: 14px; border: 1px solid rgba(255, 220, 235, 0.16);
-    }
+    .product-modal-img { width: 100%; height: 185px; object-fit: cover; border-radius: 18px; margin-bottom: 14px; }
     .detail-box {
-      text-align: left; background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 220, 235, 0.12); border-radius: 16px;
-      padding: 12px 14px; margin-top: 12px; font-size: 0.84rem; line-height: 1.55;
+      text-align: left; background: #fff0f6; border: 1px solid var(--border);
+      border-radius: 16px; padding: 12px 14px; margin-top: 12px; font-size: 0.84rem; line-height: 1.55; color: var(--text);
     }
-    .detail-box strong { color: #ffd98a; }
 
     /* WHEEL */
-    .wheel-stage { position: relative; max-width: 390px; margin: 0 auto; contain: layout style; }
-    .wheel-stage canvas { width: 100%; height: auto; display: block; filter: drop-shadow(0 0 22px rgba(255, 77, 166, 0.55)); }
+    .wheel-stage { position: relative; max-width: 380px; margin: 0 auto; contain: layout style; }
+    .wheel-stage canvas { width: 100%; height: auto; display: block; filter: drop-shadow(0 12px 24px rgba(232, 76, 147, 0.28)); }
     .pin {
       position: absolute; top: -6px; left: 50%; margin-left: -17px;
-      border: 17px solid transparent; border-top: 34px solid #ffd98a;
-      filter: drop-shadow(0 0 8px #ffb84d); z-index: 3; transform-origin: 50% 6px;
+      border: 17px solid transparent; border-top: 34px solid #e89b2d;
+      filter: drop-shadow(0 4px 6px rgba(130, 74, 0, 0.35)); z-index: 3; transform-origin: 50% 6px;
     }
     .pin.tick { animation: pinTick 0.12s ease; }
     @keyframes pinTick {
@@ -241,64 +252,92 @@
       100% { transform: rotate(0deg); }
     }
     .spin-btn {
-      font-family: 'Fredoka', sans-serif; font-size: 1.28rem; font-weight: 700;
-      background: #ff82bd; color: #2a0d18; border: 0; border-radius: 30px;
-      padding: 12px 40px; margin-top: 18px; cursor: pointer;
-      box-shadow: 0 0 18px rgba(255, 77, 166, 0.68); transition: transform 0.15s ease;
+      font-family: 'Fredoka', sans-serif; font-size: 1.25rem; font-weight: 700;
+      background: linear-gradient(135deg, #ff5ca3, #ff85b8); color: #fff;
+      border: 0; border-radius: 30px; padding: 12px 42px; margin-top: 18px; cursor: pointer;
+      box-shadow: 0 10px 22px rgba(232, 76, 147, 0.32); transition: transform 0.15s ease;
     }
     .spin-btn:active { transform: scale(0.96); }
     .spin-btn:disabled { opacity: 0.65; cursor: not-allowed; }
     .wheel-result {
       margin-top: 16px; padding: 16px; border-radius: 18px;
-      background: linear-gradient(135deg, rgba(255, 133, 184, 0.16), rgba(167, 120, 255, 0.16));
-      border: 1px solid rgba(245, 185, 66, 0.45);
-      min-height: 94px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #fff0f6, #fff8ec);
+      border: 1.5px solid rgba(232, 76, 147, 0.3);
+      min-height: 112px; display: flex; flex-direction: column; align-items: center; justify-content: center;
     }
     .wheel-result h2 {
-      font-family: 'Fredoka', sans-serif; color: #ff82bd;
-      margin: 4px 0 2px; font-size: 1.5rem; font-weight: 700;
+      font-family: 'Fredoka', sans-serif; color: var(--pink);
+      margin: 4px 0; font-size: 1.48rem; font-weight: 700;
     }
-    .wheel-quote {
-      margin-top: 8px; font-size: 0.84rem; color: #ffe7b3; font-style: italic; line-height: 1.45;
+    .wheel-quote { margin-top: 6px; font-size: 0.84rem; color: var(--text-muted); font-style: italic; line-height: 1.45; }
+    .wheel-drink {
+      margin-top: 10px; display: inline-flex; align-items: center; gap: 6px;
+      background: #fff; border: 1px solid rgba(217, 145, 22, 0.35);
+      color: #a96300; font-size: 0.82rem; font-weight: 600;
+      padding: 6px 14px; border-radius: 999px;
     }
 
     /* BUILDER */
     .builder-group { margin-bottom: 15px; }
-    .builder-group h4 { font-size: 0.88rem; margin-bottom: 8px; color: #ffd98a; }
+    .builder-group h4 { font-size: 0.88rem; margin-bottom: 8px; color: var(--pink); }
     .chips { display: flex; flex-wrap: wrap; gap: 7px; }
     .chip {
-      border: 1px solid rgba(255, 220, 235, 0.18); background: rgba(255, 255, 255, 0.06);
-      color: var(--cream); padding: 7px 12px; border-radius: 12px; font-size: 0.79rem; cursor: pointer;
+      border: 1px solid rgba(232, 76, 147, 0.22); background: #fff;
+      color: var(--text); padding: 7px 12px; border-radius: 12px; font-size: 0.79rem; font-weight: 500; cursor: pointer;
     }
-    .chip.active { background: linear-gradient(135deg, var(--pink-bright), var(--purple)); color: #fff; border-color: transparent; font-weight: 600; }
+    .chip.active {
+      background: linear-gradient(135deg, var(--pink-bright), var(--purple));
+      color: #fff; border-color: transparent; font-weight: 600;
+    }
+
+    .order-meta {
+      display: grid; gap: 10px; margin: 14px 0 6px;
+      background: #fff0f6; border: 1px solid var(--border);
+      border-radius: 16px; padding: 12px;
+    }
+    .meta-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .meta-field label { display: block; font-size: 0.72rem; font-weight: 600; color: var(--text-muted); margin-bottom: 4px; }
+    .meta-field input, .meta-field select {
+      width: 100%; border: 1px solid rgba(232, 76, 147, 0.24); border-radius: 12px;
+      padding: 9px 10px; font-family: inherit; font-size: 0.84rem; color: var(--text); background: #fff; outline: none;
+    }
+    .meta-field input:focus, .meta-field select:focus { border-color: var(--pink); }
 
     .summary-card {
-      background: rgba(0, 0, 0, 0.28); border: 1.5px dashed rgba(245, 185, 66, 0.5);
-      border-radius: 18px; padding: 14px; margin-top: 14px;
+      background: #fff; border: 1.5px dashed rgba(217, 145, 22, 0.55);
+      border-radius: 18px; padding: 14px; margin-top: 12px;
     }
     .summary-text { font-size: 0.84rem; color: var(--text-muted); line-height: 1.6; }
     .summary-total {
       display: flex; justify-content: space-between; align-items: center;
-      margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.12);
-      font-weight: 700; font-size: 1.1rem;
+      margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border);
+      font-weight: 700; font-size: 1.1rem; color: var(--text);
+    }
+    .builder-actions { display: grid; gap: 8px; margin-top: 12px; }
+    .wp-btn {
+      width: 100%; border: none; background: #25D366; color: #fff;
+      font-family: inherit; font-size: 0.94rem; font-weight: 700;
+      padding: 13px; border-radius: 14px; cursor: pointer;
+      box-shadow: 0 8px 18px rgba(37, 211, 102, 0.28);
     }
     .waiter-btn {
-      width: 100%; margin-top: 12px; border: 1px solid rgba(245, 185, 66, 0.55);
-      background: linear-gradient(135deg, rgba(245, 185, 66, 0.22), rgba(255, 133, 184, 0.22));
-      color: #ffe7b3; font-family: inherit; font-size: 0.92rem; font-weight: 600; padding: 12px; border-radius: 14px; cursor: pointer;
+      width: 100%; border: 1.5px solid rgba(217, 145, 22, 0.45);
+      background: var(--gold-soft); color: #9c5b00;
+      font-family: inherit; font-size: 0.9rem; font-weight: 600; padding: 11px; border-radius: 14px; cursor: pointer;
     }
 
     .footer {
-      background: var(--glass); border: 1px solid var(--glass-border);
+      background: var(--surface); border: 1px solid var(--border);
       border-radius: 22px; padding: 18px 16px; text-align: center; margin-top: 18px; font-size: 0.82rem; color: var(--text-muted);
+      box-shadow: var(--shadow);
     }
     .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
     .footer-links a {
-      text-decoration: none; color: var(--cream); background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 220, 235, 0.18); padding: 8px 14px; border-radius: 999px; font-weight: 500; font-size: 0.78rem;
+      text-decoration: none; color: var(--text); background: #fff0f6;
+      border: 1px solid var(--border); padding: 8px 14px; border-radius: 999px; font-weight: 600; font-size: 0.78rem;
     }
-    .signature { margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.1); font-size: 0.74rem; }
-    .signature strong { color: var(--gold); }
+    .signature { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 0.74rem; }
+    .signature strong { color: #b66c00; }
   </style>
 </head>
 <body>
@@ -335,11 +374,11 @@
         <p class="section-sub">İçerik ve alerjen detayları için herhangi bir ürüne dokun.</p>
         <div class="cat-pills">
           <button class="cat-pill active" onclick="filterMenu('hepsi', this)">Tümü</button>
-          <button class="cat-pill" onclick="filterMenu('waffle', this)">Waffle</button>
-          <button class="cat-pill" onclick="filterMenu('pankek', this)">Pankek</button>
-          <button class="cat-pill" onclick="filterMenu('icecek', this)">Soğuk İçecekler</button>
+          <button class="cat-pill" onclick="filterMenu('waffle', this)">🧇 Waffle</button>
+          <button class="cat-pill" onclick="filterMenu('pankek', this)">🥞 Pankek</button>
+          <button class="cat-pill" onclick="filterMenu('icecek', this)">🥤 Soğuk İçecekler</button>
         </div>
-        <div class="menu-list" id="menuList"></div>
+        <div id="menuContainer"></div>
       </div>
     </section>
 
@@ -354,7 +393,7 @@
     <section id="wheel" class="section">
       <div class="glass-card" style="text-align:center;">
         <h2 class="section-title">Kararsızım, Sen Seç!</h2>
-        <p class="section-sub">Çarkı çevir, şansına ne çıkarsa bugün o senin olsun.</p>
+        <p class="section-sub">Çarkı çevir, bugünün tatlısını ve yanındaki içeceği şans seçsin.</p>
         <div class="wheel-stage">
           <div class="pin" id="wheelPin"></div>
           <canvas id="wheelCanvas" width="840" height="840"></canvas>
@@ -369,26 +408,58 @@
     <section id="builder" class="section">
       <div class="glass-card">
         <h2 class="section-title">Kendi Tatlını Oluştur</h2>
-        <p class="section-sub">Seçimlerini yap, oluşan özeti garsonumuza göster!</p>
+        <p class="section-sub">Seçimlerini yap, masanı ve ismini yazıp doğrudan WhatsApp'tan gönder!</p>
         <div class="builder-group"><h4>1. Taban Seçimi</h4><div class="chips" id="baseChips"></div></div>
         <div class="builder-group"><h4>2. Çikolata Seçimi (Çoklu seçilebilir)</h4><div class="chips" id="chocoChips"></div></div>
         <div class="builder-group"><h4>3. Meyve Seçimi</h4><div class="chips" id="fruitChips"></div></div>
         <div class="builder-group"><h4>4. Süsleme & Ekstra</h4><div class="chips" id="extraChips"></div></div>
 
+        <div class="order-meta">
+          <div class="meta-row">
+            <div class="meta-field">
+              <label for="tableSelect">Masa / Teslimat *</label>
+              <select id="tableSelect">
+                <option value="">Seçiniz...</option>
+                <option value="Masa 1">Masa 1</option>
+                <option value="Masa 2">Masa 2</option>
+                <option value="Masa 3">Masa 3</option>
+                <option value="Masa 4">Masa 4</option>
+                <option value="Masa 5">Masa 5</option>
+                <option value="Masa 6">Masa 6</option>
+                <option value="Masa 7">Masa 7</option>
+                <option value="Masa 8">Masa 8</option>
+                <option value="Bahçe">Bahçe</option>
+                <option value="Gel-Al / Paket">Gel-Al / Paket</option>
+              </select>
+            </div>
+            <div class="meta-field">
+              <label for="customerName">İsim</label>
+              <input id="customerName" type="text" placeholder="Örn: Ayşe" maxlength="30">
+            </div>
+          </div>
+          <div class="meta-field">
+            <label for="orderNote">Not (Opsiyonel)</label>
+            <input id="orderNote" type="text" placeholder="Örn: Az soslu olsun, fıstık olmasın" maxlength="80">
+          </div>
+        </div>
+
         <div class="summary-card">
-          <div style="font-size:0.85rem; font-weight:600; color:#ffd98a; margin-bottom:4px;">Sipariş Özeti:</div>
+          <div style="font-size:0.85rem; font-weight:700; color:var(--pink); margin-bottom:4px;">Sipariş Özeti:</div>
           <div id="builderSummary" class="summary-text">Henüz seçim yapmadın.</div>
           <div class="summary-total">
             <span>Tahmini Tutar</span>
             <span id="builderTotal" style="color:var(--pink);">0 ₺</span>
           </div>
-          <button class="waiter-btn" onclick="openWaiterModal()">📱 Garsona Göster (Tam Ekran)</button>
+          <div class="builder-actions">
+            <button class="wp-btn" onclick="sendBuilderToWhatsApp()">💬 WhatsApp'tan Sipariş Gönder</button>
+            <button class="waiter-btn" onclick="openWaiterModal()">📱 Garsona Göster (Tam Ekran)</button>
+          </div>
         </div>
       </div>
     </section>
 
     <footer class="footer">
-      <div style="font-weight:600; color:var(--cream); margin-bottom:4px; font-family:'Fredoka',sans-serif; font-size:1.05rem;">Pufi Panco Çanakkale</div>
+      <div style="font-weight:700; color:var(--text); margin-bottom:4px; font-family:'Fredoka',sans-serif; font-size:1.05rem;">Pufi Panco Çanakkale</div>
       <div>Çanakkale / Merkez / Troya Caddesi No:95/B</div>
       <div class="footer-links">
         <a href="tel:+905016760417">📞 0 501 676 04 17</a>
@@ -401,13 +472,13 @@
 
   <!-- ÜRÜN DETAY MODALI -->
   <div class="modal-overlay" id="productModal" onclick="closeModalOnBg(event, 'productModal')">
-    <div class="modal-card" style="border-color: rgba(255, 133, 184, 0.45);">
+    <div class="modal-card">
       <button class="modal-close" onclick="closeModal('productModal')">✕</button>
       <img id="pmImg" class="product-modal-img" src="" alt="">
       <div class="modal-el-badge" id="pmBadge"></div>
-      <h2 id="pmName" style="font-family:Fredoka,sans-serif; font-size:1.5rem; color:var(--cream);"></h2>
-      <div id="pmPrice" style="font-family:Fredoka,sans-serif; font-size:1.25rem; color:#ffd98a; margin-top:4px;"></div>
-      <p id="pmNote" style="font-size:0.86rem; color:#ffe7b3; font-style:italic; margin:10px 0;"></p>
+      <h2 id="pmName" style="font-family:Fredoka,sans-serif; font-size:1.5rem; color:var(--text);"></h2>
+      <div id="pmPrice" style="font-family:Fredoka,sans-serif; font-size:1.25rem; color:#b66c00; margin-top:4px;"></div>
+      <p id="pmNote" style="font-size:0.86rem; color:var(--text-muted); font-style:italic; margin:10px 0;"></p>
       <div class="detail-box">
         <div><strong>İçerik:</strong> <span id="pmDesc"></span></div>
         <div style="margin-top:6px;"><strong>Alerjenler:</strong> <span id="pmAllergens"></span></div>
@@ -419,9 +490,9 @@
     <div class="modal-card" id="zodiacModalCard">
       <button class="modal-close" onclick="closeModal('zodiacModal')">✕</button>
       <div class="modal-el-badge" id="zmElement"></div>
-      <h2 id="zmName" style="font-family:Fredoka,sans-serif; font-size:1.6rem; color:var(--cream);"></h2>
+      <h2 id="zmName" style="font-family:Fredoka,sans-serif; font-size:1.6rem; color:var(--text);"></h2>
       <p id="zmMsg" style="font-size:0.86rem; color:var(--text-muted); margin:10px 0 14px; line-height:1.5;"></p>
-      <div style="font-size:0.78rem; color:#ffd98a; font-weight:600;">ÖNERİLEN TATLI</div>
+      <div style="font-size:0.78rem; color:#b66c00; font-weight:700;">ÖNERİLEN TATLI</div>
       <div id="zmItem" style="font-family:Fredoka,sans-serif; font-size:1.28rem; color:var(--pink); margin-top:2px;"></div>
       <div class="modal-lucky">🍀 <strong>Şanslı Ekstra:</strong> <span id="zmLucky"></span></div>
       <button class="share-btn" onclick="shareZodiac()">📸 Arkadaşına Paylaş / Hikayede Göster</button>
@@ -432,15 +503,24 @@
     <div class="modal-card" style="border-color: var(--gold);">
       <button class="modal-close" onclick="closeModal('waiterModal')">✕</button>
       <div class="modal-el-badge">PUFİ PANCO SİPARİŞ ÖZETİ</div>
-      <h2 style="font-family:Fredoka,sans-serif; font-size:1.45rem; color:var(--cream); margin-bottom:10px;">Bunu Hazırlayabilir Miyiz?</h2>
-      <div id="waiterSummary" class="summary-text" style="text-align:left; background:rgba(255,255,255,0.05); padding:12px; border-radius:14px;"></div>
+      <h2 style="font-family:Fredoka,sans-serif; font-size:1.45rem; color:var(--text); margin-bottom:10px;">Bunu Hazırlayabilir Miyiz?</h2>
+      <div id="waiterSummary" class="summary-text" style="text-align:left; background:#fff0f6; padding:12px; border-radius:14px; color:var(--text);"></div>
       <div style="font-size:0.82rem; color:var(--text-muted); margin-top:14px;">Tahmini Tutar</div>
-      <div id="waiterTotal" style="font-family:Fredoka,sans-serif; font-size:2rem; color:var(--gold); font-weight:700;">0 ₺</div>
+      <div id="waiterTotal" style="font-family:Fredoka,sans-serif; font-size:2rem; color:#b66c00; font-weight:700;">0 ₺</div>
     </div>
   </div>
 
   <script>
-    window.addEventListener('load', () => setTimeout(() => document.getElementById('splash').classList.add('hide'), 1000));
+    window.addEventListener('load', () => setTimeout(() => document.getElementById('splash').classList.add('hide'), 900));
+
+    // QR/NFC linkinde ?masa=4 varsa otomatik seç
+    const urlMasa = new URLSearchParams(window.location.search).get('masa');
+    if (urlMasa) {
+      const sel = document.getElementById('tableSelect');
+      const val = `Masa ${urlMasa}`;
+      if (![...sel.options].some(o => o.value === val)) sel.add(new Option(val, val));
+      sel.value = val;
+    }
 
     function openTab(id, btn) {
       document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
@@ -449,6 +529,12 @@
       btn.classList.add('active');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+
+    const categoryMeta = {
+      waffle: '🧇 Waffle Çeşitleri',
+      pankek: '🥞 Pankek Çeşitleri',
+      icecek: '🥤 Soğuk İçecekler'
+    };
 
     const menuItems = [
       { cat: 'waffle', name: 'Klasik Pufi Waffle', badge: 'Çok Satan', badgeType: 'hot', desc: 'Sütlü çikolata, muz, çilek, kivi, fındık parçaları', note: 'İlk lokmada çocukluk, son lokmada "bir tane daha mı?" hissi.', price: '190 ₺', tags: ['Gluten', 'Süt', 'Fındık'], img: 'https://images.unsplash.com/photo-1562376552-0d160a2f238d?auto=format&fit=crop&w=600&q=80' },
@@ -462,27 +548,41 @@
       { cat: 'icecek', name: 'Meyveli Soda', badge: '', badgeType: '', desc: 'Limon, çilek veya karadut-frenk üzümü', note: 'Ferahlık arayanlara tek yudumda reset.', price: '35 ₺', tags: ['Soğuk'], img: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=80' }
     ];
 
+    function buildProductCardHtml(item) {
+      const realIndex = menuItems.indexOf(item);
+      return `
+        <div class="product-card" onclick="openProductModal(${realIndex})">
+          <div class="product-img-wrap">
+            <img src="${item.img}" alt="${item.name}">
+            ${item.badge ? `<span class="badge ${item.badgeType}">${item.badge}</span>` : ''}
+          </div>
+          <div class="product-info">
+            <div>
+              <div class="product-top"><h3>${item.name}</h3><div class="price">${item.price}</div></div>
+              <p class="product-desc">${item.desc}</p>
+            </div>
+            <div class="tags">
+              ${item.tags.map(t => `<span class="tag">${t}</span>`).join('')}
+              <span class="detail-hint">Detay →</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
     function renderMenu(filter = 'hepsi') {
-      const list = document.getElementById('menuList');
-      const filtered = filter === 'hepsi' ? menuItems : menuItems.filter(i => i.cat === filter);
-      list.innerHTML = filtered.map((item) => {
-        const realIndex = menuItems.indexOf(item);
+      const container = document.getElementById('menuContainer');
+      const cats = filter === 'hepsi' ? Object.keys(categoryMeta) : [filter];
+      container.innerHTML = cats.map(cat => {
+        const items = menuItems.filter(i => i.cat === cat);
+        if (!items.length) return '';
         return `
-          <div class="product-card" onclick="openProductModal(${realIndex})">
-            <div class="product-img-wrap">
-              <img src="${item.img}" alt="${item.name}">
-              ${item.badge ? `<span class="badge ${item.badgeType}">${item.badge}</span>` : ''}
+          <div class="cat-block">
+            <div class="cat-heading">
+              <span>${categoryMeta[cat]}</span>
+              <span class="cat-count">${items.length} ürün</span>
             </div>
-            <div class="product-info">
-              <div>
-                <div class="product-top"><h3>${item.name}</h3><div class="price">${item.price}</div></div>
-                <p class="product-desc">${item.desc}</p>
-              </div>
-              <div class="tags">
-                ${item.tags.map(t => `<span class="tag">${t}</span>`).join('')}
-                <span class="detail-hint">Detay →</span>
-              </div>
-            </div>
+            <div class="menu-list">${items.map(buildProductCardHtml).join('')}</div>
           </div>
         `;
       }).join('');
@@ -554,16 +654,16 @@
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
     function closeModalOnBg(e, id) { if (e.target.id === id) closeModal(id); }
 
-    // WHEEL (POPPINS 800 + KISA TATLI SÖZLER)
+    // ÇARK: [ad, tatlı söz, içecek önerisi] (FİYAT KAPALI)
     const W = [
-      ['Klasik Pufi Waffle', 190, 'İlk lokmada çocukluk, son lokmada bir tane daha mı hissi.'],
-      ['Pink Dream Waffle', 215, 'Masaya geldiği an fotoğrafı çekilen pembe mutluluk.'],
-      ['Lotus Aşkı Waffle', 220, 'Karamelize bisküvinin sıcak hamurla en cool buluşması.'],
-      ['Antep Şöleni Waffle', 235, 'Çikolatanın yoğunluğu ile fıstığın asaleti aynı tabakta.'],
-      ['Pufi Waffle-Pankek', 185, 'Bulut gibi kabarmış katmanlar, dolu dolu bir mola.'],
-      ['Mor Orman Pankek', 210, 'Tatlı ile hafif mayhoşun en dengeli ikilisi.'],
-      ['Çikolata Krizi Pankek', 205, 'Kriz anlarının resmi panzehiri; paylaşması biraz zor.'],
-      ['Meyveli Soda', 35, 'Ferahlık arayanlara tek yudumda reset.']
+      ['Klasik Pufi Waffle', 'İlk lokmada çocukluk, son lokmada bir tane daha mı hissi.', 'Limonlu Meyveli Soda'],
+      ['Pink Dream Waffle', 'Masaya geldiği an fotoğrafı çekilen pembe mutluluk.', 'Çilekli Meyveli Soda'],
+      ['Lotus Aşkı Waffle', 'Karamelize bisküvinin sıcak hamurla en cool buluşması.', 'Soğuk Kola / Meşrubat'],
+      ['Antep Şöleni Waffle', 'Çikolatanın yoğunluğu ile fıstığın asaleti aynı tabakta.', 'Limonlu Meyveli Soda'],
+      ['Pufi Waffle-Pankek', 'Bulut gibi kabarmış katmanlar, dolu dolu bir mola.', 'Soğuk Kola / Meşrubat'],
+      ['Mor Orman Pankek', 'Tatlı ile hafif mayhoşun en dengeli ikilisi.', 'Karadut-Frenk Üzümü Soda'],
+      ['Çikolata Krizi Pankek', 'Kriz anlarının resmi panzehiri; paylaşması biraz zor.', 'Soğuk Sprite / Soda'],
+      ['Meyveli Soda', 'Ferahlık arayanlara tek yudumda reset.', 'Yanına Klasik Pufi Waffle']
     ];
     const wCanvas = document.getElementById('wheelCanvas');
     const wg = wCanvas.getContext('2d');
@@ -571,7 +671,7 @@
     const wWin = document.getElementById('wheelWin');
     const wSpinBtn = document.getElementById('spinWheelBtn');
     const S = Math.PI / 4;
-    const wCol = ['#ff5fab', '#fff8f2', '#6b3421', '#ffc4e0'];
+    const wCol = ['#ff6bae', '#fff6fa', '#7a3f57', '#ffd1e6'];
     let wRot = 0, wBusy = false, wLastSlice = -1;
 
     function wCirc(x, y, r, f) {
@@ -581,7 +681,7 @@
     function drawWheel(t) {
       wg.clearRect(0, 0, 840, 840);
       wg.save(); wg.translate(420, 420);
-      wCirc(0, 0, 416, '#2c1810');
+      wCirc(0, 0, 416, '#4f2437');
 
       wg.save(); wg.rotate(wRot);
       W.forEach((w, i) => {
@@ -590,7 +690,7 @@
         wg.strokeStyle = '#ffd98a'; wg.lineWidth = 4; wg.stroke();
 
         wg.save(); wg.rotate((i + 0.5) * S);
-        wg.fillStyle = i % 4 === 2 ? '#fff' : '#3a1020';
+        wg.fillStyle = (i % 4 === 0 || i % 4 === 2) ? '#fff' : '#3a1f2d';
         wg.textAlign = 'right'; wg.textBaseline = 'middle';
         wg.font = "800 24px 'Poppins', sans-serif";
         wg.fillText(w[0], 345, 0, 232);
@@ -601,15 +701,15 @@
       for (let i = 0; i < 24; i++) {
         const a = (i * Math.PI) / 12;
         const on = (i + Math.floor(t / (wBusy ? 100 : 500))) % 2;
-        wg.shadowColor = '#ffb84d'; wg.shadowBlur = on ? 25 : 0;
-        wCirc(393 * Math.cos(a), 393 * Math.sin(a), 11, on ? '#fff6d5' : '#b98a45');
+        wg.shadowColor = '#ffd27d'; wg.shadowBlur = on ? 18 : 0;
+        wCirc(393 * Math.cos(a), 393 * Math.sin(a), 11, on ? '#fff6d5' : '#c99345');
       }
 
-      wg.shadowBlur = 30; wCirc(0, 0, 85, '#ffd98a');
-      wg.shadowBlur = 0; wCirc(0, 0, 70, '#1c0f0a');
-      wg.fillStyle = '#fff'; wg.textAlign = 'center'; wg.font = "700 32px 'Fredoka', sans-serif";
+      wg.shadowBlur = 22; wCirc(0, 0, 85, '#ffd98a');
+      wg.shadowBlur = 0; wCirc(0, 0, 70, '#fff6fa');
+      wg.fillStyle = '#3a1f2d'; wg.textAlign = 'center'; wg.font = "700 32px 'Fredoka', sans-serif";
       wg.fillText('Pufi', 0, -4);
-      wg.fillStyle = '#ff82bd'; wg.fillText('Panco', 0, 32);
+      wg.fillStyle = '#e84c93'; wg.fillText('Panco', 0, 32);
       wg.restore();
     }
 
@@ -643,12 +743,17 @@
         wBusy = false; wSpinBtn.disabled = false;
         const finalPinAngle = (((-Math.PI / 2 - wRot) % twoPi) + twoPi) % twoPi;
         const winnerIndex = Math.floor(finalPinAngle / S) % W.length;
-        const [name, price, quote] = W[winnerIndex];
-        wWin.innerHTML = `<span>🎉 Çarkın seçimi</span><h2>${name}</h2><b>${price} ₺</b><div class="wheel-quote">“${quote}”</div>`;
+        const [name, quote, drink] = W[winnerIndex];
+        wWin.innerHTML = `
+          <span style="font-size:0.8rem;font-weight:600;color:var(--text-muted);">🎉 Çarkın seçimi</span>
+          <h2>${name}</h2>
+          <div class="wheel-quote">“${quote}”</div>
+          <div class="wheel-drink">🥤 Yanına öneri: ${drink}</div>
+        `;
       })(t0);
     };
 
-    // BUILDER
+    // BUILDER + WHATSAPP
     const bases = [
       { name: 'Waffle Hamuru', price: 130 },
       { name: 'Pufi Pankek', price: 130 }
@@ -720,9 +825,50 @@
     }
 
     function openWaiterModal() {
-      document.getElementById('waiterSummary').innerHTML = buildSummaryHtml();
+      const masa = document.getElementById('tableSelect').value;
+      const isim = document.getElementById('customerName').value.trim();
+      const not = document.getElementById('orderNote').value.trim();
+      const header = [masa ? `<strong>${masa}</strong>` : '', isim ? `(${isim})` : ''].filter(Boolean).join(' ');
+      const extraNote = not ? `<br><strong>Not:</strong> ${not}` : '';
+      document.getElementById('waiterSummary').innerHTML = (header ? `${header}<br>` : '') + buildSummaryHtml() + extraNote;
       document.getElementById('waiterTotal').textContent = `${calcTotal()} ₺`;
       document.getElementById('waiterModal').classList.add('open');
+    }
+
+    function sendBuilderToWhatsApp() {
+      if (!state.base) {
+        alert('Lütfen önce 1. adımdan taban (Waffle veya Pankek) seçin.');
+        return;
+      }
+      const masa = document.getElementById('tableSelect').value;
+      if (!masa) {
+        alert('Lütfen siparişin hangi masaya ait olduğunu seçin.');
+        document.getElementById('tableSelect').focus();
+        return;
+      }
+      const isim = document.getElementById('customerName').value.trim() || 'Belirtilmedi';
+      const not = document.getElementById('orderNote').value.trim();
+      const now = new Date();
+      const saat = now.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+      const kod = 'PF-' + Math.floor(100 + Math.random() * 900);
+
+      const lines = [
+        `🧇 *PUFİ PANCO ÖZEL SİPARİŞ* (${kod})`,
+        `📍 *Masa:* ${masa}`,
+        `👤 *Müşteri:* ${isim}`,
+        `🕒 *Saat:* ${saat}`,
+        ``,
+        `• *Taban:* ${state.base.name}`,
+        state.choco.length ? `• *Çikolata:* ${state.choco.map(x => x.name).join(', ')}` : null,
+        state.fruit.length ? `• *Meyve:* ${state.fruit.map(x => x.name).join(', ')}` : null,
+        state.extra.length ? `• *Ekstra:* ${state.extra.map(x => x.name).join(', ')}` : null,
+        not ? `• *Not:* ${not}` : null,
+        ``,
+        `💰 *Tahmini Tutar:* ${calcTotal()} ₺`
+      ].filter(Boolean);
+
+      const url = `https://wa.me/905016760417?text=${encodeURIComponent(lines.join('\n'))}`;
+      window.open(url, '_blank');
     }
 
     renderChips('baseChips', bases, 'base', true);
