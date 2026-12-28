@@ -58,7 +58,7 @@
     #splash img { width: 185px; background: transparent; animation: splashPop 0.85s ease forwards; }
     #splash .splash-text {
       margin-top: 12px; font-family: 'Poppins', sans-serif; font-weight: 600;
-      color: var(--pink); font-size: 1rem; opacity: 0;
+      color: var(--plum); font-size: 1rem; opacity: 0;
       animation: fadeInUp 0.6s ease 0.2s forwards;
     }
     @keyframes splashPop {
@@ -142,7 +142,7 @@
     .cat-card:hover { border-color: var(--pink); }
     .cat-card-img {
       width: 100%; height: 96px; object-fit: cover; border-radius: 14px;
-      background: #ffe8f2; display: block;
+      background: #f0f4ee; display: block;
     }
     .cat-card-title { font-weight: 700; font-size: 0.94rem; color: var(--text); line-height: 1.25; padding: 0 2px; }
     .cat-card-meta {
@@ -160,34 +160,67 @@
     }
     .active-cat-label { font-weight: 700; font-size: 1.05rem; color: var(--plum); }
 
-    /* 2 SÜTUNLU ÜRÜN KARTLARI */
-    .menu-grid-2col { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    /* FOTOĞRAF ODAKLI, KUTUSUZ ÜRÜN DÜZENİ */
+    .menu-grid-2col {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px 12px;
+    }
     .grid-product-card {
-      background: #fff; border: 1px solid rgba(109, 38, 69, 0.14);
-      border-radius: 20px; padding: 10px; display: flex; flex-direction: column;
-      box-shadow: 0 6px 16px rgba(109, 38, 69, 0.06); cursor: pointer;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
     }
-    .grid-product-card:hover { border-color: var(--plum); }
     .grid-product-img {
-      width: 100%; height: 124px; object-fit: cover; border-radius: 14px;
-      background: #fff0f6; margin-bottom: 9px;
+      width: 100%;
+      height: 158px;
+      object-fit: cover;
+      border-radius: 20px;
+      background: #f0f4ee;
+      margin-bottom: 8px;
+      box-shadow: 0 10px 22px rgba(75, 21, 45, 0.14);
+      display: block;
     }
-    .grid-product-title { font-weight: 700; font-size: 0.94rem; color: var(--text); line-height: 1.25; }
-    .grid-product-desc {
-      font-size: 0.72rem; color: var(--text-muted); line-height: 1.35;
-      margin: 4px 0 10px; flex: 1;
-      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    .grid-product-title {
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--text);
+      line-height: 1.25;
+      padding: 0 2px;
     }
-    .grid-product-footer { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .grid-product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 6px;
+      padding: 0 2px;
+    }
     .grid-price-pill {
-      flex: 1; background: #f8edf2; color: var(--plum-dark);
-      font-weight: 700; font-size: 0.84rem; padding: 7px 10px; border-radius: 12px;
+      flex: 1;
+      background: transparent;
+      color: var(--plum-dark);
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 0;
       text-align: left;
     }
     .grid-arrow-btn {
-      width: 32px; height: 32px; border-radius: 10px;
-      background: var(--plum); color: #fff; font-weight: 700; font-size: 0.9rem;
-      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: var(--plum);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.82rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
 
     /* İÇECEK LİSTESİ */
@@ -241,7 +274,7 @@
       position: absolute; top: 14px; right: 14px; width: 32px; height: 32px; border-radius: 50%;
       border: 1px solid var(--border); background: #fff0f6; color: var(--text); font-size: 1rem; cursor: pointer;
     }
-    .modal-img { width: 100%; height: 175px; object-fit: cover; border-radius: 16px; margin-bottom: 12px; display: none; }
+    .modal-img { width: 100%; height: 220px; object-fit: cover; border-radius: 18px; margin-bottom: 14px; display: none; }
     .modal-el-badge {
       display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 4px 12px;
       border-radius: 999px; background: #ffe4f0; color: var(--plum); margin-bottom: 10px;
@@ -260,7 +293,6 @@
     }
     .pairing-box {
       display: none; align-items: center; gap: 10px;
-      margin-top: 10px; padding-top: 10px; border-top: 1px dashed rgba(217, 145, 22, 0.45);
       color: #9c5b00; font-weight: 600;
     }
     .pairing-box.open { display: flex; }
@@ -499,8 +531,7 @@
       <h2 id="pmName" style="font-weight:700; font-size:1.45rem; color:var(--text);"></h2>
       <div id="pmPrice" style="font-weight:700; font-size:1.2rem; color:var(--plum); margin-top:4px;"></div>
       <p id="pmNote" style="font-size:0.86rem; color:var(--text-muted); font-style:italic; margin:10px 0;"></p>
-      <div class="detail-box">
-        <div><strong>İçerik / Detay:</strong> <span id="pmDesc"></span></div>
+      <div class="detail-box" id="pmDetailBox" style="display:none;">
         <div class="pairing-box" id="pmDrinkRow">
           <img id="pmDrinkImg" class="pairing-img" src="" alt="">
           <div><strong>İçecek Önerisi:</strong> <span id="pmDrink"></span></div>
@@ -752,7 +783,7 @@
 
       const meta = categoryMeta[activeCategory];
       const items = menuItems.filter(i => i.cat === activeCategory);
-      sub.textContent = 'Detay ve not için ürüne dokun.';
+      sub.textContent = 'Detay ve öneri için ürüne dokun.';
 
       const listHtml = drinkCats.has(activeCategory)
         ? `<div class="drink-list">${
@@ -781,7 +812,6 @@
                 <div class="grid-product-card" onclick="openProductModal(${idx})">
                   <img class="grid-product-img" src="${imgSrc}" alt="${item.name}" onerror="this.style.display='none';">
                   <div class="grid-product-title">${item.name}</div>
-                  <div class="grid-product-desc">${item.desc}</div>
                   <div class="grid-product-footer">
                     <div class="grid-price-pill">${item.price}</div>
                     <span class="grid-arrow-btn">↗</span>
@@ -824,7 +854,8 @@
       document.getElementById('pmName').textContent = item.name;
       document.getElementById('pmPrice').textContent = item.price;
       document.getElementById('pmNote').textContent = item.note ? `“${item.note}”` : '';
-      document.getElementById('pmDesc').textContent = item.desc || '-';
+
+      const detailBox = document.getElementById('pmDetailBox');
       const drinkRow = document.getElementById('pmDrinkRow');
       const drinkImg = document.getElementById('pmDrinkImg');
       if (pairing) {
@@ -839,9 +870,11 @@
           drinkImg.style.display = 'none';
         }
         drinkRow.classList.add('open');
+        detailBox.style.display = 'block';
       } else {
         drinkImg.style.display = 'none';
         drinkRow.classList.remove('open');
+        detailBox.style.display = 'none';
       }
       document.getElementById('productModal').classList.add('open');
     }
