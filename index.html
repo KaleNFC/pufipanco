@@ -9,20 +9,23 @@
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap&subset=latin-ext" rel="stylesheet">
   <style>
     :root {
-      --bg-light: #e6ede3;
-      --surface: rgba(255, 255, 255, 0.94);
+      --bg-light: #c8d6c2;
+      --surface: rgba(248, 251, 247, 0.94);
       --gold: #d99116;
       --gold-soft: #fff4d8;
-      --pink: #e84c93;
-      --pink-bright: #ff5ca3;
-      --purple: #9b6dff;
+      --sage: #6f8f6b;
+      --sage-deep: #4e6b4b;
+      --sage-soft: #dce6d8;
+      --pink: #6f8f6b;
+      --pink-bright: #8aa886;
+      --purple: #6f8f6b;
       --plum: #6d2645;
       --plum-dark: #4b152d;
-      --text: #3a1f2d;
-      --text-muted: #7a5868;
-      --border: rgba(232, 76, 147, 0.16);
+      --text: #2a3329;
+      --text-muted: #586657;
+      --border: rgba(78, 107, 75, 0.24);
       --radius: 22px;
-      --shadow: 0 12px 30px rgba(145, 62, 102, 0.1);
+      --shadow: 0 12px 30px rgba(56, 77, 55, 0.14);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -35,10 +38,10 @@
       color: var(--text);
       background-color: var(--bg-light);
       background-image:
-        radial-gradient(circle at 12% 4%, rgba(255, 255, 255, 0.45), transparent 36%),
-        radial-gradient(circle at 88% 8%, rgba(169, 191, 162, 0.35), transparent 38%),
-        radial-gradient(circle at 50% 45%, rgba(255, 240, 214, 0.22), transparent 45%),
-        linear-gradient(180deg, #eef3eb 0%, #dce6d8 100%);
+        radial-gradient(circle at 14% 6%, rgba(255, 255, 255, 0.35), transparent 34%),
+        radial-gradient(circle at 86% 12%, rgba(111, 143, 107, 0.35), transparent 40%),
+        radial-gradient(circle at 50% 55%, rgba(138, 168, 134, 0.2), transparent 48%),
+        linear-gradient(180deg, #d5e1cf 0%, #b6c7af 100%);
       min-height: 100vh;
       padding-bottom: 48px;
     }
@@ -50,7 +53,7 @@
 
     #splash {
       position: fixed; inset: 0; z-index: 9999;
-      background: #e6ede3;
+      background: #c8d6c2;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       transition: opacity 0.45s ease, visibility 0.45s ease;
     }
@@ -79,8 +82,8 @@
     .slogan {
       display: inline-flex; align-items: center; gap: 6px; margin-top: 4px;
       padding: 7px 18px; border-radius: 999px;
-      background: #fff; border: 1px solid rgba(217, 145, 22, 0.3);
-      box-shadow: 0 4px 12px rgba(232, 76, 147, 0.08);
+      background: #f6f9f4; border: 1px solid rgba(78, 107, 75, 0.28);
+      box-shadow: 0 4px 12px rgba(56, 77, 55, 0.09);
       font-size: 0.88rem; font-weight: 600; color: var(--text);
     }
 
@@ -89,16 +92,16 @@
       display: flex; align-items: center; justify-content: center; gap: 6px;
       text-decoration: none; color: var(--text); font-size: 0.78rem; font-weight: 600;
       padding: 10px 8px; border-radius: 16px;
-      background: #fff; border: 1px solid var(--border);
-      box-shadow: 0 6px 16px rgba(145, 62, 102, 0.06);
+      background: #f6f9f4; border: 1px solid var(--border);
+      box-shadow: 0 6px 16px rgba(56, 77, 55, 0.08);
     }
 
     .tabs {
       display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 18px;
       position: sticky; top: 10px; z-index: 30;
-      background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(14px);
+      background: rgba(246, 249, 244, 0.94); backdrop-filter: blur(14px);
       padding: 6px; border-radius: 20px; border: 1px solid var(--border);
-      box-shadow: 0 10px 26px rgba(145, 62, 102, 0.12);
+      box-shadow: 0 10px 26px rgba(56, 77, 55, 0.14);
     }
     .tab-btn {
       border: none; background: transparent; color: var(--text-muted); font-family: inherit;
@@ -115,8 +118,8 @@
       stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round;
     }
     .tab-btn.active {
-      background: linear-gradient(135deg, var(--plum), var(--pink));
-      color: #fff; box-shadow: 0 6px 14px rgba(109, 38, 69, 0.25);
+      background: linear-gradient(135deg, var(--sage-deep), var(--sage));
+      color: #fff; box-shadow: 0 6px 14px rgba(78, 107, 75, 0.28);
     }
 
     .section { display: none; }
@@ -134,13 +137,13 @@
     /* KATEGORİ KARTLARI */
     .cat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
     .cat-card {
-      background: linear-gradient(180deg, #fff9fb 0%, #f8e8ef 100%);
-      border: 1px solid rgba(109, 38, 69, 0.12);
+      background: linear-gradient(180deg, #f3f7f1 0%, #c7d6c1 100%);
+      border: 1px solid rgba(78, 107, 75, 0.22);
       border-radius: 22px; padding: 10px; text-align: left;
       cursor: pointer; display: flex; flex-direction: column; gap: 9px;
-      box-shadow: 0 8px 20px rgba(109, 38, 69, 0.08);
+      box-shadow: 0 8px 20px rgba(56, 77, 55, 0.1);
     }
-    .cat-card:hover { border-color: var(--pink); }
+    .cat-card:hover { border-color: var(--sage-deep); }
     .cat-card-img {
       width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 16px;
       background: #fff; display: block;
@@ -148,36 +151,36 @@
     .cat-card-title { font-weight: 700; font-size: 0.96rem; color: var(--text); line-height: 1.25; padding: 0 4px; }
     .cat-card-meta {
       display: flex; align-items: center; justify-content: flex-start;
-      font-size: 0.72rem; font-weight: 600; color: var(--text-muted); padding: 0 4px 4px;
+      font-size: 0.72rem; font-weight: 600; color: var(--sage-deep); padding: 0 4px 4px;
     }
     .cat-card-meta span {
-      background: rgba(255, 255, 255, 0.85); padding: 3px 10px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.88); padding: 3px 10px; border-radius: 999px;
     }
 
     .cat-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
     .back-btn {
-      border: 1.5px solid rgba(232, 76, 147, 0.28); background: #fff; color: var(--text);
+      border: 1.5px solid rgba(78, 107, 75, 0.35); background: #f6f9f4; color: var(--text);
       font-family: inherit; font-size: 0.82rem; font-weight: 600; padding: 8px 14px; border-radius: 999px; cursor: pointer;
     }
-    .active-cat-label { font-weight: 700; font-size: 1.05rem; color: var(--plum); }
+    .active-cat-label { font-weight: 700; font-size: 1.05rem; color: var(--sage-deep); }
 
-    /* REFERANS EKRAN UYUMLU KARE ÜRÜN KARTLARI */
+    /* ADA ÇAYI GEÇİŞLİ KARE ÜRÜN KARTLARI */
     .menu-grid-2col {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 14px;
     }
     .grid-product-card {
-      background: linear-gradient(180deg, #fff9fb 0%, #f6e3ec 100%);
-      border: 1px solid rgba(109, 38, 69, 0.1);
+      background: linear-gradient(180deg, #f3f7f1 0%, #c7d6c1 100%);
+      border: 1px solid rgba(78, 107, 75, 0.2);
       border-radius: 26px;
       padding: 12px;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 10px 24px rgba(109, 38, 69, 0.08);
+      box-shadow: 0 10px 24px rgba(56, 77, 55, 0.11);
       cursor: pointer;
     }
-    .grid-product-card:hover { border-color: rgba(109, 38, 69, 0.28); }
+    .grid-product-card:hover { border-color: var(--sage-deep); }
     .grid-product-img {
       width: 100%;
       aspect-ratio: 1 / 1;
@@ -201,14 +204,14 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      background: rgba(255, 255, 255, 0.88);
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.94) 0%, #e4ece0 100%);
       border-radius: 18px;
       padding: 7px 7px 7px 14px;
     }
     .grid-price-pill {
       flex: 1;
       background: transparent;
-      color: var(--text);
+      color: var(--sage-deep);
       font-weight: 700;
       font-size: 0.96rem;
       padding: 0;
@@ -218,7 +221,7 @@
       width: 38px;
       height: 38px;
       border-radius: 14px;
-      background: var(--plum-dark);
+      background: var(--sage-deep);
       color: #fff;
       font-weight: 700;
       font-size: 0.96rem;
@@ -252,11 +255,11 @@
     /* BURÇLAR (CLAUDE SVG ŞEKİLLERİ) */
     .zodiac-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
     .zodiac-btn {
-      background: #fff; border: 1.5px solid rgba(109, 38, 69, 0.16);
+      background: #f6f9f4; border: 1.5px solid rgba(78, 107, 75, 0.22);
       border-radius: 18px; padding: 15px 6px; text-align: center; cursor: pointer;
       transition: background 0.2s ease, border-color 0.2s ease;
     }
-    .zodiac-btn:hover { border-color: var(--plum); background: #fdf5f8; }
+    .zodiac-btn:hover { border-color: var(--sage-deep); background: #e8efe4; }
     .zi {
       width: 44px; height: 44px; display: block; margin: 0 auto 6px;
       fill: none; stroke: var(--plum); stroke-width: 1.8;
@@ -266,34 +269,34 @@
     .zodiac-btn .date { font-size: 0.66rem; color: var(--text-muted); margin-top: 2px; }
 
     .modal-overlay {
-      position: fixed; inset: 0; z-index: 1000; background: rgba(58, 31, 45, 0.55);
+      position: fixed; inset: 0; z-index: 1000; background: rgba(42, 51, 41, 0.55);
       backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 18px;
     }
     .modal-overlay.open { display: flex; }
     .modal-card {
-      width: 100%; max-width: 400px; background: #fffafd;
+      width: 100%; max-width: 400px; background: #f7faf5;
       border-radius: 26px; padding: 24px 20px; text-align: center; position: relative;
-      border: 2px solid var(--border); box-shadow: 0 20px 50px rgba(80, 28, 52, 0.22);
+      border: 2px solid var(--border); box-shadow: 0 20px 50px rgba(42, 51, 41, 0.24);
     }
     .modal-close {
       position: absolute; top: 14px; right: 14px; width: 32px; height: 32px; border-radius: 50%;
-      border: 1px solid var(--border); background: #fff0f6; color: var(--text); font-size: 1rem; cursor: pointer;
+      border: 1px solid var(--border); background: #e4ece0; color: var(--text); font-size: 1rem; cursor: pointer;
     }
     .modal-img { width: 100%; aspect-ratio: 1 / 1; max-height: 290px; object-fit: cover; border-radius: 20px; margin-bottom: 14px; display: none; }
     .modal-el-badge {
       display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 4px 12px;
-      border-radius: 999px; background: #ffe4f0; color: var(--plum); margin-bottom: 10px;
+      border-radius: 999px; background: #dce6d8; color: var(--sage-deep); margin-bottom: 10px;
     }
     .modal-lucky {
       margin: 12px 0 16px; padding: 10px 12px; border-radius: 14px;
       background: var(--gold-soft); border: 1px dashed rgba(217, 145, 22, 0.45); font-size: 0.84rem; color: var(--text);
     }
     .share-btn {
-      width: 100%; border: none; background: linear-gradient(135deg, var(--plum), var(--pink));
+      width: 100%; border: none; background: linear-gradient(135deg, var(--sage-deep), var(--sage));
       color: #fff; font-family: inherit; font-size: 0.9rem; font-weight: 600; padding: 12px; border-radius: 14px; cursor: pointer;
     }
     .detail-box {
-      text-align: left; background: #fff0f6; border: 1px solid var(--border);
+      text-align: left; background: #eaf0e6; border: 1px solid var(--border);
       border-radius: 16px; padding: 12px 14px; margin-top: 12px; font-size: 0.84rem; line-height: 1.55; color: var(--text);
     }
     .pairing-box {
@@ -307,7 +310,7 @@
     }
 
     .wheel-stage { position: relative; max-width: 380px; margin: 0 auto; contain: layout style; }
-    .wheel-stage canvas { width: 100%; height: auto; display: block; filter: drop-shadow(0 12px 24px rgba(232, 76, 147, 0.28)); }
+    .wheel-stage canvas { width: 100%; height: auto; display: block; filter: drop-shadow(0 12px 24px rgba(78, 107, 75, 0.28)); }
     .pin {
       position: absolute; top: -6px; left: 50%; margin-left: -17px;
       border: 17px solid transparent; border-top: 34px solid #e89b2d; z-index: 3; transform-origin: 50% 6px;
@@ -320,16 +323,16 @@
     }
     .spin-btn {
       font-family: 'Fredoka', sans-serif; font-size: 1.25rem; font-weight: 700;
-      background: linear-gradient(135deg, var(--plum), var(--pink)); color: #fff;
+      background: linear-gradient(135deg, var(--sage-deep), var(--sage)); color: #fff;
       border: 0; border-radius: 30px; padding: 12px 42px; margin-top: 18px; cursor: pointer;
     }
     .wheel-result {
       margin-top: 16px; padding: 16px; border-radius: 18px;
-      background: linear-gradient(135deg, #fff0f6, #fff8ec);
-      border: 1.5px solid rgba(232, 76, 147, 0.3);
+      background: linear-gradient(135deg, #eaf0e6, #fff8ec);
+      border: 1.5px solid rgba(78, 107, 75, 0.3);
       min-height: 112px; display: flex; flex-direction: column; align-items: center; justify-content: center;
     }
-    .wheel-result h2 { font-family: 'Fredoka', sans-serif; color: var(--plum); margin: 4px 0; font-size: 1.48rem; }
+    .wheel-result h2 { font-family: 'Fredoka', sans-serif; color: var(--sage-deep); margin: 4px 0; font-size: 1.48rem; }
     .wheel-quote { margin-top: 6px; font-size: 0.84rem; color: var(--text-muted); font-style: italic; line-height: 1.45; }
     .wheel-drink {
       margin-top: 10px; display: inline-flex; align-items: center; gap: 6px;
@@ -339,26 +342,26 @@
 
     .builder-group { margin-bottom: 16px; }
     .builder-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
-    .builder-group h4 { font-size: 0.9rem; color: var(--plum); }
+    .builder-group h4 { font-size: 0.9rem; color: var(--sage-deep); }
     .limit-badge {
-      font-size: 0.72rem; font-weight: 600; color: var(--plum);
-      background: #ffe9f3; padding: 2px 9px; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 600; color: var(--sage-deep);
+      background: #dce6d8; padding: 2px 9px; border-radius: 999px;
     }
     .chips { display: flex; flex-wrap: wrap; gap: 7px; }
     .chip {
-      border: 1px solid rgba(232, 76, 147, 0.22); background: #fff;
+      border: 1px solid rgba(78, 107, 75, 0.25); background: #fff;
       color: var(--text); padding: 7px 12px; border-radius: 12px; font-size: 0.8rem; font-weight: 500; cursor: pointer;
     }
-    .chip.active { background: linear-gradient(135deg, var(--plum), var(--pink)); color: #fff; border-color: transparent; font-weight: 600; }
+    .chip.active { background: linear-gradient(135deg, var(--sage-deep), var(--sage)); color: #fff; border-color: transparent; font-weight: 600; }
 
     .order-meta {
       display: grid; gap: 10px; margin: 14px 0 6px;
-      background: #fff0f6; border: 1px solid var(--border); border-radius: 16px; padding: 12px;
+      background: #eaf0e6; border: 1px solid var(--border); border-radius: 16px; padding: 12px;
     }
     .meta-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .meta-field label { display: block; font-size: 0.72rem; font-weight: 600; color: var(--text-muted); margin-bottom: 4px; }
     .meta-field input, .meta-field select {
-      width: 100%; border: 1px solid rgba(232, 76, 147, 0.24); border-radius: 12px;
+      width: 100%; border: 1px solid rgba(78, 107, 75, 0.28); border-radius: 12px;
       padding: 9px 10px; font-family: inherit; font-size: 0.84rem; color: var(--text); background: #fff; outline: none;
     }
 
@@ -383,7 +386,7 @@
     }
     .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
     .footer-links a {
-      text-decoration: none; color: var(--text); background: #fff0f6;
+      text-decoration: none; color: var(--text); background: #e4ece0;
       border: 1px solid var(--border); padding: 8px 14px; border-radius: 999px; font-weight: 600; font-size: 0.78rem;
     }
     .signature { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 0.74rem; }
@@ -506,7 +509,7 @@
         </div>
 
         <div class="summary-card">
-          <div style="font-size:0.85rem; font-weight:700; color:var(--plum); margin-bottom:4px;">Seçim Özeti:</div>
+          <div style="font-size:0.85rem; font-weight:700; color:var(--sage-deep); margin-bottom:4px;">Seçim Özeti:</div>
           <div id="builderSummary" class="summary-text">Henüz seçim yapmadın.</div>
           <div class="builder-actions">
             <button class="wp-btn" onclick="sendBuilderToWhatsApp()">💬 WhatsApp'tan Gönder</button>
@@ -534,7 +537,7 @@
       <img id="pmImg" class="modal-img" src="" alt="">
       <div class="modal-el-badge" id="pmCat"></div>
       <h2 id="pmName" style="font-weight:700; font-size:1.45rem; color:var(--text);"></h2>
-      <div id="pmPrice" style="font-weight:700; font-size:1.2rem; color:var(--plum); margin-top:4px;"></div>
+      <div id="pmPrice" style="font-weight:700; font-size:1.2rem; color:var(--sage-deep); margin-top:4px;"></div>
       <p id="pmNote" style="font-size:0.86rem; color:var(--text-muted); font-style:italic; margin:10px 0;"></p>
       <div class="detail-box" id="pmDetailBox" style="display:none;">
         <div class="pairing-box" id="pmDrinkRow">
@@ -552,7 +555,7 @@
       <h2 id="zmName" style="font-weight:700; font-size:1.55rem; color:var(--text);"></h2>
       <p id="zmMsg" style="font-size:0.86rem; color:var(--text-muted); margin:10px 0 14px; line-height:1.5;"></p>
       <div style="font-size:0.78rem; color:#b66c00; font-weight:700;">ÖNERİLEN LEZZET</div>
-      <div id="zmItem" style="font-weight:700; font-size:1.25rem; color:var(--plum); margin-top:2px;"></div>
+      <div id="zmItem" style="font-weight:700; font-size:1.25rem; color:var(--sage-deep); margin-top:2px;"></div>
       <div class="modal-lucky">🍀 <strong>Şanslı Ekstra:</strong> <span id="zmLucky"></span></div>
       <button class="share-btn" onclick="shareZodiac()">📸 Arkadaşına Paylaş / Hikayede Göster</button>
     </div>
@@ -563,7 +566,7 @@
       <button class="modal-close" onclick="closeModal('waiterModal')">✕</button>
       <div class="modal-el-badge">PUFİ PANCO SEÇİM ÖZETİ</div>
       <h2 style="font-weight:700; font-size:1.4rem; color:var(--text); margin-bottom:10px;">Bunu Hazırlayabilir Miyiz?</h2>
-      <div id="waiterSummary" class="summary-text" style="text-align:left; background:#fff0f6; padding:12px; border-radius:14px; color:var(--text);"></div>
+      <div id="waiterSummary" class="summary-text" style="text-align:left; background:#eaf0e6; padding:12px; border-radius:14px; color:var(--text);"></div>
     </div>
   </div>
 
@@ -963,21 +966,21 @@
     const wWin = document.getElementById('wheelWin');
     const wSpinBtn = document.getElementById('spinWheelBtn');
     const S = Math.PI / 4;
-    const wCol = ['#6d2645', '#fff6fa', '#e84c93', '#ffd1e6'];
+    const wCol = ['#4e6b4b', '#f3f7f1', '#8aa886', '#dce6d8'];
     let wRot = 0, wBusy = false, wLastSlice = -1;
 
     function wCirc(x, y, r, f) { wg.beginPath(); wg.arc(x, y, r, 0, Math.PI * 2); wg.fillStyle = f; wg.fill(); }
     function drawWheel(t) {
       wg.clearRect(0, 0, 840, 840);
       wg.save(); wg.translate(420, 420);
-      wCirc(0, 0, 416, '#4b152d');
+      wCirc(0, 0, 416, '#334831');
       wg.save(); wg.rotate(wRot);
       W.forEach((w, i) => {
         wg.beginPath(); wg.moveTo(0, 0); wg.arc(0, 0, 370, i * S, (i + 1) * S);
         wg.fillStyle = wCol[i % 4]; wg.fill();
         wg.strokeStyle = '#ffd98a'; wg.lineWidth = 4; wg.stroke();
         wg.save(); wg.rotate((i + 0.5) * S);
-        wg.fillStyle = (i % 4 === 0 || i % 4 === 2) ? '#fff' : '#3a1f2d';
+        wg.fillStyle = (i % 4 === 0 || i % 4 === 2) ? '#fff' : '#2a3329';
         wg.textAlign = 'right'; wg.textBaseline = 'middle';
         wg.font = "700 24px 'Poppins', sans-serif";
         wg.fillText(w[0], 345, 0, 232);
@@ -991,9 +994,9 @@
         wCirc(393 * Math.cos(a), 393 * Math.sin(a), 11, on ? '#fff6d5' : '#c99345');
       }
       wg.shadowBlur = 22; wCirc(0, 0, 85, '#ffd98a');
-      wg.shadowBlur = 0; wCirc(0, 0, 70, '#fff6fa');
-      wg.fillStyle = '#3a1f2d'; wg.textAlign = 'center'; wg.font = "700 32px 'Fredoka', sans-serif";
-      wg.fillText('Pufi', 0, -4); wg.fillStyle = '#6d2645'; wg.fillText('Panco', 0, 32);
+      wg.shadowBlur = 0; wCirc(0, 0, 70, '#f3f7f1');
+      wg.fillStyle = '#2a3329'; wg.textAlign = 'center'; wg.font = "700 32px 'Fredoka', sans-serif";
+      wg.fillText('Pufi', 0, -4); wg.fillStyle = '#4e6b4b'; wg.fillText('Panco', 0, 32);
       wg.restore();
     }
     (function loopWheel(t = 0) { drawWheel(t); requestAnimationFrame(loopWheel); })();
