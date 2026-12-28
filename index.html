@@ -71,7 +71,7 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .container { max-width: 720px; margin: 0 auto; padding: 14px; overflow-x: clip; }
+    .container { max-width: 860px; margin: 0 auto; padding: 14px; overflow-x: clip; }
 
     .hero { text-align: center; padding: 18px 12px 12px; margin-bottom: 8px; }
     .logo-wrap { display: inline-flex; align-items: center; justify-content: center; margin-bottom: 6px; }
@@ -126,31 +126,32 @@
     .glass-card {
       background: var(--surface); backdrop-filter: blur(12px);
       border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 18px 15px; box-shadow: var(--shadow); margin-bottom: 14px; overflow: hidden;
+      padding: 18px 14px; box-shadow: var(--shadow); margin-bottom: 14px; overflow: hidden;
     }
     .section-title { font-family: 'Fredoka', sans-serif; font-size: 1.35rem; color: var(--text); margin-bottom: 3px; }
     .section-sub { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 14px; }
 
     /* KATEGORİ KARTLARI */
-    .cat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px; }
+    .cat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
     .cat-card {
-      background: #fff; border: 1.5px solid rgba(232, 76, 147, 0.16);
-      border-radius: 20px; padding: 10px; text-align: left;
+      background: linear-gradient(180deg, #fff9fb 0%, #f8e8ef 100%);
+      border: 1px solid rgba(109, 38, 69, 0.12);
+      border-radius: 22px; padding: 10px; text-align: left;
       cursor: pointer; display: flex; flex-direction: column; gap: 9px;
-      box-shadow: 0 6px 16px rgba(145, 62, 102, 0.06);
+      box-shadow: 0 8px 20px rgba(109, 38, 69, 0.08);
     }
     .cat-card:hover { border-color: var(--pink); }
     .cat-card-img {
-      width: 100%; height: 96px; object-fit: cover; border-radius: 14px;
-      background: #f0f4ee; display: block;
+      width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 16px;
+      background: #fff; display: block;
     }
-    .cat-card-title { font-weight: 700; font-size: 0.94rem; color: var(--text); line-height: 1.25; padding: 0 2px; }
+    .cat-card-title { font-weight: 700; font-size: 0.96rem; color: var(--text); line-height: 1.25; padding: 0 4px; }
     .cat-card-meta {
       display: flex; align-items: center; justify-content: flex-start;
-      font-size: 0.72rem; font-weight: 600; color: var(--text-muted); padding: 0 2px 2px;
+      font-size: 0.72rem; font-weight: 600; color: var(--text-muted); padding: 0 4px 4px;
     }
     .cat-card-meta span {
-      background: #fff0f6; padding: 2px 9px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85); padding: 3px 10px; border-radius: 999px;
     }
 
     .cat-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
@@ -160,63 +161,67 @@
     }
     .active-cat-label { font-weight: 700; font-size: 1.05rem; color: var(--plum); }
 
-    /* FOTOĞRAF ODAKLI, KUTUSUZ ÜRÜN DÜZENİ */
+    /* REFERANS EKRAN UYUMLU KARE ÜRÜN KARTLARI */
     .menu-grid-2col {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 18px 12px;
+      gap: 14px;
     }
     .grid-product-card {
-      background: transparent;
-      border: none;
-      box-shadow: none;
-      padding: 0;
+      background: linear-gradient(180deg, #fff9fb 0%, #f6e3ec 100%);
+      border: 1px solid rgba(109, 38, 69, 0.1);
+      border-radius: 26px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
+      box-shadow: 0 10px 24px rgba(109, 38, 69, 0.08);
       cursor: pointer;
     }
+    .grid-product-card:hover { border-color: rgba(109, 38, 69, 0.28); }
     .grid-product-img {
       width: 100%;
-      height: 158px;
+      aspect-ratio: 1 / 1;
       object-fit: cover;
-      border-radius: 20px;
-      background: #f0f4ee;
-      margin-bottom: 8px;
-      box-shadow: 0 10px 22px rgba(75, 21, 45, 0.14);
+      border-radius: 18px;
+      background: #fff;
+      margin-bottom: 12px;
       display: block;
     }
     .grid-product-title {
       font-weight: 700;
-      font-size: 0.96rem;
+      font-size: 1.04rem;
       color: var(--text);
-      line-height: 1.25;
-      padding: 0 2px;
+      line-height: 1.22;
+      padding: 0 4px;
+      margin-bottom: 12px;
+      flex: 1;
     }
     .grid-product-footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
-      margin-top: 6px;
-      padding: 0 2px;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.88);
+      border-radius: 18px;
+      padding: 7px 7px 7px 14px;
     }
     .grid-price-pill {
       flex: 1;
       background: transparent;
-      color: var(--plum-dark);
+      color: var(--text);
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.96rem;
       padding: 0;
       text-align: left;
     }
     .grid-arrow-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 999px;
-      background: var(--plum);
+      width: 38px;
+      height: 38px;
+      border-radius: 14px;
+      background: var(--plum-dark);
       color: #fff;
       font-weight: 700;
-      font-size: 0.82rem;
+      font-size: 0.96rem;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -232,7 +237,7 @@
       box-shadow: 0 8px 18px rgba(75, 21, 45, 0.22);
     }
     .drink-row-img {
-      width: 46px; height: 46px; border-radius: 12px; object-fit: cover;
+      width: 52px; height: 52px; border-radius: 14px; object-fit: cover;
       background: rgba(255,255,255,0.16); flex-shrink: 0;
     }
     .drink-row-info { flex: 1; min-width: 0; }
@@ -274,7 +279,7 @@
       position: absolute; top: 14px; right: 14px; width: 32px; height: 32px; border-radius: 50%;
       border: 1px solid var(--border); background: #fff0f6; color: var(--text); font-size: 1rem; cursor: pointer;
     }
-    .modal-img { width: 100%; height: 220px; object-fit: cover; border-radius: 18px; margin-bottom: 14px; display: none; }
+    .modal-img { width: 100%; aspect-ratio: 1 / 1; max-height: 290px; object-fit: cover; border-radius: 20px; margin-bottom: 14px; display: none; }
     .modal-el-badge {
       display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 4px 12px;
       border-radius: 999px; background: #ffe4f0; color: var(--plum); margin-bottom: 10px;
@@ -297,7 +302,7 @@
     }
     .pairing-box.open { display: flex; }
     .pairing-img {
-      width: 48px; height: 48px; border-radius: 12px; object-fit: cover;
+      width: 52px; height: 52px; border-radius: 14px; object-fit: cover;
       background: var(--gold-soft); flex-shrink: 0; display: none;
     }
 
@@ -783,7 +788,7 @@
 
       const meta = categoryMeta[activeCategory];
       const items = menuItems.filter(i => i.cat === activeCategory);
-      sub.textContent = 'Detay ve öneri için ürüne dokun.';
+      sub.textContent = `${items.length} çeşit • Öneri için ürüne dokun.`;
 
       const listHtml = drinkCats.has(activeCategory)
         ? `<div class="drink-list">${
