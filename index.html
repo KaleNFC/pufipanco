@@ -241,7 +241,7 @@
       box-shadow: 0 8px 18px rgba(75, 21, 45, 0.22);
     }
     .drink-row-img {
-      width: 52px; height: 52px; border-radius: 14px; object-fit: contain;
+      width: 52px; height: 52px; border-radius: 14px; object-fit: cover;
       background: rgba(255,255,255,0.16); flex-shrink: 0;
     }
     .drink-row-info { flex: 1; min-width: 0; }
@@ -309,7 +309,7 @@
     }
     .pairing-box.open { display: flex; }
     .pairing-img {
-      width: 52px; height: 52px; border-radius: 14px; object-fit: contain;
+      width: 52px; height: 52px; border-radius: 14px; object-fit: cover;
       background: var(--gold-soft); flex-shrink: 0; display: none;
     }
 
@@ -607,6 +607,47 @@
     };
 
     const drinkCats = new Set(['sicak', 'soguk', 'mesrubat']);
+    const drinkFallbackUpdates = {
+      'Çay': 'https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=400&h=400&q=75',
+      'Türk Kahvesi': 'https://images.unsplash.com/photo-1578314675249-a6910f80cc4e?auto=format&fit=crop&w=400&h=400&q=75',
+      'Bitki Çayları': 'https://images.unsplash.com/photo-1597481499750-3e6b22637e12?auto=format&fit=crop&w=400&h=400&q=75',
+      'Americano': 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=400&h=400&q=75',
+      'Cappuccino': 'https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=400&h=400&q=75',
+      'Flat White': 'https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=400&h=400&q=75',
+      'Latte': 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=400&h=400&q=75',
+      'Caramel Latte': 'https://images.unsplash.com/photo-1485808191679-5f86510681a2?auto=format&fit=crop&w=400&h=400&q=75',
+      'White Chocolate Mocha': 'https://images.unsplash.com/photo-1570968992193-96a7606f9f9d?auto=format&fit=crop&w=400&h=400&q=75',
+      'Filtre Kahve': 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=400&h=400&q=75',
+      'Salep': 'https://images.unsplash.com/photo-1541167760496-162955ed8a9f?auto=format&fit=crop&w=400&h=400&q=75',
+      'Pumpkin Spice Latte': 'https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=400&h=400&q=75',
+      'Iced Americano': 'https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=400&h=400&q=75',
+      'Iced Latte': 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=400&h=400&q=75',
+      'Iced Mocha': 'https://images.unsplash.com/photo-1578374173705-969ae4f2d2b3?auto=format&fit=crop&w=400&h=400&q=75',
+      'Iced Caramel Latte': 'https://images.unsplash.com/photo-1592318739347-4a34d3f5a75f?auto=format&fit=crop&w=400&h=400&q=75',
+      'Iced White Chocolate Mocha': 'https://images.unsplash.com/photo-1553909489-cd47e0907980?auto=format&fit=crop&w=400&h=400&q=75',
+      'Milkshake': 'https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=400&h=400&q=75',
+      'Oreo Shake': 'https://images.unsplash.com/photo-1579954115545-a95591f28bfc?auto=format&fit=crop&w=400&h=400&q=75',
+      'Frozen': 'https://images.unsplash.com/photo-1505252585461-04db1eb84625?auto=format&fit=crop&w=400&h=400&q=75',
+      'Bubble Tea': 'https://images.unsplash.com/photo-1558857563-b371033873b8?auto=format&fit=crop&w=400&h=400&q=75',
+      'Iced Matcha': 'https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=400&h=400&q=75',
+      'Smoothie': 'https://images.unsplash.com/photo-1502741224143-9618655a1e51?auto=format&fit=crop&w=400&h=400&q=75',
+      'Strawberry Milkshake': 'https://images.unsplash.com/photo-1579954115563-e72bf1381629?auto=format&fit=crop&w=400&h=400&q=75',
+      'Virgin Mojito': 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=400&h=400&q=75',
+      'Portakal Suyu': 'https://images.unsplash.com/photo-1613478223719-2ab802602423?auto=format&fit=crop&w=400&h=400&q=75',
+      'Limonata': 'https://images.unsplash.com/photo-1523677011781-c91d1bbe2f9e?auto=format&fit=crop&w=400&h=400&q=75',
+      'Maden Suyu': 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=400&h=400&q=75',
+      'Sade Soda': 'https://images.unsplash.com/photo-1564419320461-6870880221ad?auto=format&fit=crop&w=400&h=400&q=75',
+      'Limonlu Soda': 'https://images.unsplash.com/photo-1546173159-315724a31696?auto=format&fit=crop&w=400&h=400&q=75',
+      'Kola': 'https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=400&h=400&q=75',
+      'Fanta': 'https://images.unsplash.com/photo-1625772299848-391b6a87d7b3?auto=format&fit=crop&w=400&h=400&q=75',
+      'Fuse Tea Mango': 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=400&h=400&q=75',
+      'Fuse Tea Şeftali': 'https://images.unsplash.com/photo-1499638673689-79a0b5115d87?auto=format&fit=crop&w=400&h=400&q=75',
+      'Fuse Tea Karpuz Çilek': 'https://images.unsplash.com/photo-1527661591475-527312dd65f5?auto=format&fit=crop&w=400&h=400&q=75',
+      'Capri Sun': 'https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=400&h=400&q=75',
+      'Link': 'https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=400&h=400&q=75',
+      'Su': 'https://images.unsplash.com/photo-1548839140-29a749e1cf4d?auto=format&fit=crop&w=400&h=400&q=75'
+    };
+
     const dessertDrinkPool = [
       'Türk Kahvesi', 'Iced Latte', 'Limonlu Soda', 'Filtre Kahve',
       'Çay', 'Iced Mocha', 'Limonata', 'Iced Americano',
@@ -629,7 +670,7 @@
       const target = (drinkName || '').toLowerCase();
       if (!target) return '';
       const found = menuItems.find(i => drinkCats.has(i.cat) && i.name.toLowerCase() === target);
-      return found ? found.img : '';
+      return found ? found.img : (drinkFallbackUpdates[drinkName] || '');
     }
 
     const fallbackMenuItems = [
@@ -673,8 +714,8 @@
       { cat: 'sandvic', name: 'Köy Kahvaltısı', price: '230 ₺', desc: 'Peynir, zeytin, roka, domates, salatalık, biber', note: 'Taze seçim.', img: '' },
       { cat: 'sandvic', name: 'Acuka Sandviç', price: '260 ₺', desc: 'Acuka sos, zeytin ezmesi, salam, hindi füme, taze otlar', note: 'Baharatlı ve karakterli.', img: '' },
       { cat: 'sandvic', name: 'Ezine Peynirli Kekikli Sandviç', price: '230 ₺', desc: 'Ezine peyniri, salatalık, domates, kekik', note: 'Çanakkale dokunuşlu.', img: '' },
-      { cat: 'sicak', name: 'Çay', price: '30 ₺', desc: 'Demli, ince belli bardakta', note: 'Her sohbetin başlangıcı.', img: 'https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=300&q=75' },
-      { cat: 'sicak', name: 'Türk Kahvesi', price: '100 ₺', desc: 'Bol köpüklü, fincanında', note: 'Geleneksel keyif.', img: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=300&q=75' },
+      { cat: 'sicak', name: 'Çay', price: '30 ₺', desc: 'Demli, ince belli bardakta', note: 'Her sohbetin başlangıcı.', img: '' },
+      { cat: 'sicak', name: 'Türk Kahvesi', price: '100 ₺', desc: 'Bol köpüklü, fincanında', note: 'Geleneksel keyif.', img: '' },
       { cat: 'sicak', name: 'Bitki Çayları', price: '130 ₺', desc: 'Sıcak bitki çayı seçenekleri', note: 'Sakin mola.', img: '' },
       { cat: 'sicak', name: 'Americano', price: '130 ₺', desc: 'Sıcak suyla uzatılmış espresso', note: 'Net ve dengeli.', img: '' },
       { cat: 'sicak', name: 'Cappuccino', price: '130 ₺', desc: 'Espresso, süt ve bol köpük', note: 'Kadifemsi.', img: '' },
@@ -713,7 +754,16 @@
       { cat: 'mesrubat', name: 'Su', price: '25 ₺', desc: 'İçme suyu', note: 'Her zaman masada.', img: '' }
     ];
 
+    function applyDrinkFallbackImages() {
+      menuItems = menuItems.map(item => {
+        if (!drinkCats.has(item.cat)) return item;
+        if (item.img && item.img.trim()) return item;
+        return { ...item, img: drinkFallbackUpdates[item.name] || '' };
+      });
+    }
+
     let menuItems = [...fallbackMenuItems];
+    applyDrinkFallbackImages();
     let activeCategory = null;
 
     function parseCsv(text) {
@@ -767,6 +817,7 @@
         }).filter(item => item.active && item.name && categoryMeta[item.cat]);
         if (parsed.length) {
           menuItems = parsed;
+          applyDrinkFallbackImages();
           renderMenu();
         }
       } catch (_) {}
