@@ -142,7 +142,7 @@
     }
     .cat-card:hover { border-color: var(--pink); }
     .cat-card-img {
-      width: 100%; aspect-ratio: 1 / 1; object-fit: contain; border-radius: 16px;
+      width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 16px;
       background: rgba(255, 255, 255, 0.72); display: block;
     }
     .cat-card-title { font-weight: 700; font-size: 0.96rem; color: var(--text); line-height: 1.25; padding: 0 4px; }
@@ -253,7 +253,7 @@
       white-space: nowrap;
     }
 
-    /* BURÇLAR (CLAUDE SVG ŞEKİLLERİ) */
+    /* BURÇLAR */
     .zodiac-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
     .zodiac-btn {
       background: #fff; border: 1.5px solid rgba(109, 38, 69, 0.16);
@@ -596,14 +596,14 @@
     }
 
     const categoryMeta = {
-      waffle: { title: 'Waffle Çeşitleri', img: 'https://images.unsplash.com/photo-1562376552-0d160a2f238d?auto=format&fit=crop&w=500&q=75' },
-      krep: { title: 'Krep Çeşitleri', img: 'https://images.unsplash.com/photo-1519676867240-f03562e64548?auto=format&fit=crop&w=500&q=75' },
-      pankek: { title: 'Pankek Çeşitleri', img: 'https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?auto=format&fit=crop&w=500&q=75' },
-      tatli: { title: 'Tatlı', img: 'https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=500&q=75' },
-      sandvic: { title: 'Soğuk Sandviç', img: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=500&q=75' },
-      sicak: { title: 'Sıcak İçecekler & Kahve', img: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=500&q=75' },
-      soguk: { title: 'Soğuk İçecekler', img: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=500&q=75' },
-      mesrubat: { title: 'Meşrubat & Su', img: 'https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=500&q=75' }
+      waffle: { title: 'Waffle Çeşitleri', img: 'images/klasikwaffle.jpg' },
+      krep: { title: 'Krep Çeşitleri', img: 'images/krepspesiyel.jpg' },
+      pankek: { title: 'Pankek Çeşitleri', img: 'https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?auto=format&fit=crop&w=500&h=500&q=75' },
+      tatli: { title: 'Tatlı', img: 'images/minibrownibowl.jpg' },
+      sandvic: { title: 'Soğuk Sandviç', img: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=500&h=500&q=75' },
+      sicak: { title: 'Sıcak İçecekler & Kahve', img: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=500&h=500&q=75' },
+      soguk: { title: 'Soğuk İçecekler', img: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=500&h=500&q=75' },
+      mesrubat: { title: 'Meşrubat & Su', img: 'https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=500&h=500&q=75' }
     };
 
     const drinkCats = new Set(['sicak', 'soguk', 'mesrubat']);
@@ -640,7 +640,7 @@
       { cat: 'waffle', name: 'Mini Kruvasan Waffle', price: '260 ₺', desc: 'Mini kruvasan formunda waffle', note: 'Katmanlı ve iddialı.', img: '', drink: 'Americano' },
       { cat: 'waffle', name: 'Mini Kruvasan Roll', price: '260 ₺', desc: 'Rulo sunumlu mini kruvasan waffle', note: 'Tek lokmada sürpriz.', img: '', drink: 'White Chocolate Mocha' },
       { cat: 'waffle', name: 'Sushi Waffle', price: '280 ₺', desc: 'Dilimli sushi sunumlu waffle', note: 'Masada en çok çekilen tabak.', img: '', drink: 'Virgin Mojito' },
-      { cat: 'krep', name: 'Krep Roll', price: '270 ₺', desc: 'Rulo krep', note: 'Yumuşacık sarılmış tatlı mola.', img: '', drink: 'Iced Latte' },
+      { cat: 'krep', name: 'Krep Roll', price: '270 ₺', desc: 'Rulo krep', note: 'Yumuşacık sarılmış tatlı.', img: '', drink: 'Iced Latte' },
       { cat: 'krep', name: 'Krep Sandviç', price: '265 ₺', desc: 'Sandviç formunda krep', note: 'Doyurucu ve pratik seçim.', img: '', drink: 'Çay' },
       { cat: 'krep', name: 'Krep Sushi', price: '270 ₺', desc: 'Dilimli krep sunumu', note: 'Paylaşması en keyifli krep.', img: '', drink: 'Limonata' },
       { cat: 'krep', name: 'Krep Special', price: '270 ₺', desc: 'Özel sunum krep', note: 'Şefin krep yorumu.', img: '', drink: 'Türk Kahvesi' },
