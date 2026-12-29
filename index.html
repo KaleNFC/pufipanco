@@ -142,8 +142,8 @@
     }
     .cat-card:hover { border-color: var(--pink); }
     .cat-card-img {
-      width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 16px;
-      background: #fff; display: block;
+      width: 100%; aspect-ratio: 1 / 1; object-fit: contain; border-radius: 16px;
+      background: rgba(255, 255, 255, 0.72); display: block;
     }
     .cat-card-title { font-weight: 700; font-size: 0.96rem; color: var(--text); line-height: 1.25; padding: 0 4px; }
     .cat-card-meta {
@@ -166,6 +166,7 @@
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 14px;
+      align-items: stretch;
     }
     .grid-product-card {
       background: linear-gradient(180deg, #fff0f6 0%, #ecc3d6 100%);
@@ -181,11 +182,13 @@
     .grid-product-img {
       width: 100%;
       aspect-ratio: 1 / 1;
-      object-fit: cover;
+      object-fit: contain;
+      object-position: center;
       border-radius: 18px;
-      background: #fff;
+      background: rgba(255, 255, 255, 0.72);
       margin-bottom: 12px;
       display: block;
+      flex-shrink: 0;
     }
     .grid-product-title {
       font-weight: 700;
@@ -204,6 +207,7 @@
       background: linear-gradient(90deg, rgba(255, 255, 255, 0.94) 0%, #f8dce9 100%);
       border-radius: 18px;
       padding: 7px 7px 7px 14px;
+      margin-top: auto;
     }
     .grid-price-pill {
       flex: 1;
@@ -237,7 +241,7 @@
       box-shadow: 0 8px 18px rgba(75, 21, 45, 0.22);
     }
     .drink-row-img {
-      width: 52px; height: 52px; border-radius: 14px; object-fit: cover;
+      width: 52px; height: 52px; border-radius: 14px; object-fit: contain;
       background: rgba(255,255,255,0.16); flex-shrink: 0;
     }
     .drink-row-info { flex: 1; min-width: 0; }
@@ -279,7 +283,10 @@
       position: absolute; top: 14px; right: 14px; width: 32px; height: 32px; border-radius: 50%;
       border: 1px solid var(--border); background: #fff0f6; color: var(--text); font-size: 1rem; cursor: pointer;
     }
-    .modal-img { width: 100%; aspect-ratio: 1 / 1; max-height: 290px; object-fit: cover; border-radius: 20px; margin-bottom: 14px; display: none; }
+    .modal-img {
+      width: 100%; height: auto; max-height: 290px; object-fit: contain;
+      border-radius: 20px; margin-bottom: 14px; background: rgba(255, 255, 255, 0.72); display: none;
+    }
     .modal-el-badge {
       display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 4px 12px;
       border-radius: 999px; background: #ffe4f0; color: var(--plum); margin-bottom: 10px;
@@ -302,7 +309,7 @@
     }
     .pairing-box.open { display: flex; }
     .pairing-img {
-      width: 52px; height: 52px; border-radius: 14px; object-fit: cover;
+      width: 52px; height: 52px; border-radius: 14px; object-fit: contain;
       background: var(--gold-soft); flex-shrink: 0; display: none;
     }
 
